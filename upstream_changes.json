@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2026-11-28T11:10:44Z",
+  "triggered_at": "2026-11-28T19:22:35Z",
   "changed": [
+    {
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "21cf1b4",
+      "new": "ca9c41c",
+      "full": "ca9c41cdd875c245808226af45367e8f59d3fc77",
+      "msg": "[LA64_DYNAREC] Fixed 16-bit POPCNT opcode (#4792)",
+      "date": "2026-11-28T18:50:51Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "ec5abcd",
-      "new": "497c9e9",
-      "full": "497c9e9ef42bea19889b77930016b0c2bb3b1498",
-      "msg": "tu: Use the empty FS when linking without a fragment shader library",
-      "date": "2026-11-28T10:39:49.000+00:00"
+      "old": "497c9e9",
+      "new": "7f6d869",
+      "full": "7f6d86918977233af5cdd51e77cbe263c9f37362",
+      "msg": "anv: Add debug archives for internal kernels",
+      "date": "2026-11-28T17:05:10.000+00:00"
     }
   ]
 }
