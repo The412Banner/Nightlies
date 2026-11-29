@@ -1,23 +1,32 @@
 {
-  "triggered_at": "2026-11-29T17:20:08Z",
+  "triggered_at": "2026-11-29T23:32:43Z",
   "changed": [
+    {
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "b0a203e",
+      "new": "4587782",
+      "full": "4587782c2d2bddf66346842243ce6c161a7f30eb",
+      "msg": "Added (very) partial support for x86 hardware breakpoint, used by some DRM",
+      "date": "2026-11-29T20:03:34Z"
+    },
     {
       "repo": "doitsujin/dxvk",
       "name": "DXVK",
-      "old": "85ff301",
-      "new": "6ff50c0",
-      "full": "6ff50c08aa00a2ce877e8460333690b41d87203e",
-      "msg": "[dxvk] Fix Clang 23 and C++20/26 compatibility",
-      "date": "2026-11-29T10:06:57Z"
+      "old": "6ff50c0",
+      "new": "3ae9055",
+      "full": "3ae9055e2158d3d21e3cbc3756b5b7786e6309e8",
+      "msg": "[meta] Update dxbc-spirv",
+      "date": "2026-11-29T21:08:33Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "6faf597",
-      "new": "681b4df",
-      "full": "681b4df9a55dd94315f87011ea9a6ec27d3a96bb",
-      "msg": "panfrost: round up AFBC superblock payload sizes to 128 bytes when necessary",
-      "date": "2026-11-29T14:56:05.000+00:00"
+      "old": "681b4df",
+      "new": "fe06c78",
+      "full": "fe06c784531ec3c4eef39465c43953215a8bf769",
+      "msg": "llvmpipe: don't read mesh primitive indices that were never written",
+      "date": "2026-11-29T21:41:47.000+00:00"
     }
   ]
 }
