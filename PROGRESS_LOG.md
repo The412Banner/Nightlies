@@ -6,6 +6,17 @@
 
 ---
 
+## Session — 2026-11-29
+
+### [release assets] — A6xx DXVK 3.2 + 3.1 GPLAsync for DroidDeck's Components screen (feat/repack-dest ee113534, NOT merged)
+**Why:** user asked for the `dxvk-3.2-a6xx-gplasync` and `dxvk-3.1-a6xx-gplasync` builds to show in DroidDeck's Components screen for DroidDeck-Bionic and DroidDeck-Proton. DroidDeck main 1d155b2f lists only fixed Nightlies tags (`ComponentsManager.kt:33-39`: FexCore-Linux, Dxvk-Linux, Dxvk-arm64ec-Linux, Dxvk-gplasync-Linux, Vkd3d-proton-Linux) and only imports `DXVK-Linux` packages (`:43`); DXVK has no bionic gate (only FEX does, `:1222`). User: no BinSem.
+**Change:** `dxwrappers-linux-repack.yml` new optional input `dest` = upload into an existing release instead of `<source>-Linux`; the shared release keeps its notes, gets one "Also repacked here, same way: [source]" line and a refreshed package table (dry-run of the notes logic against the live body before the run: no duplicate line on re-run).
+**CI:** run 46300469317 (headSha ee113534, ref feat/repack-dest) success; inputs releases="dxvk-3.2-a6xx-gplasync dxvk-3.1-a6xx-gplasync", patterns="dxvk-gplasync-3.*-a6xx-1.wcp dxvk-gplasync-arm64ec-3.*-a6xx-1.wcp", dest=Dxvk-gplasync-Linux. Log: 4 "ok" lines, no warnings.
+**Release `Dxvk-gplasync-Linux`** (not Latest; Latest still nightly-20261129-173325): 13 -> 17 assets, uploaded 14:22-14:23 EST: `dxvk-gplasync-3.2-a6xx-1-linux.wcp` 8,724,454 B sha256 cf53d58f…766a, `dxvk-gplasync-arm64ec-3.2-a6xx-1-linux.wcp` 6,532,931 B c8d2d448…2f2c, `dxvk-gplasync-3.1-a6xx-1-linux.wcp` 8,506,021 B e4d0fa5c…291e, `dxvk-gplasync-arm64ec-3.1-a6xx-1-linux.wcp` 6,443,901 B 042bfa49…54a6fd. Checked: all 10 DLLs per package byte-identical to the source release files, type DXVK-Linux, layout files/lib/wine/dxvk/{aarch64-windows,i386-windows}; DroidDeck catalog filter (.wcp + GitHub sha256 digest, `Hashes.kt:19`) passes all 17. Not in nightlies_components.json (static list has no -Linux tags) -> Bannerlator/Android lists unchanged. DroidDeck auto-update lines follow only DroidDeck-Components linux-nightly (`ComponentUpdates.kt:18-25`) -> nobody is switched to these.
+**Proof level:** CI-green + files checked; NOT device-tested (Elite has no DroidDeck installed; FIT has DD 0.7.11; device test = user pick). A6xx benefit cannot be proven here (no Adreno 6xx device).
+**Open/Next:** device test (Components -> Refresh -> 4 rows -> download -> swap into DroidDeck-Bionic + DroidDeck-Proton -> DX11 game, DXVK log version, logcat FATAL check); merge feat/repack-dest to main = user word.
+**Resume:** nothing running. Re-run = dispatch the same inputs on the branch (uploads use --clobber).
+
 ## Session — 2026-11-27
 
 ### [release] — DXVK 3.2-a6xx GPLAsync (release dxvk-3.2-a6xx-gplasync, tag -> abed937a)
