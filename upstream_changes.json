@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-11-28T19:22:35Z",
+  "triggered_at": "2026-11-29T00:58:16Z",
   "changed": [
     {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "21cf1b4",
-      "new": "ca9c41c",
-      "full": "ca9c41cdd875c245808226af45367e8f59d3fc77",
-      "msg": "[LA64_DYNAREC] Fixed 16-bit POPCNT opcode (#4792)",
-      "date": "2026-11-28T18:50:51Z"
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "1011dd9",
+      "new": "85ff301",
+      "full": "85ff3014ee30d10050d23d051c27122701b31acc",
+      "msg": "[dxvk] Point libdisplay-info fork to correct branch",
+      "date": "2026-11-28T21:10:49Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "497c9e9",
-      "new": "7f6d869",
-      "full": "7f6d86918977233af5cdd51e77cbe263c9f37362",
-      "msg": "anv: Add debug archives for internal kernels",
-      "date": "2026-11-28T17:05:10.000+00:00"
+      "old": "7f6d869",
+      "new": "afec8ff",
+      "full": "afec8ff30389de8a236233b8b4401a1fd9a43a76",
+      "msg": "ac/spm: interleave the GL2C muxsel instances on GFX11+",
+      "date": "2026-11-28T22:06:33.000+00:00"
     }
   ]
 }
