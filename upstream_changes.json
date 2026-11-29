@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-11-29T08:19:33Z",
+  "triggered_at": "2026-11-29T17:20:08Z",
   "changed": [
     {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "ca9c41c",
-      "new": "b0a203e",
-      "full": "b0a203ef941a3bc201968494a70aab4d5446def6",
-      "msg": "[LA64_DYNAREC] Restore x87 tags in adjust_arch (#4795)",
-      "date": "2026-11-29T07:42:18Z"
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "85ff301",
+      "new": "6ff50c0",
+      "full": "6ff50c08aa00a2ce877e8460333690b41d87203e",
+      "msg": "[dxvk] Fix Clang 23 and C++20/26 compatibility",
+      "date": "2026-11-29T10:06:57Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "afec8ff",
-      "new": "6faf597",
-      "full": "6faf5977d56fb4d7b859a6047590e30b2573f811",
-      "msg": "nvk: Fix alignment for GetDeviceBufferMemoryRequirements()",
-      "date": "2026-11-29T04:58:50.000+00:00"
+      "old": "6faf597",
+      "new": "681b4df",
+      "full": "681b4df9a55dd94315f87011ea9a6ec27d3a96bb",
+      "msg": "panfrost: round up AFBC superblock payload sizes to 128 bytes when necessary",
+      "date": "2026-11-29T14:56:05.000+00:00"
     }
   ]
 }
