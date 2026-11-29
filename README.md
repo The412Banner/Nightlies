@@ -51,17 +51,17 @@ A single JSON index of every component published here — point any compatible W
 <!-- NIGHTLY-LATEST-START -->
 | | |
 | :--- | :--- |
-| **Release** | [🔗 nightly-20261129-172249](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261129-172249) |
+| **Release** | [🔗 nightly-20261129-233808](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261129-233808) |
 | **FEXCore** | [`d663eb8ed`](https://github.com/FEX-Emu/FEX/commit/d663eb8ed) — FEX-2611+112-Nightly-d663eb8ed |
 | **VKD3D-Proton (Std)** | [`71cae091`](https://github.com/HansKristian-Work/vkd3d-proton/commit/71cae091) |
 | **VKD3D-Proton (ARM64EC)** | [`71cae091`](https://github.com/HansKristian-Work/vkd3d-proton/commit/71cae091) |
-| **DXVK (GPLAsync)** | [`6ff50c08`](https://github.com/doitsujin/dxvk/commit/6ff50c08) |
-| **DXVK (ARM64EC)** | [`6ff50c08`](https://github.com/doitsujin/dxvk/commit/6ff50c08) |
+| **DXVK (GPLAsync)** | [`3ae9055e`](https://github.com/doitsujin/dxvk/commit/3ae9055e) |
+| **DXVK (ARM64EC)** | [`3ae9055e`](https://github.com/doitsujin/dxvk/commit/3ae9055e) |
 | **D7VK (DDraw/D3D7)** | [`9fb6a2d50`](https://github.com/WinterSnowfall/d7vk/commit/9fb6a2d50) — DDraw Wrapper slot; `.tzst` = bundled-asset refresh |
 | **Box64** | [ptitSeb/box64](https://github.com/ptitSeb/box64/commits/main) + [Pipetto/box64](https://github.com/Pipetto-crypto/box64/commits/main) |
-| **Box64EC (ARM64EC)** | [`b0a203ef9`](https://github.com/ptitSeb/box64/commit/b0a203ef941a3bc201968494a70aab4d5446def6) — **experimental, not an official box64 release, not proven working** |
-| **Turnip** | [v27.0.0-20261129-r2](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261129-r2) — Turnip v27.0.0-20261129-r2 |
-| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261129-172249) |
+| **Box64EC (ARM64EC)** | [`4587782c2`](https://github.com/ptitSeb/box64/commit/4587782c2d2bddf66346842243ce6c161a7f30eb) — **experimental, not an official box64 release, not proven working** |
+| **Turnip** | [v27.0.0-20261129-r3](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261129-r3) — Turnip v27.0.0-20261129-r3 |
+| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261129-233808) |
 <!-- NIGHTLY-LATEST-END -->
 
 </details>
