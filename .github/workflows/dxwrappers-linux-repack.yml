@@ -28,6 +28,10 @@ on:
         description: 'Optional: only repack source files matching these names/globs, space separated (e.g. "dxvk-3.2.wcp dxvk-arm64ec-3.2.wcp"). Empty = every .wcp. Other -linux files stay as they are; the notes table still lists them all.'
         required: false
         default: ''
+      dest:
+        description: 'Optional: upload into this existing release instead of <source>-Linux (e.g. Dxvk-gplasync-Linux, one DroidDeck lists). Its notes keep their text; the package table is refreshed and a source line added.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -47,12 +51,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASES: ${{ github.event.inputs.releases }}
           PATTERNS: ${{ github.event.inputs.patterns }}
+          DEST_IN: ${{ github.event.inputs.dest }}
         run: |
           set -euo pipefail
           R="$GITHUB_REPOSITORY"
           FAILED=""
           for SRC in $RELEASES; do
-            DEST="${SRC}-Linux"
+            DEST="${DEST_IN:-${SRC}-Linux}"
             echo "::group::$SRC -> $DEST"
             work="$RUNNER_TEMP/$SRC"; rm -rf "$work"; mkdir -p "$work/in" "$work/out"
             if [ -n "$PATTERNS" ]; then
@@ -124,6 +129,9 @@ jobs:
             outs=("$work/out"/*.wcp)
             [ -e "${outs[0]}" ] || { echo "::error::$SRC: nothing repacked"; exit 1; }
 
+            if [ -n "$DEST_IN" ] && ! gh release view "$DEST" -R "$R" >/dev/null 2>&1; then
+              echo "::error::dest release $DEST does not exist"; exit 1
+            fi
             if ! gh release view "$DEST" -R "$R" >/dev/null 2>&1; then
               gh release create "$DEST" -R "$R" --target "$GITHUB_SHA" --latest=false \
                 --title "$SRC for Linux (glibc Proton, ARM64)" --notes "Being repacked."
@@ -131,6 +139,19 @@ jobs:
             gh release upload "$DEST" -R "$R" --clobber "${outs[@]}"
 
             list=$(gh release view "$DEST" -R "$R" --json assets --jq '.assets[].name' | grep -- '-linux\.wcp$' | sort -V)
+            if [ -n "$DEST_IN" ]; then
+              # shared release: keep its text, add one line for this source, refresh the table
+              gh release view "$DEST" -R "$R" --json body --jq .body | sed '/^| Package |/,$d' > "$work/head.md"
+              src_line="Also repacked here, same way: [$SRC](https://github.com/$R/releases/tag/$SRC)."
+              grep -qxF "$src_line" "$work/head.md" || { sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$work/head.md"; printf '\n%s\n\n' "$src_line" >> "$work/head.md"; }
+              { cat "$work/head.md"
+                echo "| Package |"; echo "| :--- |"
+                for a in $list; do echo "| \`$a\` |"; done
+              } > "$work/notes.md"
+              gh release edit "$DEST" -R "$R" --notes-file "$work/notes.md" --latest=false
+              echo "::endgroup::"
+              continue
+            fi
             { echo "The **$SRC** packages repacked for the **Linux Steam client** (Bannerlator, WinNative, DroidDeck), whose games run on glibc Protons (Valve's Proton ARM64, GE-Proton aarch64, proton-cachyos arm64)."
               echo
               echo "Same DLLs as [$SRC](https://github.com/$R/releases/tag/$SRC), nothing rebuilt: DXVK and VKD3D-Proton are Windows DLLs with no Linux side. Only the layout changes, to a Proton tree:"
