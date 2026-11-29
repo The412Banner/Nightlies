@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-11-29T00:58:16Z",
+  "triggered_at": "2026-11-29T08:19:33Z",
   "changed": [
     {
-      "repo": "doitsujin/dxvk",
-      "name": "DXVK",
-      "old": "1011dd9",
-      "new": "85ff301",
-      "full": "85ff3014ee30d10050d23d051c27122701b31acc",
-      "msg": "[dxvk] Point libdisplay-info fork to correct branch",
-      "date": "2026-11-28T21:10:49Z"
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "ca9c41c",
+      "new": "b0a203e",
+      "full": "b0a203ef941a3bc201968494a70aab4d5446def6",
+      "msg": "[LA64_DYNAREC] Restore x87 tags in adjust_arch (#4795)",
+      "date": "2026-11-29T07:42:18Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "7f6d869",
-      "new": "afec8ff",
-      "full": "afec8ff30389de8a236233b8b4401a1fd9a43a76",
-      "msg": "ac/spm: interleave the GL2C muxsel instances on GFX11+",
-      "date": "2026-11-28T22:06:33.000+00:00"
+      "old": "afec8ff",
+      "new": "6faf597",
+      "full": "6faf5977d56fb4d7b859a6047590e30b2573f811",
+      "msg": "nvk: Fix alignment for GetDeviceBufferMemoryRequirements()",
+      "date": "2026-11-29T04:58:50.000+00:00"
     }
   ]
 }
