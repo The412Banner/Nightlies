@@ -1,32 +1,32 @@
 {
-  "triggered_at": "2026-11-29T23:32:43Z",
+  "triggered_at": "2026-11-30T05:21:00Z",
   "changed": [
     {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "b0a203e",
-      "new": "4587782",
-      "full": "4587782c2d2bddf66346842243ce6c161a7f30eb",
-      "msg": "Added (very) partial support for x86 hardware breakpoint, used by some DRM",
-      "date": "2026-11-29T20:03:34Z"
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "d663eb8",
+      "new": "cbdc26b",
+      "full": "cbdc26b374817319d7af2fe1da4496d7348f1463",
+      "msg": "Merge pull request #6187 from Sonicadvance1/335",
+      "date": "2026-11-30T03:19:26Z"
     },
     {
-      "repo": "doitsujin/dxvk",
-      "name": "DXVK",
-      "old": "6ff50c0",
-      "new": "3ae9055",
-      "full": "3ae9055e2158d3d21e3cbc3756b5b7786e6309e8",
-      "msg": "[meta] Update dxbc-spirv",
-      "date": "2026-11-29T21:08:33Z"
+      "repo": "WinterSnowfall/d7vk",
+      "name": "D7VK (DDraw/D3D7)",
+      "old": "9fb6a2d",
+      "new": "5850fb2",
+      "full": "5850fb20f073e8d0ad0062d5f9895d25769e59dd",
+      "msg": "[meta] Add a driver dll entry for Intel",
+      "date": "2026-11-29T23:28:04Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "681b4df",
-      "new": "fe06c78",
-      "full": "fe06c784531ec3c4eef39465c43953215a8bf769",
-      "msg": "llvmpipe: don't read mesh primitive indices that were never written",
-      "date": "2026-11-29T21:41:47.000+00:00"
+      "old": "fe06c78",
+      "new": "ea263ee",
+      "full": "ea263eeb80f39b83dd6d8b91275f2dcd2ed54c2a",
+      "msg": "llvmpipe: align format cache, vertex buffer, and context to cache line size",
+      "date": "2026-11-29T23:17:25.000+00:00"
     }
   ]
 }
