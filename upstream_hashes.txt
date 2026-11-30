@@ -1,12 +1,12 @@
-https://github.com/ptitSeb/box64: 4587782c2d2bddf66346842243ce6c161a7f30eb
+https://github.com/ptitSeb/box64: 16bfa06f67ddc39239ec9b9db0fe9f534fa1a4f8
 https://github.com/Pipetto-crypto/box64: f1c8106614daf79c75eeb3929c094c4468b8ef1d
 https://github.com/FEX-Emu/FEX: cbdc26b374817319d7af2fe1da4496d7348f1463
-https://github.com/HansKristian-Work/vkd3d-proton: 71cae091b06571e51446cf2a937f0b04c237c04d
-https://github.com/doitsujin/dxvk: 3ae9055e2158d3d21e3cbc3756b5b7786e6309e8
+https://github.com/HansKristian-Work/vkd3d-proton: 125b1274228a650562fadfa7561b7b02789ac709
+https://github.com/doitsujin/dxvk: a541938e36e05871764eba77c324accfb864d2e1
 https://github.com/WinterSnowfall/d7vk: 5850fb20f073e8d0ad0062d5f9895d25769e59dd
-https://gitlab.freedesktop.org/mesa/mesa@main: ea263eeb80f39b83dd6d8b91275f2dcd2ed54c2a
+https://gitlab.freedesktop.org/mesa/mesa@main: f55756e65f30531fcf8e81d636a6f0ce83f49597
 https://github.com/K11MCH1/AdrenoToolsDrivers@latest-release: v840
 https://github.com/StevenMXZ/Adreno-Tools-Drivers@latest-release: v886.6
 https://github.com/whitebelyash/freedreno_turnip-CI@latest-release: stu_v2
 https://github.com/maxjivi05/Components@main: a5d5aedf00a22bf9c211f218a9afb3413cc1f803
-https://github.com/The412Banner/Banners-Turnip@latest-release: v27.0.0-20261130
+https://github.com/The412Banner/Banners-Turnip@latest-release: v27.0.0-20261130-r3
