@@ -1,41 +1,41 @@
 {
-  "triggered_at": "2026-11-30T17:53:23Z",
+  "triggered_at": "2026-12-01T08:12:13Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "4587782",
-      "new": "16bfa06",
-      "full": "16bfa06f67ddc39239ec9b9db0fe9f534fa1a4f8",
-      "msg": "[INTERP] Fixed overflow detection of div64 helper (for #4765)",
-      "date": "2026-11-30T16:09:34Z"
+      "old": "16bfa06",
+      "new": "e354b32",
+      "full": "e354b32f31324624310a88b26617228256a8d8a2",
+      "msg": "[WRAPPER] Keep parsing wide printf specs after space flags (#4808)",
+      "date": "2026-12-01T07:18:45Z"
+    },
+    {
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "cbdc26b",
+      "new": "324f17b",
+      "full": "324f17b1055d68fcc119676763a5cd0f6d73505a",
+      "msg": "Merge pull request #6189 from Sonicadvance1/336",
+      "date": "2026-11-30T23:59:55Z"
     },
     {
       "repo": "HansKristian-Work/vkd3d-proton",
       "name": "VKD3D-Proton",
-      "old": "71cae09",
-      "new": "125b127",
-      "full": "125b1274228a650562fadfa7561b7b02789ac709",
-      "msg": "vkd3d: Do not accept RESOURCE_STATE_COMMON as a trivial transition.",
-      "date": "2026-11-30T16:46:09Z"
-    },
-    {
-      "repo": "doitsujin/dxvk",
-      "name": "DXVK",
-      "old": "3ae9055",
-      "new": "a541938",
-      "full": "a541938e36e05871764eba77c324accfb864d2e1",
-      "msg": "[util] Remove bitvector class",
-      "date": "2026-11-30T13:53:05Z"
+      "old": "125b127",
+      "new": "020fc94",
+      "full": "020fc9441762f67a4176b702f47bfbf7a1972bb4",
+      "msg": "vkd3d: Get rid of OCCLUSION state handling on our end.",
+      "date": "2026-11-30T17:54:53Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "ea263ee",
-      "new": "f55756e",
-      "full": "f55756e65f30531fcf8e81d636a6f0ce83f49597",
-      "msg": "radv/ci: update flakes for all VKCTS jobs",
-      "date": "2026-11-30T15:35:32.000+00:00"
+      "old": "f55756e",
+      "new": "ef672c8",
+      "full": "ef672c887c6fe4ee38573903cd4c6b74f1ee0517",
+      "msg": "d3d12: Properly initialize d3d12_desired_resource_state",
+      "date": "2026-12-01T07:36:43.000+00:00"
     }
   ]
 }
