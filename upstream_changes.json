@@ -1,59 +1,59 @@
 {
-  "triggered_at": "2026-12-02T06:23:09Z",
+  "triggered_at": "2026-12-03T08:31:39Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "e354b32",
-      "new": "50da984",
-      "full": "50da984f1445908a92de56e2bee93ef6148464d2",
-      "msg": "[CI] Update Winlator build workflow (#4809)",
-      "date": "2026-12-01T16:44:09Z"
+      "old": "50da984",
+      "new": "76a690c",
+      "full": "76a690cf67ccdfd45900751873d972954001b12c",
+      "msg": "[LA64_DYNAREC] Fixed xmm and native flags restore on signals (#4820)",
+      "date": "2026-12-03T07:34:03Z"
     },
     {
       "repo": "FEX-Emu/FEX",
       "name": "FEX",
-      "old": "324f17b",
-      "new": "42b6753",
-      "full": "42b6753a226a4c6786eb4ff7d7a7e5295d303111",
-      "msg": "Merge pull request #6196 from lioncash/q",
-      "date": "2026-12-02T04:18:28Z"
+      "old": "42b6753",
+      "new": "efe2bb7",
+      "full": "efe2bb7c63733a9b8682913441e592119a0d3863",
+      "msg": "Merge pull request #6198 from lioncash/dot",
+      "date": "2026-12-02T19:33:07Z"
     },
     {
       "repo": "HansKristian-Work/vkd3d-proton",
       "name": "VKD3D-Proton",
-      "old": "020fc94",
-      "new": "55a2e43",
-      "full": "55a2e43b6048304aa3f4ef0f8b71c46762a926b6",
-      "msg": "dxil-spirv: Update submodule",
-      "date": "2026-12-01T16:52:31Z"
+      "old": "55a2e43",
+      "new": "55efc53",
+      "full": "55efc5324aec1c94387540d77df352a4f0435be3",
+      "msg": "vkd3d: Make use of EXT_cooperative_matrix_maintenance1.",
+      "date": "2026-12-02T16:52:08Z"
     },
     {
       "repo": "doitsujin/dxvk",
       "name": "DXVK",
-      "old": "a541938",
-      "new": "c5a1e63",
-      "full": "c5a1e6355114b03cea7782f9eb14abd129e218e3",
-      "msg": "[d3d9] Tighten up StretchRect conditions",
-      "date": "2026-12-01T19:20:11Z"
+      "old": "c5a1e63",
+      "new": "736e80b",
+      "full": "736e80bedeb48a74c882fef0f96745eacd694b4e",
+      "msg": "[dxvk] Defer queue thread initialization",
+      "date": "2026-12-02T20:41:04Z"
     },
     {
       "repo": "WinterSnowfall/d7vk",
       "name": "D7VK (DDraw/D3D7)",
-      "old": "5850fb2",
-      "new": "afe1764",
-      "full": "afe17643f75f7c8c48fac011937fda93e80b0e77",
-      "msg": "[meta] Add a driver dll entry for Intel",
-      "date": "2026-12-01T19:24:53Z"
+      "old": "afe1764",
+      "new": "66b1e81",
+      "full": "66b1e81aae935fab232fffc28bc984f35e5c3a5d",
+      "msg": "[meta] Introduce a 32-bit mode masking option",
+      "date": "2026-12-02T20:40:47Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "ef672c8",
-      "new": "f009868",
-      "full": "f009868e1375d068bae1c98ea1d36a6587c188fa",
-      "msg": "st/mesa: don't reuse the texture size when it has too few levels",
-      "date": "2026-12-02T05:23:53.000+00:00"
+      "old": "f009868",
+      "new": "eb17bcd",
+      "full": "eb17bcdd8b24425beeed43dc1f3c6932c9c7eb56",
+      "msg": "radv: use radv_graphics_state_key_init for generating the pipeline gfx state",
+      "date": "2026-12-03T07:32:06.000+00:00"
     }
   ]
 }
