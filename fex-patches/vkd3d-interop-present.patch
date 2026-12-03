@@ -1,6 +1,6 @@
 diff -ruN a/libs/vkd3d/device_vkd3d_ext.c b/libs/vkd3d/device_vkd3d_ext.c
---- a/libs/vkd3d/device_vkd3d_ext.c	2026-12-03 07:37:46.256992524 -0500
-+++ b/libs/vkd3d/device_vkd3d_ext.c	2026-12-03 07:37:46.268992524 -0500
+--- a/libs/vkd3d/device_vkd3d_ext.c	2026-12-03 07:40:58.756992451 -0500
++++ b/libs/vkd3d/device_vkd3d_ext.c	2026-12-03 07:40:58.776992451 -0500
 @@ -963,6 +963,7 @@
      else
      {
@@ -10,8 +10,8 @@ diff -ruN a/libs/vkd3d/device_vkd3d_ext.c b/libs/vkd3d/device_vkd3d_ext.c
          if (format)
          {
 diff -ruN a/libs/vkd3d/swapchain.c b/libs/vkd3d/swapchain.c
---- a/libs/vkd3d/swapchain.c	2026-12-03 07:37:46.252992524 -0500
-+++ b/libs/vkd3d/swapchain.c	2026-12-03 07:37:46.264992524 -0500
+--- a/libs/vkd3d/swapchain.c	2026-12-03 07:40:58.752992451 -0500
++++ b/libs/vkd3d/swapchain.c	2026-12-03 07:40:58.776992451 -0500
 @@ -2383,6 +2383,18 @@
      }
  }
@@ -41,14 +41,14 @@ diff -ruN a/libs/vkd3d/swapchain.c b/libs/vkd3d/swapchain.c
      if (blank_present)
          WARN("Application is presenting user index %u, but it has never been rendered to.\n", chain->request.user_index);
 diff -ruN a/libs/vkd3d/vkd3d_private.h b/libs/vkd3d/vkd3d_private.h
---- a/libs/vkd3d/vkd3d_private.h	2026-12-03 07:37:46.252992524 -0500
-+++ b/libs/vkd3d/vkd3d_private.h	2026-12-03 07:37:46.264992524 -0500
-@@ -1201,6 +1201,8 @@
+--- a/libs/vkd3d/vkd3d_private.h	2026-12-03 07:40:58.752992451 -0500
++++ b/libs/vkd3d/vkd3d_private.h	2026-12-03 07:40:58.772992451 -0500
+@@ -1198,6 +1198,8 @@
+     VkImageLayout common_layout;
+     D3D12_RESOURCE_STATES initial_state;
+     uint32_t initial_layout_transition;
++    /* Set when DXVK (D3D11On12) obtained the Vulkan image through ID3D12DXVKInteropDevice. */
++    bool dxvk_interop_used;
  
  #ifdef VKD3D_ENABLE_BREADCRUMBS
      bool initial_layout_transition_validate_only;
-+    /* Set when DXVK (D3D11On12) obtained the Vulkan image through ID3D12DXVKInteropDevice. */
-+    bool dxvk_interop_used;
- #endif
- 
-     struct d3d12_sparse_info sparse;
