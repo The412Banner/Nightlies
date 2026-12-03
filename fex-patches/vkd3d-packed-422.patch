@@ -1,0 +1,63 @@
+diff --color -ruN a/libs/vkd3d/resource.c b/libs/vkd3d/resource.c
+--- a/libs/vkd3d/resource.c	2026-12-03 06:37:06.928993913 -0500
++++ b/libs/vkd3d/resource.c	2026-12-03 06:37:07.016993913 -0500
+@@ -5606,6 +5606,14 @@
+         }
+     }
+ 
++    if (format->dxgi_format == DXGI_FORMAT_R8G8_B8G8_UNORM || format->dxgi_format == DXGI_FORMAT_G8R8_G8B8_UNORM)
++    {
++        /* VKD3D_PACKED_422: Vulkan's B8G8R8G8 / G8B8G8R8 4:2:2 formats hold D3D's R in their B position and vice versa. */
++        components->r = VK_COMPONENT_SWIZZLE_B;
++        components->b = VK_COMPONENT_SWIZZLE_R;
++        components->a = VK_COMPONENT_SWIZZLE_ONE;
++    }
++
+     if (format->dxgi_format == DXGI_FORMAT_B8G8R8X8_UNORM
+             || format->dxgi_format == DXGI_FORMAT_B8G8R8X8_UNORM_SRGB)
+     {
+diff --color -ruN a/libs/vkd3d/utils.c b/libs/vkd3d/utils.c
+--- a/libs/vkd3d/utils.c	2026-12-03 06:37:06.916993913 -0500
++++ b/libs/vkd3d/utils.c	2026-12-03 06:37:16.728993909 -0500
+@@ -777,6 +777,7 @@
+     VkFormatProperties3 properties;
+     DXGI_FORMAT dxgi_format;
+     unsigned int i, j;
++    char packed_422_env[8];
+     bool emulate_a8;
+ 
+     static const VkFormatFeatureFlags2 feature_mask =
+@@ -856,6 +857,33 @@
+         vkd3d_init_format_sample_counts(device, format);
+     }
+ 
++    /* VKD3D_PACKED_422=1: sampled-only packed 4:2:2 formats (used by the Xbox 360 backward compatibility emulator).
++     * Mapped to Vulkan's single-plane 4:2:2 formats; D3D names R and B the other way round, so views swap them
++     * (vkd3d_set_view_swizzle_for_format). Views carry no Y'CbCr conversion. */
++    if (vkd3d_get_env_var("VKD3D_PACKED_422", packed_422_env, sizeof(packed_422_env))
++            && packed_422_env[0] >= '1' && packed_422_env[0] <= '9')
++    {
++        static const struct vkd3d_format packed_422_formats[] =
++        {
++            {DXGI_FORMAT_R8G8_B8G8_UNORM, VK_FORMAT_B8G8R8G8_422_UNORM, 1, 2, 1, 4, VK_IMAGE_ASPECT_COLOR_BIT, 1},
++            {DXGI_FORMAT_G8R8_G8B8_UNORM, VK_FORMAT_G8B8G8R8_422_UNORM, 1, 2, 1, 4, VK_IMAGE_ASPECT_COLOR_BIT, 1},
++        };
++
++        for (i = 0; i < ARRAY_SIZE(packed_422_formats); ++i)
++        {
++            format = &formats[packed_422_formats[i].dxgi_format];
++            *format = packed_422_formats[i];
++            vkd3d_get_vk_format_properties(device, format->vk_format, &properties);
++            format->vk_image_tiling = VK_IMAGE_TILING_OPTIMAL;
++            format->vk_format_features = properties.optimalTilingFeatures;
++            format->vk_format_features_castable = properties.optimalTilingFeatures;
++            format->vk_format_features_buffer = 0;
++            vkd3d_init_format_sample_counts(device, format);
++            WARN("Packed 4:2:2 format %#x -> Vulkan %#x, optimal features %#llx.\n",
++                    format->dxgi_format, format->vk_format, (unsigned long long)format->vk_format_features);
++        }
++    }
++
+     device->formats = formats;
+ 
+     return S_OK;

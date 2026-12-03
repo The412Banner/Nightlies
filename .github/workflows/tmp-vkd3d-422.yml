@@ -1,0 +1,69 @@
+name: tmp vkd3d-proton 3.1 + packed 4:2:2 formats (test build)
+# Test build only (artifact, no release): vkd3d-proton 4522cc1a (= DroidDeck-Components DD-vkd3d-proton-arm64ec-3.1) + fex-patches/vkd3d-packed-422.patch.
+# Same toolchain as vkd3dProtons-standalone-nightly.yml (ARM64EC job). Delete this branch when done.
+on:
+  push:
+    branches: [ 'tmp/vkd3d-422' ]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends ca-certificates curl xz-utils git build-essential python3 pkg-config meson ninja-build wget unzip
+      - name: GLSLANG
+        run: |
+          wget -q https://github.com/KhronosGroup/glslang/releases/download/master-tot/glslang-master-linux-Release.zip
+          unzip -q glslang-master-linux-Release.zip -d glslang
+          echo "$PWD/glslang/bin" >> $GITHUB_PATH
+      - name: Toolchain
+        run: |
+          LLVM_MINGW_TAG="20251104"
+          wget -q "https://github.com/mstorsjo/llvm-mingw/releases/download/$LLVM_MINGW_TAG/llvm-mingw-$LLVM_MINGW_TAG-ucrt-ubuntu-22.04-x86_64.tar.xz" -O llvm.tar.xz
+          sudo mkdir -p /opt/llvm-mingw && sudo tar -C /opt/llvm-mingw --strip-components=1 -xJf llvm.tar.xz
+          echo "/opt/llvm-mingw/bin" >> $GITHUB_PATH
+      - name: Source + patch
+        run: |
+          git clone https://github.com/HansKristian-Work/vkd3d-proton src
+          git -C src checkout 4522cc1a8b1347f1ab1b0f7b14a23ed9444d95d1
+          git -C src submodule update --init --recursive
+          git -C src apply --verbose "$GITHUB_WORKSPACE/fex-patches/vkd3d-packed-422.patch"
+          grep -n "VKD3D_PACKED_422" src/libs/vkd3d/utils.c src/libs/vkd3d/resource.c
+      - name: Build ARM64EC
+        run: |
+          cat > arm64ec.txt <<CROSS
+          [binaries]
+          c = 'arm64ec-w64-mingw32-clang'
+          cpp = 'arm64ec-w64-mingw32-clang++'
+          ar = 'llvm-ar'
+          strip = 'llvm-strip'
+          windres = 'arm64ec-w64-mingw32-windres'
+          widl = 'arm64ec-w64-mingw32-widl'
+          pkg-config = 'pkg-config'
+          [host_machine]
+          system = 'windows'
+          cpu_family = 'aarch64'
+          cpu = 'aarch64'
+          endian = 'little'
+          CROSS
+          cd src
+          meson setup build-ec --cross-file ../arm64ec.txt -Dbuildtype=release -Dstrip=true
+          ninja -C build-ec -j $(nproc)
+      - name: Package
+        run: |
+          mkdir -p out
+          find src/build-ec -name d3d12.dll -exec cp -L {} out/ \;
+          find src/build-ec -name d3d12core.dll -exec cp -L {} out/ \;
+          llvm-strip --strip-all out/*.dll
+          sha256sum out/*.dll
+          strings -n 8 out/d3d12core.dll | grep -m2 -E "VKD3D_PACKED_422|Packed 4:2:2" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vkd3d-arm64ec-packed422
+          path: out/*.dll
