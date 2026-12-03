@@ -1,16 +1,54 @@
 diff -ruN a/libs/vkd3d/resource.c b/libs/vkd3d/resource.c
 --- a/libs/vkd3d/resource.c	2026-12-03 06:37:06.928993913 -0500
-+++ b/libs/vkd3d/resource.c	2026-12-03 06:37:07.016993913 -0500
-@@ -5606,6 +5606,14 @@
++++ b/libs/vkd3d/resource.c	2026-12-03 10:10:32.384989028 -0500
+@@ -5567,6 +5567,37 @@
+     return !!(*view = vkd3d_view_map_create_view(&resource->view_map, device, &key));
+ }
+ 
++static VkComponentSwizzle vkd3d_swizzle_from_char(char c)
++{
++    switch (c)
++    {
++        case 'r': return VK_COMPONENT_SWIZZLE_R;
++        case 'g': return VK_COMPONENT_SWIZZLE_G;
++        case 'b': return VK_COMPONENT_SWIZZLE_B;
++        case 'a': return VK_COMPONENT_SWIZZLE_A;
++        case '0': return VK_COMPONENT_SWIZZLE_ZERO;
++        default:  return VK_COMPONENT_SWIZZLE_ONE;
++    }
++}
++
++static void vkd3d_packed_422_swizzle(VkComponentMapping *components)
++{
++    static char swizzle[8];
++    char value[8];
++
++    if (!swizzle[0])
++    {
++        if (vkd3d_get_env_var("VKD3D_PACKED_422_SWIZZLE", value, sizeof(value)) && strlen(value) == 4)
++            memcpy(swizzle, value, 5);
++        else
++            memcpy(swizzle, "rbg1", 5);
++    }
++    components->r = vkd3d_swizzle_from_char(swizzle[0]);
++    components->g = vkd3d_swizzle_from_char(swizzle[1]);
++    components->b = vkd3d_swizzle_from_char(swizzle[2]);
++    components->a = vkd3d_swizzle_from_char(swizzle[3]);
++}
++
+ static void vkd3d_set_view_swizzle_for_format(VkComponentMapping *components,
+         const struct vkd3d_format *format, bool allowed_swizzle)
+ {
+@@ -5606,6 +5637,14 @@
          }
      }
  
 +    if (format->dxgi_format == DXGI_FORMAT_R8G8_B8G8_UNORM || format->dxgi_format == DXGI_FORMAT_G8R8_G8B8_UNORM)
 +    {
-+        /* VKD3D_PACKED_422: Vulkan's B8G8R8G8 / G8B8G8R8 4:2:2 formats hold D3D's R in their B position and vice versa. */
-+        components->r = VK_COMPONENT_SWIZZLE_B;
-+        components->b = VK_COMPONENT_SWIZZLE_R;
-+        components->a = VK_COMPONENT_SWIZZLE_ONE;
++        /* VKD3D_PACKED_422: channel order of the Vulkan 4:2:2 formats as sampled on Turnip (no Y'CbCr conversion)
++         * differs from D3D's. Default measured on the Xbox 360 backward compatibility emulator's videos;
++         * VKD3D_PACKED_422_SWIZZLE=<4 of rgba01> overrides it. */
++        vkd3d_packed_422_swizzle(components);
 +    }
 +
      if (format->dxgi_format == DXGI_FORMAT_B8G8R8X8_UNORM
