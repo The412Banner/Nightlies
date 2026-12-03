@@ -1,6 +1,6 @@
-diff --color -ruN a2/libs/vkd3d/device_vkd3d_ext.c b2/libs/vkd3d/device_vkd3d_ext.c
---- a/libs/vkd3d/device_vkd3d_ext.c	2026-12-03 07:34:08.208992608 -0500
-+++ b/libs/vkd3d/device_vkd3d_ext.c	2026-12-03 07:34:08.364992608 -0500
+diff -ruN a/libs/vkd3d/device_vkd3d_ext.c b/libs/vkd3d/device_vkd3d_ext.c
+--- a/libs/vkd3d/device_vkd3d_ext.c	2026-12-03 07:37:46.256992524 -0500
++++ b/libs/vkd3d/device_vkd3d_ext.c	2026-12-03 07:37:46.268992524 -0500
 @@ -963,6 +963,7 @@
      else
      {
@@ -9,9 +9,9 @@ diff --color -ruN a2/libs/vkd3d/device_vkd3d_ext.c b2/libs/vkd3d/device_vkd3d_ex
  
          if (format)
          {
-diff --color -ruN a2/libs/vkd3d/swapchain.c b2/libs/vkd3d/swapchain.c
---- a/libs/vkd3d/swapchain.c	2026-12-03 07:34:08.236992608 -0500
-+++ b/libs/vkd3d/swapchain.c	2026-12-03 07:34:08.368992608 -0500
+diff -ruN a/libs/vkd3d/swapchain.c b/libs/vkd3d/swapchain.c
+--- a/libs/vkd3d/swapchain.c	2026-12-03 07:37:46.252992524 -0500
++++ b/libs/vkd3d/swapchain.c	2026-12-03 07:37:46.264992524 -0500
 @@ -2383,6 +2383,18 @@
      }
  }
@@ -40,9 +40,9 @@ diff --color -ruN a2/libs/vkd3d/swapchain.c b2/libs/vkd3d/swapchain.c
  
      if (blank_present)
          WARN("Application is presenting user index %u, but it has never been rendered to.\n", chain->request.user_index);
-diff --color -ruN a2/libs/vkd3d/vkd3d_private.h b2/libs/vkd3d/vkd3d_private.h
---- a/libs/vkd3d/vkd3d_private.h	2026-12-03 07:34:08.264992608 -0500
-+++ b/libs/vkd3d/vkd3d_private.h	2026-12-03 07:34:08.364992608 -0500
+diff -ruN a/libs/vkd3d/vkd3d_private.h b/libs/vkd3d/vkd3d_private.h
+--- a/libs/vkd3d/vkd3d_private.h	2026-12-03 07:37:46.252992524 -0500
++++ b/libs/vkd3d/vkd3d_private.h	2026-12-03 07:37:46.264992524 -0500
 @@ -1201,6 +1201,8 @@
  
  #ifdef VKD3D_ENABLE_BREADCRUMBS
