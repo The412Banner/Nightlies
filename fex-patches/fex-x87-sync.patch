@@ -1,0 +1,57 @@
+diff --git a/Source/Windows/ARM64EC/Module.cpp b/Source/Windows/ARM64EC/Module.cpp
+index 167ae27..32aa4e9 100644
+--- a/Source/Windows/ARM64EC/Module.cpp
++++ b/Source/Windows/ARM64EC/Module.cpp
+@@ -7,6 +7,7 @@ $end_info$
+ */
+ 
+ #include <FEXCore/fextl/fmt.h>
++#include <cstdlib>
+ #include <FEXCore/Core/X86Enums.h>
+ #include <FEXCore/Core/SignalDelegator.h>
+ #include <FEXCore/Core/Context.h>
+@@ -739,6 +740,14 @@ public:
+ };
+ } // namespace Exception
+ 
++// FEX_SYNCX87CONTEXT=1: keep the x87 control, status and tag words across ARM64EC context round trips (see SyncThreadContext).
++static bool SyncX87Context = false;
++
++static void ReadSyncX87ContextSetting() {
++  const char* Value = getenv("FEX_SYNCX87CONTEXT");
++  SyncX87Context = Value && Value[0] >= '1' && Value[0] <= '9';
++}
++
+ extern "C" void SyncThreadContext(CONTEXT* Context) {
+   ProcessPendingCrossProcessEmulatorWork();
+   auto* Thread = GetCPUArea().ThreadState();
+@@ -750,6 +759,21 @@ extern "C" void SyncThreadContext(CONTEXT* Context) {
+ 
+   uint32_t StateEFlags = CTX->ReconstructCompactedEFLAGS(Thread, false, nullptr, 0);
+   Context->EFlags = (Context->EFlags & ECValidEFlagsMask) | (StateEFlags & ~ECValidEFlagsMask);
++
++  if (SyncX87Context && (Context->ContextFlags & CONTEXT_FLOATING_POINT) == CONTEXT_FLOATING_POINT) {
++    // Likewise only the x87 register values survive an ARM64EC context (packed into x6/x7/x9-x12/x15-x17/lr by
++    // StoreStateToPackedECContext); the control, status and tag words come back zeroed, which would unmask every
++    // x87 exception and empty the register stack. Merge them in from the current JIT state.
++    const auto& State = Thread->CurrentFrame->State;
++    Context->FltSave.ControlWord = State.FCW;
++    Context->FltSave.StatusWord = (State.flags[FEXCore::X86State::X87FLAG_IE_LOC] & 1) |
++                                  ((State.flags[FEXCore::X86State::X87FLAG_C0_LOC] & 1) << 8) |
++                                  ((State.flags[FEXCore::X86State::X87FLAG_C1_LOC] & 1) << 9) |
++                                  ((State.flags[FEXCore::X86State::X87FLAG_C2_LOC] & 1) << 10) |
++                                  ((State.flags[FEXCore::X86State::X87FLAG_TOP_LOC] & 7) << 11) |
++                                  ((State.flags[FEXCore::X86State::X87FLAG_C3_LOC] & 1) << 14);
++    Context->FltSave.TagWord = State.AbridgedFTW;
++  }
+   Exception::LoadStateFromECContext(Thread, *Context);
+ }
+ 
+@@ -759,6 +783,7 @@ NTSTATUS ProcessInit() {
+   }
+ 
+   FEX::Windows::InitCRTProcess();
++  ReadSyncX87ContextSetting();
+   FEX::Windows::SetupThreadHandlers();
+   const auto ExecutablePath = FEX::Windows::GetExecutableFilePath();
+   AppConfigName = FEX::Windows::BaseName(ExecutablePath);

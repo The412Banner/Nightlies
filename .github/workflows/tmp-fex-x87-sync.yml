@@ -1,0 +1,56 @@
+name: tmp FEX 2611.1 + x87 context sync (test build)
+# Test build only (artifact, no release): FEX-2611.1 + fex-patches/fex-x87-sync.patch, ARM64EC DLL.
+# Same toolchain and flags as fexcore-linux-stable.yml. Delete this branch when done.
+on:
+  push:
+    branches: [ 'tmp/fex-x87-sync' ]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends build-essential python3 pkg-config cmake ninja-build wget xz-utils git
+      - name: Toolchain
+        run: |
+          LLVM_MINGW_TAG="20251104"
+          wget -q "https://github.com/mstorsjo/llvm-mingw/releases/download/$LLVM_MINGW_TAG/llvm-mingw-$LLVM_MINGW_TAG-ucrt-ubuntu-22.04-x86_64.tar.xz" -O llvm.tar.xz
+          sudo mkdir -p /opt/llvm-mingw && sudo tar -C /opt/llvm-mingw --strip-components=1 -xJf llvm.tar.xz
+          echo "/opt/llvm-mingw/bin" >> $GITHUB_PATH
+      - name: Source + patch
+        run: |
+          git clone --recursive --depth 1 --branch FEX-2611.1 https://github.com/FEX-Emu/FEX.git source
+          git -C source describe --tags --abbrev=7 || true
+          git -C source apply --verbose "$GITHUB_WORKSPACE/fex-patches/fex-x87-sync.patch"
+          grep -n "FEX_SYNCX87CONTEXT" source/Source/Windows/ARM64EC/Module.cpp
+      - name: Build ARM64EC
+        run: |
+          cd source && mkdir build-ec && cd build-ec
+          cmake -G Ninja -Wno-dev \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE=../Data/CMake/toolchain_mingw.cmake \
+            -DMINGW_TRIPLE=arm64ec-w64-mingw32 \
+            -DCMAKE_INSTALL_PREFIX=/usr \
+            -DCMAKE_INSTALL_LIBDIR=/usr/lib/wine/aarch64-windows \
+            -DENABLE_JEMALLOC_GLIBC_ALLOC=False \
+            -DENABLE_LTO=False -DENABLE_ASSERTIONS=False -DBUILD_TESTING=False -DBUILD_TESTS=False \
+            ..
+          ninja -j $(nproc)
+          DESTDIR="$GITHUB_WORKSPACE/stage" ninja install
+      - name: Package
+        run: |
+          mkdir -p out
+          cp "$(find stage -type f -name '*.dll' | head -n 1)" out/libarm64ecfex.dll
+          /opt/llvm-mingw/bin/llvm-strip --strip-all out/libarm64ecfex.dll
+          sha256sum out/libarm64ecfex.dll
+          strings -n 8 out/libarm64ecfex.dll | grep -m2 -E "FEX-26|FEX_SYNCX87CONTEXT" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libarm64ecfex-x87sync
+          path: out/libarm64ecfex.dll
