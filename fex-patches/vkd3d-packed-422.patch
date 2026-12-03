@@ -1,4 +1,4 @@
-diff --color -ruN a/libs/vkd3d/resource.c b/libs/vkd3d/resource.c
+diff -ruN a/libs/vkd3d/resource.c b/libs/vkd3d/resource.c
 --- a/libs/vkd3d/resource.c	2026-12-03 06:37:06.928993913 -0500
 +++ b/libs/vkd3d/resource.c	2026-12-03 06:37:07.016993913 -0500
 @@ -5606,6 +5606,14 @@
@@ -16,9 +16,9 @@ diff --color -ruN a/libs/vkd3d/resource.c b/libs/vkd3d/resource.c
      if (format->dxgi_format == DXGI_FORMAT_B8G8R8X8_UNORM
              || format->dxgi_format == DXGI_FORMAT_B8G8R8X8_UNORM_SRGB)
      {
-diff --color -ruN a/libs/vkd3d/utils.c b/libs/vkd3d/utils.c
+diff -ruN a/libs/vkd3d/utils.c b/libs/vkd3d/utils.c
 --- a/libs/vkd3d/utils.c	2026-12-03 06:37:06.916993913 -0500
-+++ b/libs/vkd3d/utils.c	2026-12-03 06:37:16.728993909 -0500
++++ b/libs/vkd3d/utils.c	2026-12-03 09:53:37.348989415 -0500
 @@ -777,6 +777,7 @@
      VkFormatProperties3 properties;
      DXGI_FORMAT dxgi_format;
@@ -27,7 +27,7 @@ diff --color -ruN a/libs/vkd3d/utils.c b/libs/vkd3d/utils.c
      bool emulate_a8;
  
      static const VkFormatFeatureFlags2 feature_mask =
-@@ -856,6 +857,33 @@
+@@ -856,6 +857,44 @@
          vkd3d_init_format_sample_counts(device, format);
      }
  
@@ -48,13 +48,24 @@ diff --color -ruN a/libs/vkd3d/utils.c b/libs/vkd3d/utils.c
 +            format = &formats[packed_422_formats[i].dxgi_format];
 +            *format = packed_422_formats[i];
 +            vkd3d_get_vk_format_properties(device, format->vk_format, &properties);
-+            format->vk_image_tiling = VK_IMAGE_TILING_OPTIMAL;
-+            format->vk_format_features = properties.optimalTilingFeatures;
-+            format->vk_format_features_castable = properties.optimalTilingFeatures;
++            /* Same tiling choice as above: Turnip supports these formats with linear tiling only. */
++            if ((properties.optimalTilingFeatures & feature_mask) || !(properties.linearTilingFeatures & feature_mask))
++            {
++                format->vk_image_tiling = VK_IMAGE_TILING_OPTIMAL;
++                format->vk_format_features = properties.optimalTilingFeatures;
++            }
++            else
++            {
++                format->vk_image_tiling = VK_IMAGE_TILING_LINEAR;
++                format->vk_format_features = properties.linearTilingFeatures;
++            }
++            format->vk_format_features_castable = format->vk_format_features;
 +            format->vk_format_features_buffer = 0;
 +            vkd3d_init_format_sample_counts(device, format);
-+            WARN("Packed 4:2:2 format %#x -> Vulkan %#x, optimal features %#llx.\n",
-+                    format->dxgi_format, format->vk_format, (unsigned long long)format->vk_format_features);
++            WARN("Packed 4:2:2 format %#x -> Vulkan %#x, %s tiling, features %#llx.\n",
++                    format->dxgi_format, format->vk_format,
++                    format->vk_image_tiling == VK_IMAGE_TILING_LINEAR ? "linear" : "optimal",
++                    (unsigned long long)format->vk_format_features);
 +        }
 +    }
 +
