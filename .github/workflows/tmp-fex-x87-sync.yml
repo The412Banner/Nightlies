@@ -9,6 +9,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        variant: [ patched, plain ]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,8 +30,10 @@ jobs:
         run: |
           git clone --recursive --depth 1 --branch FEX-2611.1 https://github.com/FEX-Emu/FEX.git source
           git -C source describe --tags --abbrev=7 || true
-          git -C source apply --verbose "$GITHUB_WORKSPACE/fex-patches/fex-x87-sync.patch"
-          grep -n "FEX_SYNCX87CONTEXT" source/Source/Windows/ARM64EC/Module.cpp
+          if [ "${{ matrix.variant }}" = patched ]; then
+            git -C source apply --verbose "$GITHUB_WORKSPACE/fex-patches/fex-x87-sync.patch"
+            grep -n "FEX_SYNCX87CONTEXT" source/Source/Windows/ARM64EC/Module.cpp
+          fi
       - name: Build ARM64EC
         run: |
           cd source && mkdir build-ec && cd build-ec
@@ -52,5 +57,5 @@ jobs:
           strings -n 8 out/libarm64ecfex.dll | grep -m2 -E "FEX-26|FEX_SYNCX87CONTEXT" || true
       - uses: actions/upload-artifact@v4
         with:
-          name: libarm64ecfex-x87sync
+          name: libarm64ecfex-${{ matrix.variant }}
           path: out/libarm64ecfex.dll
