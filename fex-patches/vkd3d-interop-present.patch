@@ -1,0 +1,54 @@
+diff --color -ruN a2/libs/vkd3d/device_vkd3d_ext.c b2/libs/vkd3d/device_vkd3d_ext.c
+--- a/libs/vkd3d/device_vkd3d_ext.c	2026-12-03 07:34:08.208992608 -0500
++++ b/libs/vkd3d/device_vkd3d_ext.c	2026-12-03 07:34:08.364992608 -0500
+@@ -963,6 +963,7 @@
+     else
+     {
+         *vk_handle = (UINT64)resource_impl->res.vk_image;
++        resource_impl->dxvk_interop_used = true;
+ 
+         if (format)
+         {
+diff --color -ruN a2/libs/vkd3d/swapchain.c b2/libs/vkd3d/swapchain.c
+--- a/libs/vkd3d/swapchain.c	2026-12-03 07:34:08.236992608 -0500
++++ b/libs/vkd3d/swapchain.c	2026-12-03 07:34:08.368992608 -0500
+@@ -2383,6 +2383,18 @@
+     }
+ }
+ 
++/* VKD3D_INTEROP_PRESENT=1: a backbuffer only ever drawn through DXVK's D3D11On12 interop is presented, not blanked.
++ * The Xbox 360 backward compatibility emulator draws its boot video that way. */
++static bool vkd3d_interop_present_enabled(void)
++{
++    static int cached = -1;
++    char value[8];
++
++    if (cached < 0)
++        cached = vkd3d_get_env_var("VKD3D_INTEROP_PRESENT", value, sizeof(value)) && value[0] >= '1' && value[0] <= '9';
++    return cached > 0;
++}
++
+ static void dxgi_vk_swap_chain_record_render_pass(struct dxgi_vk_swap_chain *chain, VkCommandBuffer vk_cmd, uint32_t swapchain_index)
+ {
+     const struct vkd3d_vk_device_procs *vk_procs = &chain->queue->device->vk_procs;
+@@ -2402,6 +2414,8 @@
+      * it is valid, but we need to ignore the blit, just clear backbuffer. */
+     resource = chain->user.backbuffers[chain->request.user_index];
+     blank_present = vkd3d_atomic_uint32_load_explicit(&resource->initial_layout_transition, vkd3d_memory_order_relaxed) != 0;
++    if (blank_present && resource->dxvk_interop_used && vkd3d_interop_present_enabled())
++        blank_present = false;
+ 
+     if (blank_present)
+         WARN("Application is presenting user index %u, but it has never been rendered to.\n", chain->request.user_index);
+diff --color -ruN a2/libs/vkd3d/vkd3d_private.h b2/libs/vkd3d/vkd3d_private.h
+--- a/libs/vkd3d/vkd3d_private.h	2026-12-03 07:34:08.264992608 -0500
++++ b/libs/vkd3d/vkd3d_private.h	2026-12-03 07:34:08.364992608 -0500
+@@ -1201,6 +1201,8 @@
+ 
+ #ifdef VKD3D_ENABLE_BREADCRUMBS
+     bool initial_layout_transition_validate_only;
++    /* Set when DXVK (D3D11On12) obtained the Vulkan image through ID3D12DXVKInteropDevice. */
++    bool dxvk_interop_used;
+ #endif
+ 
+     struct d3d12_sparse_info sparse;

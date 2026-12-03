@@ -1,4 +1,4 @@
-name: tmp vkd3d-proton 3.1 + packed 4:2:2 formats (test build)
+name: tmp vkd3d-proton 3.1 + packed 4:2:2 formats + interop present (test build)
 # Test build only (artifact, no release): vkd3d-proton 4522cc1a (= DroidDeck-Components DD-vkd3d-proton-arm64ec-3.1) + fex-patches/vkd3d-packed-422.patch.
 # Same toolchain as vkd3dProtons-standalone-nightly.yml (ARM64EC job). Delete this branch when done.
 on:
@@ -35,6 +35,8 @@ jobs:
           git -C src submodule update --init --recursive
           git -C src apply --verbose "$GITHUB_WORKSPACE/fex-patches/vkd3d-packed-422.patch"
           grep -n "VKD3D_PACKED_422" src/libs/vkd3d/utils.c src/libs/vkd3d/resource.c
+          git -C src apply --verbose "$GITHUB_WORKSPACE/fex-patches/vkd3d-interop-present.patch"
+          grep -n "VKD3D_INTEROP_PRESENT\|dxvk_interop_used" src/libs/vkd3d/swapchain.c src/libs/vkd3d/device_vkd3d_ext.c src/libs/vkd3d/vkd3d_private.h
       - name: Build ARM64EC
         run: |
           cat > arm64ec.txt <<CROSS
@@ -62,7 +64,7 @@ jobs:
           find src/build-ec -name d3d12core.dll -exec cp -L {} out/ \;
           llvm-strip --strip-all out/*.dll
           sha256sum out/*.dll
-          strings -n 8 out/d3d12core.dll | grep -m2 -E "VKD3D_PACKED_422|Packed 4:2:2" || true
+          strings -n 8 out/d3d12core.dll | grep -m3 -E "VKD3D_PACKED_422|Packed 4:2:2|VKD3D_INTEROP_PRESENT" || true
       - uses: actions/upload-artifact@v4
         with:
           name: vkd3d-arm64ec-packed422
