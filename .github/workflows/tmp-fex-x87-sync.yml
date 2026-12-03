@@ -1,5 +1,5 @@
 name: tmp FEX 2611.1 + x87 context sync (test build)
-# Test build only (artifact, no release): FEX-2611.1 + fex-patches/fex-x87-sync.patch + fex-loop-suspend-check.patch, ARM64EC DLL.
+# Test build only (artifact, no release): FEX-2611.1 + fex-patches/fex-x87-sync.patch + fex-loop-suspend-check.patch + fex-safe-image-map.patch, ARM64EC DLL.
 # Same toolchain and flags as fexcore-linux-stable.yml. Delete this branch when done.
 on:
   push:
@@ -33,6 +33,8 @@ jobs:
           if [ "${{ matrix.variant }}" = patched ]; then
             git -C source apply --verbose "$GITHUB_WORKSPACE/fex-patches/fex-x87-sync.patch"
             git -C source apply --verbose "$GITHUB_WORKSPACE/fex-patches/fex-loop-suspend-check.patch"
+            git -C source apply --verbose "$GITHUB_WORKSPACE/fex-patches/fex-safe-image-map.patch"
+            grep -n "FEX_SAFEIMAGEMAP" source/Source/Windows/ARM64EC/Module.cpp
             grep -n "FEX_SYNCX87CONTEXT" source/Source/Windows/ARM64EC/Module.cpp
             grep -n "LoopSuspendCheck" source/FEXCore/Source/Interface/Core/JIT/BranchOps.cpp source/FEXCore/Source/Interface/Context/Context.h
           fi
@@ -56,7 +58,7 @@ jobs:
           cp "$(find stage -type f -name '*.dll' | head -n 1)" out/libarm64ecfex.dll
           /opt/llvm-mingw/bin/llvm-strip --strip-all out/libarm64ecfex.dll
           sha256sum out/libarm64ecfex.dll
-          strings -n 8 out/libarm64ecfex.dll | grep -m4 -E "FEX-26|FEX_SYNCX87CONTEXT|LOOPSUSPENDCHECK|LoopSuspendCheck" || true
+          strings -n 8 out/libarm64ecfex.dll | grep -m4 -E "FEX-26|FEX_SYNCX87CONTEXT|LOOPSUSPENDCHECK|LoopSuspendCheck|FEX_SAFEIMAGEMAP" || true
       - uses: actions/upload-artifact@v4
         with:
           name: libarm64ecfex-${{ matrix.variant }}

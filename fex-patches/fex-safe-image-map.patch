@@ -1,0 +1,61 @@
+diff --git a/Source/Windows/ARM64EC/Module.cpp b/Source/Windows/ARM64EC/Module.cpp
+index 32aa4e966..5660ad3a4 100644
+--- a/Source/Windows/ARM64EC/Module.cpp
++++ b/Source/Windows/ARM64EC/Module.cpp
+@@ -348,13 +348,16 @@ bool InitSyscalls() {
+   return true;
+ }
+ 
+-void HandleImageMap(uint64_t Address, bool MainImage = false) {
+-  fextl::string ModulePath = FEX::Windows::GetSectionFilePath(Address);
++void HandleImageMap(const fextl::string& ModulePath, uint64_t Address, bool MainImage = false) {
+   fextl::string ModuleName = fextl::string {FEX::Windows::BaseName(ModulePath)};
+   InvalidationTracker->HandleImageMap(ModuleName, Address);
+   ImageTracker->HandleImageMap(ModulePath, Address, MainImage);
+ }
+ 
++void HandleImageMap(uint64_t Address, bool MainImage = false) {
++  HandleImageMap(FEX::Windows::GetSectionFilePath(Address), Address, MainImage);
++}
++
+ void HandleImageUnmap(uint64_t Address, uint64_t Size) {
+   ImageTracker->HandleImageUnmap(Address, Size);
+ }
+@@ -748,6 +751,16 @@ static void ReadSyncX87ContextSetting() {
+   SyncX87Context = Value && Value[0] >= '1' && Value[0] <= '9';
+ }
+ 
++// FEX_SAFEIMAGEMAP=1: NotifyMapViewOfSection looks up the image path before taking ThreadCreationMutex.
++// The lookup allocates from the process heap, and a thread holding the heap lock can be waiting for
++// ThreadCreationMutex in NotifyMemoryAlloc (heap growth), which deadlocks both threads.
++static bool SafeImageMap = false;
++
++static void ReadSafeImageMapSetting() {
++  const char* Value = getenv("FEX_SAFEIMAGEMAP");
++  SafeImageMap = Value && Value[0] >= '1' && Value[0] <= '9';
++}
++
+ extern "C" void SyncThreadContext(CONTEXT* Context) {
+   ProcessPendingCrossProcessEmulatorWork();
+   auto* Thread = GetCPUArea().ThreadState();
+@@ -784,6 +797,7 @@ NTSTATUS ProcessInit() {
+ 
+   FEX::Windows::InitCRTProcess();
+   ReadSyncX87ContextSetting();
++  ReadSafeImageMapSetting();
+   FEX::Windows::SetupThreadHandlers();
+   const auto ExecutablePath = FEX::Windows::GetExecutableFilePath();
+   AppConfigName = FEX::Windows::BaseName(ExecutablePath);
+@@ -1109,7 +1123,11 @@ NTSTATUS NotifyMapViewOfSection(void* Unk1, void* Address, void* Unk2, SIZE_T Si
+     return STATUS_SUCCESS;
+   }
+ 
+-  {
++  if (SafeImageMap) {
++    const fextl::string ModulePath = FEX::Windows::GetSectionFilePath(reinterpret_cast<uint64_t>(Address));
++    std::scoped_lock Lock(ThreadCreationMutex);
++    HandleImageMap(ModulePath, reinterpret_cast<uint64_t>(Address));
++  } else {
+     std::scoped_lock Lock(ThreadCreationMutex);
+     HandleImageMap(reinterpret_cast<uint64_t>(Address));
+   }
