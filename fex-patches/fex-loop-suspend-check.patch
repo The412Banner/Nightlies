@@ -1,0 +1,78 @@
+diff --git a/FEXCore/Source/Interface/Config/Config.json.in b/FEXCore/Source/Interface/Config/Config.json.in
+index 602b2a50d..06769c3a6 100644
+--- a/FEXCore/Source/Interface/Config/Config.json.in
++++ b/FEXCore/Source/Interface/Config/Config.json.in
+@@ -10,6 +10,15 @@
+           "Can cause long JIT compilation times and stutter"
+         ]
+       },
++      "LoopSuspendCheck": {
++        "Type": "bool",
++        "Default": "false",
++        "AffectsCodeGen": "true",
++        "Desc": [
++          "Check the suspend doorbell before conditional branches back into the same multiblock",
++          "Without it a guest wait loop never sees a pending suspend or special APC"
++        ]
++      },
+       "MaxInst": {
+         "Type": "int32",
+         "Default": "5000",
+diff --git a/FEXCore/Source/Interface/Context/Context.h b/FEXCore/Source/Interface/Context/Context.h
+index 9b91055bd..e8157c5a6 100644
+--- a/FEXCore/Source/Interface/Context/Context.h
++++ b/FEXCore/Source/Interface/Context/Context.h
+@@ -351,6 +351,7 @@ public:
+     bool NeedsPendingInterruptFaultCheck {false};
+ 
+     FEX_CONFIG_OPT(Multiblock, MULTIBLOCK);
++    FEX_CONFIG_OPT(LoopSuspendCheck, LOOPSUSPENDCHECK);
+     FEX_CONFIG_OPT(SingleStepConfig, SINGLESTEP);
+     FEX_CONFIG_OPT(GdbServer, GDBSERVER);
+     FEX_CONFIG_OPT(Is64BitMode, IS64BIT_MODE);
+diff --git a/FEXCore/Source/Interface/Core/JIT/BranchOps.cpp b/FEXCore/Source/Interface/Core/JIT/BranchOps.cpp
+index c2b1d8e28..806cd9df7 100644
+--- a/FEXCore/Source/Interface/Core/JIT/BranchOps.cpp
++++ b/FEXCore/Source/Interface/Core/JIT/BranchOps.cpp
+@@ -250,6 +250,41 @@ DEF_OP(CondJump) {
+ 
+   auto TrueTargetLabel = JumpTarget(Op->TrueBlock);
+ 
++  if (CTX->Config.LoopSuspendCheck() && TrueTargetLabel->Backward.Location) {
++    // The taken path re-enters this multiblock past its entry point, so it would skip the suspend check.
++    ARMEmitter::ForwardLabel l_NotTaken;
++    if (Op->FromNZCV) {
++      (void)b(InvertCondition(MapCC(Op->Cond)), &l_NotTaken);
++    } else {
++      uint64_t Const;
++      const bool isConst = IsInlineConstant(Op->Cmp2, &Const);
++
++      auto Reg = GetReg(Op->Cmp1);
++      const auto Size = Op->CompareSize == IR::OpSize::i32Bit ? ARMEmitter::Size::i32Bit : ARMEmitter::Size::i64Bit;
++
++      LOGMAN_THROW_A_FMT(IsGPR(Op->Cmp1), "CondJump: Expected GPR");
++      LOGMAN_THROW_A_FMT(isConst, "CondJump: Expected constant source");
++
++      if (Op->Cond == IR::CondClass::EQ) {
++        (void)cbnz(Size, Reg, &l_NotTaken);
++      } else if (Op->Cond == IR::CondClass::NEQ) {
++        (void)cbz(Size, Reg, &l_NotTaken);
++      } else if (Op->Cond == IR::CondClass::TSTZ) {
++        (void)tbnz(Reg, Const, &l_NotTaken);
++      } else if (Op->Cond == IR::CondClass::TSTNZ) {
++        (void)tbz(Reg, Const, &l_NotTaken);
++      } else {
++        LOGMAN_THROW_A_FMT(false, "CondJump expected simple condition");
++      }
++    }
++    EmitSuspendInterruptCheck();
++    b_OrRestart(TrueTargetLabel);
++    (void)Bind(&l_NotTaken);
++
++    PendingTargetLabel = JumpTarget(Op->FalseBlock);
++    return;
++  }
++
+   if (Op->FromNZCV) {
+     b_OrRestart(MapCC(Op->Cond), TrueTargetLabel);
+   } else {
