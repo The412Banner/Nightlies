@@ -1,23 +1,32 @@
 {
-  "triggered_at": "2026-12-04T15:35:12Z",
+  "triggered_at": "2026-12-04T22:55:06Z",
   "changed": [
     {
-      "repo": "HansKristian-Work/vkd3d-proton",
-      "name": "VKD3D-Proton",
-      "old": "0959f0e",
-      "new": "16ff748",
-      "full": "16ff748bd71a8662ac993fdf66f79370357608c4",
-      "msg": "vkd3d: Treat CACHED_BIT as an optional type flag too.",
-      "date": "2026-12-04T11:20:09Z"
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "fee25a8",
+      "new": "18f5d52",
+      "full": "18f5d523395020de468d61bccfbf7e790b8c416f",
+      "msg": "Merge pull request #6203 from Sonicadvance1/341",
+      "date": "2026-12-04T22:54:28Z"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "069a0ce",
+      "new": "06ecdaa",
+      "full": "06ecdaa28da8ba07f7853d397040f7cc00207caa",
+      "msg": "[dxvk] Also try evicting dedicated allocations",
+      "date": "2026-12-04T19:50:23Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "88cac0c",
-      "new": "72be1e7",
-      "full": "72be1e7992774dbab695ba0891895dabba65f7c5",
-      "msg": "jay/ra: make pick_regs debug info more useful",
-      "date": "2026-12-04T14:35:38.000+00:00"
+      "old": "72be1e7",
+      "new": "fa5a7cc",
+      "full": "fa5a7cc10e98af16023c67eb7ecd6a9d679682a7",
+      "msg": "svga: use the NIR shader backend by default",
+      "date": "2026-12-04T21:50:38.000+00:00"
     }
   ]
 }
