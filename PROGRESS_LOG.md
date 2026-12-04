@@ -6,6 +6,23 @@
 
 ---
 
+## Session — 2026-12-04
+
+### [release] — VKD3D-Proton 3.2 stable (all places, like 3.1 + the DXVK 3.2 combined release)
+**Why:** user: "a new stable vkd3d released, can you make me stables like we have for dxvk in the past". Upstream v3.2 published 2026-12-04 10:07 EST, tag -> 16ff748b (= vkd3d-proton master HEAD).
+**Nightly:** no nightly had 16ff748b (last watcher run 01:55 EST) -> All-in-One dispatched on main d7fec4fd: run 47364513077, 19/19 green -> nightly-20261204-153048 / nightly-latest: VKD3D-Proton-3.2-16ff748b.wcp + -arm64ec-3.2-16ff748b.wcp.
+**Stables:** `vkd3d-stable-repack.yml` version=3.2.
+- Dry run 47366059585: all checks passed; the strip left code/data/exports unchanged.
+- Real run 47366359731: `Vkd3d-proton` + vkd3d-proton-3.2.wcp 4,085,988 B sha256 1658d942…127a; `VKD3D-PROTON-ARM` + vkd3d-proton-arm64ec-3.2.wcp 4,096,321 B b96df298…52c3. Notes say "Current version: 3.2"; components JSON refreshed.
+- Checks: live downloads == GitHub digests; contents == dry run; profile.json versionName 3.2 / 3.2-arm64ec, 4 DLLs, root-owned; d3d12core.dll build id 0x16ff748bd71a866 == tag commit.
+**Linux:** `vkd3d-linux-stable.yml` 3.2, dry run 47366612178, then real 47366818236 -> `Vkd3d-proton-Linux` + vkd3d-proton-3.2-linux.wcp 3,267,734 B 57f91ad1…a06f and vkd3d-proton-arm64ec-3.2-linux.wcp 3,288,754 B f5ccf9c4…fa11. All 8 DLLs byte-identical to the stables.
+**Combined release:** `vkd3d-proton-3.2` "VKD3D-Proton 3.2 Stable — all flavors" (tag -> 7ff9d54d, not Latest, not prerelease). The same 2 .wcp files (digests == flavour releases); notes cover the files, the Linux pair link and the upstream changes.
+**Catalogs:**
+- winlator-contents main c857c911: +2 rows next to the 3.1 rows, 227 rows; backup refs/backup/20261204/main-before-vkd3d-3.2-stable = de63e84.
+- nightlies_components.json 1135 entries (runs 47366444615 / 47366472180) lists both stables.
+**Proof level:** CI-green + files checked. NOT device-tested.
+**Open:** DroidDeck-Components `linux-stable` DD-* copies (made for 3.1 on request) not made; the xbox 4:2:2 vkd3d build is still 3.1-based.
+
 ## Session — 2026-11-29
 
 ### [release assets] — A6xx DXVK 3.2 + 3.1 GPLAsync for DroidDeck's Components screen (feat/repack-dest ee113534, NOT merged)
