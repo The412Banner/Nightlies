@@ -1,50 +1,23 @@
 {
-  "triggered_at": "2026-12-04T06:55:58Z",
+  "triggered_at": "2026-12-04T15:35:12Z",
   "changed": [
-    {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "efe2bb7",
-      "new": "fee25a8",
-      "full": "fee25a8b2e584dabc1dc2baebfe511d50252e7b6",
-      "msg": "Merge pull request #6195 from javelina-pkwy/fix/rdrand-fallbback-oryon",
-      "date": "2026-12-03T20:39:27Z"
-    },
     {
       "repo": "HansKristian-Work/vkd3d-proton",
       "name": "VKD3D-Proton",
-      "old": "55efc53",
-      "new": "0959f0e",
-      "full": "0959f0e49d67d28d02f3dcc529435dfbeefb5d1c",
-      "msg": "meta: Changelog for 3.2.",
-      "date": "2026-12-03T10:26:21Z"
-    },
-    {
-      "repo": "doitsujin/dxvk",
-      "name": "DXVK",
-      "old": "736e80b",
-      "new": "069a0ce",
-      "full": "069a0ce158b54319d29efdf89d847346624755d4",
-      "msg": "[d3d11] Also allow newer interfaces in CreateDeviceContextState",
-      "date": "2026-12-03T21:38:19Z"
-    },
-    {
-      "repo": "WinterSnowfall/d7vk",
-      "name": "D7VK (DDraw/D3D7)",
-      "old": "66b1e81",
-      "new": "c714cbb",
-      "full": "c714cbb7813f4123ec18b4460d9d342a6f8d158d",
-      "msg": "[meta] Implement an alternate mode ordering option",
-      "date": "2026-12-03T20:14:08Z"
+      "old": "0959f0e",
+      "new": "16ff748",
+      "full": "16ff748bd71a8662ac993fdf66f79370357608c4",
+      "msg": "vkd3d: Treat CACHED_BIT as an optional type flag too.",
+      "date": "2026-12-04T11:20:09Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "eb17bcd",
-      "new": "88cac0c",
-      "full": "88cac0c436c7fcf6f8b196808aeb525babf84a6b",
-      "msg": "d3d12: Keep valid_buffer_range in sync across copies, replaces, and TC maps",
-      "date": "2026-12-04T04:13:57.000+00:00"
+      "old": "88cac0c",
+      "new": "72be1e7",
+      "full": "72be1e7992774dbab695ba0891895dabba65f7c5",
+      "msg": "jay/ra: make pick_regs debug info more useful",
+      "date": "2026-12-04T14:35:38.000+00:00"
     }
   ]
 }
