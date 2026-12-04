@@ -51,17 +51,17 @@ A single JSON index of every component published here — point any compatible W
 <!-- NIGHTLY-LATEST-START -->
 | | |
 | :--- | :--- |
-| **Release** | [🔗 nightly-20261204-173926](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261204-173926) |
-| **FEXCore** | [`fee25a8b2`](https://github.com/FEX-Emu/FEX/commit/fee25a8b2) — FEX-2611+151-Nightly-fee25a8b2 |
+| **Release** | [🔗 nightly-20261204-230911](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261204-230911) |
+| **FEXCore** | [`18f5d5233`](https://github.com/FEX-Emu/FEX/commit/18f5d5233) — FEX-2612+2-Nightly-18f5d5233 |
 | **VKD3D-Proton (Std)** | [`16ff748b`](https://github.com/HansKristian-Work/vkd3d-proton/commit/16ff748b) |
 | **VKD3D-Proton (ARM64EC)** | [`16ff748b`](https://github.com/HansKristian-Work/vkd3d-proton/commit/16ff748b) |
-| **DXVK (GPLAsync)** | [`069a0ce1`](https://github.com/doitsujin/dxvk/commit/069a0ce1) |
-| **DXVK (ARM64EC)** | [`069a0ce1`](https://github.com/doitsujin/dxvk/commit/069a0ce1) |
+| **DXVK (GPLAsync)** | [`06ecdaa2`](https://github.com/doitsujin/dxvk/commit/06ecdaa2) |
+| **DXVK (ARM64EC)** | [`06ecdaa2`](https://github.com/doitsujin/dxvk/commit/06ecdaa2) |
 | **D7VK (DDraw/D3D7)** | [`c714cbb78`](https://github.com/WinterSnowfall/d7vk/commit/c714cbb78) — DDraw Wrapper slot; `.tzst` = bundled-asset refresh |
 | **Box64** | [ptitSeb/box64](https://github.com/ptitSeb/box64/commits/main) + [Pipetto/box64](https://github.com/Pipetto-crypto/box64/commits/main) |
 | **Box64EC (ARM64EC)** | [`76a690cf6`](https://github.com/ptitSeb/box64/commit/76a690cf67ccdfd45900751873d972954001b12c) — **experimental, not an official box64 release, not proven working** |
 | **Turnip** | [v27.0.0-20261204-r2](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261204-r2) — Turnip v27.0.0-20261204-r2 |
-| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261204-173926) |
+| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261204-230911) |
 <!-- NIGHTLY-LATEST-END -->
 
 </details>
