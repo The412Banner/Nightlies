@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2026-12-05T03:59:39Z",
+  "triggered_at": "2026-12-05T13:03:29Z",
   "changed": [
+    {
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "06ecdaa",
+      "new": "2af99a7",
+      "full": "2af99a7fe0e0e6370e5ebaa267459ba4fc639751",
+      "msg": "[meta] Update dxbc-spirv",
+      "date": "2026-12-05T12:43:14Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "fa5a7cc",
-      "new": "14a8017",
-      "full": "14a8017aafb87f471b43274912ca75947c04c6a1",
-      "msg": "anv: calculate TRVADataValue based on va.trtt.addr",
-      "date": "2026-12-05T02:12:14.000+00:00"
+      "old": "14a8017",
+      "new": "7841ff3",
+      "full": "7841ff3a9db769ae3f6206fcd1884c315b6cc700",
+      "msg": "jay: Make SWAP lowering friendly to Xe3P restrictions",
+      "date": "2026-12-05T10:02:00.000+00:00"
     }
   ]
 }
