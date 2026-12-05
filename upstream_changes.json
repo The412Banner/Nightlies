@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-12-05T13:03:29Z",
+  "triggered_at": "2026-12-05T21:39:21Z",
   "changed": [
     {
-      "repo": "doitsujin/dxvk",
-      "name": "DXVK",
-      "old": "06ecdaa",
-      "new": "2af99a7",
-      "full": "2af99a7fe0e0e6370e5ebaa267459ba4fc639751",
-      "msg": "[meta] Update dxbc-spirv",
-      "date": "2026-12-05T12:43:14Z"
+      "repo": "WinterSnowfall/d7vk",
+      "name": "D7VK (DDraw/D3D7)",
+      "old": "c714cbb",
+      "new": "a17f6b7",
+      "full": "a17f6b7389ddaf5000a6a919c9040916ec7071ed",
+      "msg": "[meta] Implement an alternate mode ordering option",
+      "date": "2026-12-05T15:39:26Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "14a8017",
-      "new": "7841ff3",
-      "full": "7841ff3a9db769ae3f6206fcd1884c315b6cc700",
-      "msg": "jay: Make SWAP lowering friendly to Xe3P restrictions",
-      "date": "2026-12-05T10:02:00.000+00:00"
+      "old": "7841ff3",
+      "new": "aef7195",
+      "full": "aef7195d4f0eb45087c1d3c2baa596595efe6d96",
+      "msg": "nv50/ci: update nv96 results",
+      "date": "2026-12-05T20:07:36.000+01:00"
     }
   ]
 }
