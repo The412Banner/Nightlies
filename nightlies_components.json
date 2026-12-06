@@ -1117,27 +1117,27 @@
   },
   {
     "type": "Box64",
-    "verName": "Box64-0.4.5-608b74d1a-Bionic",
+    "verName": "Box64-0.4.5-68979fc23-Bionic",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-608b74d1a-Bionic.wcp"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-68979fc23-Bionic.wcp"
   },
   {
     "type": "Box64",
-    "verName": "Box64-0.4.5-608b74d1a-Bionic",
+    "verName": "Box64-0.4.5-68979fc23-Bionic",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-608b74d1a-Bionic.zip"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-68979fc23-Bionic.zip"
   },
   {
     "type": "Box64",
-    "verName": "Box64-0.4.5-f8d3404c5-Native",
+    "verName": "Box64-0.4.5-6ec46cf0c-Native",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-f8d3404c5-Native.wcp"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-6ec46cf0c-Native.wcp"
   },
   {
     "type": "Box64",
-    "verName": "Box64-0.4.5-f8d3404c5-Native",
+    "verName": "Box64-0.4.5-6ec46cf0c-Native",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-f8d3404c5-Native.zip"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-6ec46cf0c-Native.zip"
   },
   {
     "type": "Box64",
@@ -1309,15 +1309,15 @@
   },
   {
     "type": "WOWBox64",
-    "verName": "WOWBox64-0.4.5-55a7be17c",
+    "verName": "WOWBox64-0.4.5-68979fc23",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/WOWBox64-0.4.5-55a7be17c.wcp"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/WOWBox64-0.4.5-68979fc23.wcp"
   },
   {
     "type": "WOWBox64",
-    "verName": "WOWBox64-0.4.5-55a7be17c",
+    "verName": "WOWBox64-0.4.5-68979fc23",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/WOWBox64-0.4.5-55a7be17c.zip"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/WOWBox64-0.4.5-68979fc23.zip"
   },
   {
     "type": "WOWBox64",
