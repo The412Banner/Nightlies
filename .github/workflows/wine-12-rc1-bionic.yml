@@ -54,7 +54,8 @@ jobs:
             gcc-multilib g++-multilib \
             libfreetype6-dev libfreetype6-dev:i386 \
             libpng-dev libpng-dev:i386 \
-            zlib1g-dev zlib1g-dev:i386
+            zlib1g-dev zlib1g-dev:i386 \
+            libwayland-bin
 
       - name: Download and extract termuxfs for ${{ matrix.arch }}
         run: |
@@ -204,6 +205,19 @@ jobs:
             [ -s "$W/$f" ] || { echo "FAIL: missing $f"; exit 1; }
           done
           echo "DirectAudio present."
+
+      - name: Verify Wayland driver + bundled Wayland drivers (v19 Wayland)
+        run: |
+          set -e
+          OUT="$HOME/compiled-files-aarch64"
+          for f in lib/wine/aarch64-unix/winewayland.so lib/wine/aarch64-windows/winewayland.drv \
+                   lib/libwayland-client.so lib/libxkbcommon.so lib/libvulkan_freedreno_wayland.so \
+                   share/vulkan/icd.d/banner_wayland_turnip.json lib/libEGL.so.1 share/X11/xkb/rules/evdev.xml; do
+            [ -s "$OUT/$f" ] || { echo "FAIL: missing $f"; exit 1; }
+          done
+          strings "$OUT/lib/wine/aarch64-unix/winewayland.so" | grep -q "banner_desktop_v1" || { echo "FAIL: winewayland without banner_desktop_v1"; exit 1; }
+          strings "$OUT/lib/wine/aarch64-unix/winewayland.so" | grep -q "BANNER_WAYLAND_VK_VARIANT" || { echo "FAIL: winewayland without bundled-driver selection"; exit 1; }
+          echo "Wayland driver + bundled drivers present."
 
       - name: Verify FEX-unixlib $PREFIX/lib/wine search compiled in
         run: |
