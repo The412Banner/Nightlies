@@ -1,0 +1,227 @@
+name: Wine 12.0-rc1 arm64ec bionic layer (proton-wine wine-12-rc1)
+
+# Vanilla WineHQ 12.0-rc1 (tag wine-12.0-rc1, 42c95e676ec8) + bionic/arm64ec patch overlay
+# (wine_11.16 lineage, refitted for 12.0-rc1; X11 fixes from proton_11.14.1-DroidDeck).
+# arm64ec-only (no x86_64 leg). Triggers ONLY on this branch + manual dispatch. No release job:
+# stops at the .wcp artifact for device tests.
+
+# Builds The412Banner/proton-wine branch wine-12-rc1 here: GitHub reports Actions as disabled for
+# proton-wine (dispatch -> HTTP 422 "Actions has been disabled for this repository", 2026-12-06),
+# so the source is checked out from proton-wine and only the runner is this repo's.
+on:
+  push:
+    branches: [ build/wine-12-rc1 ]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: proton-wine ref to build
+        default: wine-12-rc1
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        arch: [aarch64]
+      fail-fast: false
+
+    steps:
+      - name: Free up disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf /usr/local/share/boost
+          sudo rm -rf "$AGENT_TOOLSDIRECTORY"
+          df -h
+
+      - name: Checkout proton-wine (wine-12-rc1)
+        uses: actions/checkout@v4
+        with:
+          repository: The412Banner/proton-wine
+          ref: ${{ github.event.inputs.ref || 'wine-12-rc1' }}
+          submodules: recursive
+
+      - name: Show source commit
+        run: git log -1 --format='%H %s'
+
+      - name: Set up build environment
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential git wget curl unzip flex bison gettext \
+            autoconf automake libtool pkg-config mingw-w64 \
+            gcc-multilib g++-multilib \
+            libfreetype6-dev libfreetype6-dev:i386 \
+            libpng-dev libpng-dev:i386 \
+            zlib1g-dev zlib1g-dev:i386
+
+      - name: Download and extract termuxfs for ${{ matrix.arch }}
+        run: |
+          mkdir -p $HOME/termuxfs/${{ matrix.arch }}
+          cd $HOME/termuxfs/${{ matrix.arch }}
+          wget https://github.com/GameNative/termux-on-gha/releases/download/build-20260218/termuxfs-${{ matrix.arch }}.tar
+          tar -xf termuxfs-${{ matrix.arch }}.tar
+          ls -la $HOME/termuxfs/${{ matrix.arch }}/
+
+      - name: Cache Android NDK
+        id: cache-ndk
+        uses: actions/cache@v4
+        with:
+          path: ~/Android/Sdk/ndk/27.3.13750724
+          key: android-ndk-r27d
+
+      - name: Set up Android NDK
+        if: steps.cache-ndk.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p $HOME/Android/Sdk/ndk
+          cd $HOME/Android/Sdk/ndk
+          wget https://dl.google.com/android/repository/android-ndk-r27d-linux.zip
+          unzip -q android-ndk-r27d-linux.zip
+          mv android-ndk-r27d 27.3.13750724
+
+      - name: Cache LLVM MinGW toolchain
+        id: cache-llvm-mingw
+        uses: actions/cache@v4
+        with:
+          path: ~/toolchains/llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64
+          key: bylaws-llvm-mingw-20250920
+
+      - name: Set up LLVM MinGW toolchain
+        if: steps.cache-llvm-mingw.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p $HOME/toolchains
+          cd $HOME/toolchains
+          wget https://github.com/bylaws/llvm-mingw/releases/download/20250920/llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64.tar.xz
+          tar -xf llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64.tar.xz
+
+      - name: Run autogen.sh (aarch64)
+        run: bash autogen.sh --aarch64
+
+      - name: Cache wine-tools
+        id: cache-wine-tools
+        uses: actions/cache@v4
+        with:
+          path: wine-tools
+          key: wine-tools-w12rc1-${{ hashFiles('configure.ac', 'configure') }}
+
+      - name: Install ccache
+        run: sudo apt-get install -y ccache
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: ccache-w12rc1-sdk28-aarch64-${{ github.sha }}
+          restore-keys: |
+            ccache-w12rc1-sdk28-aarch64-
+
+      - name: Build wine-tools (step 0)
+        if: steps.cache-wine-tools.outputs.cache-hit != 'true'
+        run: bash build-scripts/build-step0.sh
+
+      - name: Build sysvshm library
+        run: bash build-scripts/build-step-arm64ec.sh --build-sysvshm
+
+      - name: Configure
+        run: bash build-scripts/build-step-arm64ec.sh --configure
+
+      - name: Build
+        run: bash build-scripts/build-step-arm64ec.sh --build
+
+      - name: ccache stats
+        if: always()
+        run: ccache -s || true
+
+      - name: Install
+        run: bash build-scripts/build-step-arm64ec.sh --install
+
+      - name: Verify wine tree is real (fail on hollow build)
+        run: |
+          set -e
+          OUT="$HOME/compiled-files-aarch64"
+          echo "=== tree sizes ==="; du -sh "$OUT"/bin "$OUT"/lib "$OUT"/share 2>/dev/null || true
+          unixdir="$OUT/lib/wine/aarch64-unix"
+          fail=0
+          [ -d "$unixdir" ] || { echo "MISSING aarch64-unix dir"; fail=1; }
+          [ -s "$unixdir/ntdll.so" ] || { echo "MISSING/empty ntdll.so"; fail=1; }
+          [ -s "$unixdir/wine" ]     || { echo "MISSING/empty unix wine loader"; fail=1; }
+          # bin/wine + bin/wine-preloader must be resolvable symlinks to the loader (the app
+          # execs bin/wine). -e follows the symlink, so a dangling link fails here too.
+          [ -e "$OUT/bin/wine" ]           || { echo "MISSING/dangling bin/wine"; fail=1; }
+          [ -e "$OUT/bin/wine-preloader" ] || { echo "MISSING/dangling bin/wine-preloader"; fail=1; }
+          [ -s "$OUT/lib/wine/aarch64-windows/ntdll.dll" ] || { echo "MISSING/empty arm64ec ntdll.dll"; fail=1; }
+          so_count=$(find "$unixdir" -name '*.so' 2>/dev/null | wc -l)
+          pe_count=$(find "$OUT/lib/wine/aarch64-windows" -name '*.dll' 2>/dev/null | wc -l)
+          echo "aarch64-unix .so=$so_count ; aarch64-windows .dll=$pe_count"
+          [ "$so_count" -ge 10 ] || { echo "too few unix .so ($so_count)"; fail=1; }
+          [ "$pe_count" -ge 50 ] || { echo "too few arm64ec PE dll ($pe_count)"; fail=1; }
+          [ "$fail" = 0 ] || { echo "HOLLOW BUILD - refusing to package"; exit 1; }
+          echo "wine tree looks real."
+
+      - name: Verify esync compiled ENABLED (not the eventfd stub)
+        run: |
+          set -e
+          OUT="$HOME/compiled-files-aarch64"
+          NTDLL="$OUT/lib/wine/aarch64-unix/ntdll.so"
+          # The client esync do_esync() is #ifdef HAVE_SYS_EVENTFD_H: the real branch checks
+          # WINEESYNC; the #else stub prints "eventfd not supported" and disables esync. If the
+          # header guard wasn't set, we ship a permanently-disabled esync (device shows
+          # "fixme:esync:do_esync eventfd not supported"). Gate on the stub string being ABSENT.
+          if strings "$NTDLL" | grep -q "eventfd not supported"; then
+            echo "FAIL: esync compiled as the DISABLED eventfd stub (HAVE_SYS_EVENTFD_H not set)"; exit 1
+          fi
+          # And the real branch's WINEESYNC handling must be present.
+          strings "$NTDLL" | grep -q "WINEESYNC" || { echo "FAIL: WINEESYNC string missing - esync not compiled in"; exit 1; }
+          echo "esync compiled ENABLED (no eventfd stub; WINEESYNC present)."
+
+      - name: Verify FEX-unixlib $PREFIX/lib/wine search compiled in
+        run: |
+          set -e
+          OUT="$HOME/compiled-files-aarch64"
+          NTDLL="$OUT/lib/wine/aarch64-unix/ntdll.so"
+          # The dll_paths injection (common/dlls_ntdll_unix_loader_prefix_dllpath.patch) adds
+          # $PREFIX/lib/wine so the native load_unixlib_by_name finds the host-placed FEX .so
+          # (device-proven: chip -> unixlib, libarm64ecfex.so file-backed). If the patch was
+          # silently skipped by the tolerant apply loop, the trace literal won't be present.
+          strings "$NTDLL" | grep -q "added FEX unixlib search dir" || { echo "FAIL: FEX-unixlib dll_paths injection NOT compiled in (patch skipped?)"; exit 1; }
+          echo "FEX-unixlib search present (\$PREFIX/lib/wine injected into dll_paths)."
+
+      - name: Download prefixPack.txz
+        run: |
+          wget https://github.com/GameNative/bionic-prefix-files/raw/main/prefixPack-arm64ec.txz -O $GITHUB_WORKSPACE/prefixPack.txz
+
+      - name: Generate profile.json (Wine type; versionName 12.0-1 = rc1, Bannerlator WineInfo needs numbers)
+        run: |
+          cat > $GITHUB_WORKSPACE/profile.json << 'EOF'
+          {
+            "type": "Wine",
+            "versionName": "12.0-1-arm64ec",
+            "versionCode": 0,
+            "description": "WineHQ 12.0-rc1 arm64ec (bionic), listed as 12.0-1 (Bannerlator version names are numbers only; 12.0-N = rcN): upstream wine-12.0-rc1 + Android patch overlay. Needs a fresh arm64ec container.",
+            "files": [],
+            "wine": {
+              "binPath": "bin",
+              "libPath": "lib",
+              "prefixPack": "prefixPack.txz"
+            }
+          }
+          EOF
+          cat $GITHUB_WORKSPACE/profile.json
+
+      - name: Package .wcp (zstd)
+        run: |
+          OUTPUT_DIR="$HOME/compiled-files-aarch64"
+          cd $OUTPUT_DIR
+          cp $GITHUB_WORKSPACE/prefixPack.txz .
+          cp $GITHUB_WORKSPACE/profile.json .
+          tar -I 'zstd -T0 -19' -cf wine-12.0-rc1-arm64ec.wcp bin lib share prefixPack.txz profile.json
+          mv wine-12.0-rc1-arm64ec.wcp $GITHUB_WORKSPACE/
+          ls -lah $GITHUB_WORKSPACE/wine-12.0-rc1-arm64ec.wcp
+
+      - name: Upload .wcp artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wine-12.0-rc1-arm64ec
+          path: wine-12.0-rc1-arm64ec.wcp
+          retention-days: 30
