@@ -159,21 +159,17 @@ jobs:
           [ "$fail" = 0 ] || { echo "HOLLOW BUILD - refusing to package"; exit 1; }
           echo "wine tree looks real."
 
-      - name: Verify esync compiled ENABLED (not the eventfd stub)
+      - name: Verify esync is NOT compiled in (Bannerlator must fall back to wineserver sync)
         run: |
           set -e
           OUT="$HOME/compiled-files-aarch64"
-          NTDLL="$OUT/lib/wine/aarch64-unix/ntdll.so"
-          # The client esync do_esync() is #ifdef HAVE_SYS_EVENTFD_H: the real branch checks
-          # WINEESYNC; the #else stub prints "eventfd not supported" and disables esync. If the
-          # header guard wasn't set, we ship a permanently-disabled esync (device shows
-          # "fixme:esync:do_esync eventfd not supported"). Gate on the stub string being ABSENT.
-          if strings "$NTDLL" | grep -q "eventfd not supported"; then
-            echo "FAIL: esync compiled as the DISABLED eventfd stub (HAVE_SYS_EVENTFD_H not set)"; exit 1
-          fi
-          # And the real branch's WINEESYNC handling must be present.
-          strings "$NTDLL" | grep -q "WINEESYNC" || { echo "FAIL: WINEESYNC string missing - esync not compiled in"; exit 1; }
-          echo "esync compiled ENABLED (no eventfd stub; WINEESYNC present)."
+          # The esync port onto Wine 12's inproc sync framework made multi-threaded games crawl
+          # (DiRT Showdown ~3 fps vs 39 fps with server sync, FIT 2026-12-06). Bannerlator offers
+          # esync whenever ntdll.so contains "WINEESYNC", and then makes it the default.
+          for f in "$OUT/lib/wine/aarch64-unix/ntdll.so" "$OUT/bin/wineserver"; do
+            if strings "$f" | grep -q "WINEESYNC"; then echo "FAIL: esync strings in $f"; exit 1; fi
+          done
+          echo "no esync in ntdll.so / wineserver (Bannerlator uses wineserver sync)."
 
       - name: Verify FEX-unixlib $PREFIX/lib/wine search compiled in
         run: |
