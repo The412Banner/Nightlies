@@ -51,8 +51,8 @@ A single JSON index of every component published here — point any compatible W
 <!-- NIGHTLY-LATEST-START -->
 | | |
 | :--- | :--- |
-| **Release** | [🔗 nightly-20261205-214540](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261205-214540) |
-| **FEXCore** | [`18f5d5233`](https://github.com/FEX-Emu/FEX/commit/18f5d5233) — FEX-2612+2-Nightly-18f5d5233 |
+| **Release** | [🔗 nightly-20261206-025924](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-025924) |
+| **FEXCore** | [`c917b6dd2`](https://github.com/FEX-Emu/FEX/commit/c917b6dd2) — FEX-2612+6-Nightly-c917b6dd2 |
 | **VKD3D-Proton (Std)** | [`16ff748b`](https://github.com/HansKristian-Work/vkd3d-proton/commit/16ff748b) |
 | **VKD3D-Proton (ARM64EC)** | [`16ff748b`](https://github.com/HansKristian-Work/vkd3d-proton/commit/16ff748b) |
 | **DXVK (GPLAsync)** | [`2af99a7f`](https://github.com/doitsujin/dxvk/commit/2af99a7f) |
@@ -60,8 +60,8 @@ A single JSON index of every component published here — point any compatible W
 | **D7VK (DDraw/D3D7)** | [`a17f6b738`](https://github.com/WinterSnowfall/d7vk/commit/a17f6b738) — DDraw Wrapper slot; `.tzst` = bundled-asset refresh |
 | **Box64** | [ptitSeb/box64](https://github.com/ptitSeb/box64/commits/main) + [Pipetto/box64](https://github.com/Pipetto-crypto/box64/commits/main) |
 | **Box64EC (ARM64EC)** | [`76a690cf6`](https://github.com/ptitSeb/box64/commit/76a690cf67ccdfd45900751873d972954001b12c) — **experimental, not an official box64 release, not proven working** |
-| **Turnip** | [v27.0.0-20261205-r3](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205-r3) — Turnip v27.0.0-20261205-r3 |
-| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261205-214540) |
+| **Turnip** | [v27.0.0-20261205-r4](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205-r4) — Turnip v27.0.0-20261205-r4 |
+| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-025924) |
 <!-- NIGHTLY-LATEST-END -->
 
 </details>
