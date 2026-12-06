@@ -123,6 +123,28 @@ jobs:
       - name: Build sysvshm library
         run: bash build-scripts/build-step-arm64ec.sh --build-sysvshm
 
+      # Userspace ntsync (runtime OPT-IN via WINENTSYNC=1; esync stays the default), as in
+      # proton_11.14.1-DroidDeck v19. ntsync-android by Joshua Tam (joshuatam, GameNative),
+      # LGPL-3.0-only, pinned. Linked statically into ntdll.so and wineserver.
+      - name: Check out ntsync-android (pinned 7ce6435)
+        uses: actions/checkout@v4
+        with:
+          repository: GameNative/ntsync-android
+          ref: 7ce6435e5979b1cb5341aa4b299f31e8937fe121
+          path: _deps/ntsync-android
+
+      - name: Set up Rust for ntsync-android
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Build ntsync-android library
+        env:
+          NTSYNC_ANDROID_DIR: ${{ github.workspace }}/_deps/ntsync-android
+        run: |
+          test "$(git -C "$NTSYNC_ANDROID_DIR" rev-parse HEAD)" = 7ce6435e5979b1cb5341aa4b299f31e8937fe121
+          bash build-scripts/build-step-arm64ec.sh --build-ntsync-android
+
       - name: Configure
         run: bash build-scripts/build-step-arm64ec.sh --configure
 
@@ -159,17 +181,20 @@ jobs:
           [ "$fail" = 0 ] || { echo "HOLLOW BUILD - refusing to package"; exit 1; }
           echo "wine tree looks real."
 
-      - name: Verify esync is NOT compiled in (Bannerlator must fall back to wineserver sync)
+      - name: Verify esync + userspace ntsync compiled in
         run: |
           set -e
           OUT="$HOME/compiled-files-aarch64"
-          # The esync port onto Wine 12's inproc sync framework made multi-threaded games crawl
-          # (DiRT Showdown ~3 fps vs 39 fps with server sync, FIT 2026-12-06). Bannerlator offers
-          # esync whenever ntdll.so contains "WINEESYNC", and then makes it the default.
-          for f in "$OUT/lib/wine/aarch64-unix/ntdll.so" "$OUT/bin/wineserver"; do
-            if strings "$f" | grep -q "WINEESYNC"; then echo "FAIL: esync strings in $f"; exit 1; fi
-          done
-          echo "no esync in ntdll.so / wineserver (Bannerlator uses wineserver sync)."
+          NTDLL="$OUT/lib/wine/aarch64-unix/ntdll.so"
+          SRV="$OUT/bin/wineserver"
+          # Bannerlator offers esync / ntsync from these strings (SyncSupport.kt).
+          strings "$NTDLL" | grep -q "WINEESYNC" || { echo "FAIL: no esync in ntdll.so"; exit 1; }
+          if strings "$NTDLL" | grep -q "eventfd not supported"; then echo "FAIL: esync is the eventfd stub"; exit 1; fi
+          strings "$NTDLL" | grep -q "WINENTSYNC" || { echo "FAIL: no WINENTSYNC in ntdll.so"; exit 1; }
+          strings "$SRV" | grep -q "using userspace ntsync" || { echo "FAIL: no userspace ntsync in wineserver"; exit 1; }
+          # the in-process sync code must be compiled (was an empty fallback without linux/ntsync.h)
+          strings "$SRV" | grep -q "WINENTSYNC set" || { echo "FAIL: wineserver inproc sync not compiled"; exit 1; }
+          echo "esync + userspace ntsync present."
 
       - name: Verify FEX-unixlib $PREFIX/lib/wine search compiled in
         run: |
