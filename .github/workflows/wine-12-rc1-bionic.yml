@@ -196,6 +196,15 @@ jobs:
           strings "$SRV" | grep -q "WINENTSYNC set" || { echo "FAIL: wineserver inproc sync not compiled"; exit 1; }
           echo "esync + userspace ntsync present."
 
+      - name: Verify DirectAudio driver built (system-thread ABI)
+        run: |
+          set -e
+          W="$HOME/compiled-files-aarch64/lib/wine"
+          for f in aarch64-unix/winedirectaudio.so aarch64-windows/winedirectaudio.drv i386-windows/winedirectaudio.drv; do
+            [ -s "$W/$f" ] || { echo "FAIL: missing $f"; exit 1; }
+          done
+          echo "DirectAudio present."
+
       - name: Verify FEX-unixlib $PREFIX/lib/wine search compiled in
         run: |
           set -e
