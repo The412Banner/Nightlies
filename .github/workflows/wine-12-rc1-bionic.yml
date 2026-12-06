@@ -103,7 +103,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: wine-tools
-          key: wine-tools-w12rc1-${{ hashFiles('configure.ac', 'configure') }}
+          key: wine-tools-w12rc1-${{ hashFiles('configure.ac', 'configure', 'build-scripts/build-step0.sh', 'android/patches/tools_*.patch') }}
 
       - name: Install ccache
         run: sudo apt-get install -y ccache
