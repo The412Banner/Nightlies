@@ -1,6 +1,6 @@
 https://github.com/ptitSeb/box64: 76a690cf67ccdfd45900751873d972954001b12c
 https://github.com/Pipetto-crypto/box64: f1c8106614daf79c75eeb3929c094c4468b8ef1d
-https://github.com/FEX-Emu/FEX: c917b6dd248d4f8e42e61b861c77adaea2db51f9
+https://github.com/FEX-Emu/FEX: 25dc8d3a8d27dd0fc3786365c4c7db8b8f33b281
 https://github.com/HansKristian-Work/vkd3d-proton: 16ff748bd71a8662ac993fdf66f79370357608c4
 https://github.com/doitsujin/dxvk: 2af99a7fe0e0e6370e5ebaa267459ba4fc639751
 https://github.com/WinterSnowfall/d7vk: a17f6b7389ddaf5000a6a919c9040916ec7071ed
