@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-06T11:12:54Z",
+  "triggered_at": "2026-12-06T19:42:26Z",
   "changed": [
     {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "c917b6d",
-      "new": "25dc8d3",
-      "full": "25dc8d3a8d27dd0fc3786365c4c7db8b8f33b281",
-      "msg": "Merge pull request #6209 from lioncash/tme",
-      "date": "2026-12-06T07:34:02Z"
+      "repo": "mesa/mesa",
+      "name": "Mesa (Turnip)",
+      "old": "aef7195",
+      "new": "6be233c",
+      "full": "6be233ccd4e4d24ffa8db6530c67729d2027a21c",
+      "msg": "d3d12: Enable indirect temp addressing",
+      "date": "2026-12-06T19:04:25.000+00:00"
     }
   ]
 }

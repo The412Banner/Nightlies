@@ -4,7 +4,7 @@ https://github.com/FEX-Emu/FEX: 25dc8d3a8d27dd0fc3786365c4c7db8b8f33b281
 https://github.com/HansKristian-Work/vkd3d-proton: 16ff748bd71a8662ac993fdf66f79370357608c4
 https://github.com/doitsujin/dxvk: 2af99a7fe0e0e6370e5ebaa267459ba4fc639751
 https://github.com/WinterSnowfall/d7vk: a17f6b7389ddaf5000a6a919c9040916ec7071ed
-https://gitlab.freedesktop.org/mesa/mesa@main: aef7195d4f0eb45087c1d3c2baa596595efe6d96
+https://gitlab.freedesktop.org/mesa/mesa@main: 6be233ccd4e4d24ffa8db6530c67729d2027a21c
 https://github.com/K11MCH1/AdrenoToolsDrivers@latest-release: v840
 https://github.com/StevenMXZ/Adreno-Tools-Drivers@latest-release: v886.6
 https://github.com/whitebelyash/freedreno_turnip-CI@latest-release: stu_v2
