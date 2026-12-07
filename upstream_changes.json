@@ -1,14 +1,32 @@
 {
-  "triggered_at": "2026-12-06T19:42:26Z",
+  "triggered_at": "2026-12-07T01:38:17Z",
   "changed": [
+    {
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "25dc8d3",
+      "new": "d517532",
+      "full": "d5175328f1b4dc9120860084c9031c8498d6267a",
+      "msg": "Merge pull request #6210 from Sonicadvance1/342",
+      "date": "2026-12-07T00:14:28Z"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "2af99a7",
+      "new": "f3e3c26",
+      "full": "f3e3c260760428bd398d08586a336de3f40afc72",
+      "msg": "[d3d9] Sync imported pointer when writing offscreen surface",
+      "date": "2026-12-06T21:55:29Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "aef7195",
-      "new": "6be233c",
-      "full": "6be233ccd4e4d24ffa8db6530c67729d2027a21c",
-      "msg": "d3d12: Enable indirect temp addressing",
-      "date": "2026-12-06T19:04:25.000+00:00"
+      "old": "6be233c",
+      "new": "5c23a0a",
+      "full": "5c23a0adeddf2638eb8359271d6d881b8f695659",
+      "msg": "panfrost/kraid: Use MKVEC.v2i16 for two half-register copies",
+      "date": "2026-12-06T22:00:09.000+00:00"
     }
   ]
 }
