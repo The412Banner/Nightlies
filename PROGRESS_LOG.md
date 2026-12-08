@@ -6,6 +6,17 @@
 
 ---
 
+## Session — 2026-12-08
+
+### [release] — DXVK 3.2.1 stable + 3.2.1-a6xx GPLAsync, ONE release `dxvk-3.2.1`
+**Why:** user: "make new stables like we did for 3.2" (upstream v3.2.1 published 2026-12-08 08:38 EST, tag -> 83247ae0 = dxvk master HEAD, 33 commits after v3.2); then "yes" to the a6xx set and "combine the a6xx and stable 3.2.1 into one release with accurate and upstream description".
+**Built:** nightly run 48080826779 (main 371bdd23, 18/18 green) -> DXVK-v3.2.1 vanilla, 10/10 DLLs byte-identical to upstream dxvk-3.2.1.tar.gz. dxvk-stable-patched run 48080891410 (dxvk_version=v3.2.1): GPLAsync std + arm64ec green (git describe v3.2.1, gplasync master patch 1 hunk fuzz 2 like 3.2); BinSem std + arm64ec failed at the patch step (dxvk_cmdlist/dxvk_queue hunks), not published. a6xx run 48082245699 (commit mode 83247ae0, label 3.2.1-a6xx, extra patch dxvk-a6xx-optional-8-16bit-storage strict, offset 25): GPLAsync std + arm64ec green.
+**Published:** dxvk-stable-publish dry runs 48085861788 + 48086325593, real 48086494967 (from this branch, include_binsem=false): Dxvk / Dxvk-arm64ec / Dxvk-gplasync / Dxvk-gplasync-arm64ec +1 each; combined release `dxvk-3.2.1` "DXVK 3.2.1 Stable — all flavors" (not Latest, tag -> 9e68850d) + the 2 a6xx files uploaded = 6 files. sha256: dxvk-3.2.1 b07efc32, dxvk-arm64ec-3.2.1 dfa2403e, dxvk-gplasync-3.2.1-1 d78f3483, dxvk-gplasync-arm64ec-3.2.1-1 6bfeda3e, dxvk-gplasync-3.2.1-a6xx-1 1b0e9a6d, dxvk-gplasync-arm64ec-3.2.1-a6xx-1 d669810f (GitHub digests == built).
+**Linux repacks:** run 48086918017 (patterns, 3 files): dxvk-3.2.1-linux 6d742990 (Dxvk-Linux), dxvk-arm64ec-3.2.1-linux 9d258f51 (Dxvk-arm64ec-Linux), dxvk-gplasync-3.2.1-1-linux fe23655a (Dxvk-gplasync-Linux). Run 48087351941 (src dxvk-3.2.1, dest Dxvk-gplasync-Linux): dxvk-gplasync-3.2.1-a6xx-1-linux 5cf0f3dd + dxvk-gplasync-arm64ec-3.2.1-a6xx-1-linux 6bcdc07c (DroidDeck lists this release).
+**Catalogs:** winlator-contents main 6ca5dda (+6 rows, 231 -> 237; backup refs/backup/20261208/main-before-dxvk-3.2.1). nightlies_components.json 1154 (run 48087874006; has the 4 regular files, a6xx not listed, like 3.2-a6xx).
+**Proof level:** CI-green + files hash-checked; NOT device-tested.
+**Next:** remove the BinSem jobs from dxvk-stable-patched.yml (user "yes", own branch).
+
 ## Session — 2026-12-04
 
 ### [release] — VKD3D-Proton 3.2 stable (all places, like 3.1 + the DXVK 3.2 combined release)
