@@ -1,41 +1,32 @@
 {
-  "triggered_at": "2026-12-08T00:13:37Z",
+  "triggered_at": "2026-12-08T11:30:36Z",
   "changed": [
     {
-      "repo": "HansKristian-Work/vkd3d-proton",
-      "name": "VKD3D-Proton",
-      "old": "16ff748",
-      "new": "91320c7",
-      "full": "91320c71a02fcd8852d427c73c8e7cd2351cdb14",
-      "msg": "vkd3d: Disable UAV compression for 007 First Light.",
-      "date": "2026-12-07T13:37:37Z"
-    },
-    {
-      "repo": "doitsujin/dxvk",
-      "name": "DXVK",
-      "old": "f3e3c26",
-      "new": "19ed75f",
-      "full": "19ed75f1c86109b3a4b9dddf1937d12fc32230e3",
-      "msg": "[dxvk] Re-enable compute mip gen on Nvidia",
-      "date": "2026-12-07T20:18:40Z"
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "d517532",
+      "new": "1d842fe",
+      "full": "1d842fe205a853b22404c43aaa450e32875f2695",
+      "msg": "Merge pull request #6215 from pthariensflame/vnni-leaf-fixup",
+      "date": "2026-12-08T06:29:25Z"
     },
     {
       "repo": "WinterSnowfall/d7vk",
       "name": "D7VK (DDraw/D3D7)",
-      "old": "a17f6b7",
-      "new": "5e92ddd",
-      "full": "5e92ddd0b29c04a8d743fd3fe4b923894550eeb5",
-      "msg": "[d3d6/5/3] Validate light struct sizes more stringently",
-      "date": "2026-12-08T00:10:42Z"
+      "old": "5e92ddd",
+      "new": "d1e07ef",
+      "full": "d1e07ef6733c2653b636f7f7c3c11a344558aa10",
+      "msg": "[meta] Move surface, texture and material tracking to their common classes",
+      "date": "2026-12-08T01:29:09Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "53798a9",
-      "new": "6442e34",
-      "full": "6442e3441eddc7c0d5c56701ade538121ed67e7d",
-      "msg": "anv: Use HPLOC for TLAS builds",
-      "date": "2026-12-07T23:14:33.000+00:00"
+      "old": "6442e34",
+      "new": "eaba729",
+      "full": "eaba7297bfabd8130552013dcd91006ceedc6f72",
+      "msg": "radeonsi: Enable device reset status query cap also without gfx",
+      "date": "2026-12-08T10:00:25.000+00:00"
     }
   ]
 }
