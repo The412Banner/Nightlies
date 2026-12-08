@@ -1,4 +1,4 @@
-DXVK **3.2.1**, an upstream bug-fix release on top of 3.2 (tag `83247ae0`, 8 December 2026). Built from the stable tag.
+DXVK 3.2.1 is an upstream bug-fix release on top of 3.2, built here from the stable tag (`83247ae0`, 8 December 2026). It comes in six files: plain DXVK and GPLAsync for standard and ARM64EC containers, plus GPLAsync for Adreno 6xx GPUs. Not tested on a device yet.
 
 | File | Use it for |
 |---|---|
@@ -21,6 +21,6 @@ DXVK **3.2.1**, an upstream bug-fix release on top of 3.2 (tag `83247ae0`, 8 Dec
 
 [Full upstream notes](https://github.com/doitsujin/dxvk/releases/tag/v3.2.1)
 
-**About these builds:** `dxvk-3.2.1.wcp` holds upstream's own DLLs, byte-for-byte. The other five are compiled here from the same tag. No BinSem build: its patch does not fit 3.2.x. The four regular files are also in their usual flavour releases. Not tested on a device yet.
+**About these builds:** `dxvk-3.2.1.wcp` holds upstream's own DLLs, byte-for-byte. The other five are compiled here from the same tag. No BinSem build: its patch does not fit 3.2.x. The four regular files are also in their usual flavour releases.
 
-Credits: Philip Rebohle (DXVK) · Ph42oN (GPLAsync) · StevenMX (a6xx change)
+Credits: [Philip Rebohle](https://github.com/doitsujin) (DXVK) · [Ph42oN](https://github.com/Ph42oN) (GPLAsync) · [StevenMX](https://github.com/StevenMXZ) (a6xx change)
