@@ -43,7 +43,7 @@ Source: [upstream release page](https://github.com/doitsujin/dxvk/releases/tag/v
 
 - The plain build is upstream's own release binaries, repackaged: all 10 DLLs in `dxvk-3.2.1.wcp` are byte-for-byte identical to upstream's `dxvk-3.2.1.tar.gz`.
 - The ARM64EC builds are compiled here from the same tag; upstream ships no ARM64EC binaries.
-- GPLAsync has no per-release patch for 3.2.1, so Ph42oN's current patch is applied to the stable tag (it applies with small offsets, as on 3.2).
+- GPLAsync has no per-release patch for 3.2.1, so Ph42oN's GPLAsync master patch is applied to the stable tag: our vendored copy `patches/dxvk-gplasync-master.patch`, which carries one small repair from 28 August (d402935e). It applies with small offsets, as on 3.2.
 - Every `.wcp` carries a `profile.json` whose version name matches its file name.
 - Built on GitHub Actions: plain files in nightly run [48080826779](https://github.com/The412Banner/Nightlies/actions/runs/48080826779), GPLAsync in [48080891410](https://github.com/The412Banner/Nightlies/actions/runs/48080891410), a6xx GPLAsync in [48082245699](https://github.com/The412Banner/Nightlies/actions/runs/48082245699).
 - Not tested on a device yet.
