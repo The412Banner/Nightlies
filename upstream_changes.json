@@ -1,32 +1,41 @@
 {
-  "triggered_at": "2026-12-08T11:30:36Z",
+  "triggered_at": "2026-12-08T22:51:37Z",
   "changed": [
     {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "d517532",
-      "new": "1d842fe",
-      "full": "1d842fe205a853b22404c43aaa450e32875f2695",
-      "msg": "Merge pull request #6215 from pthariensflame/vnni-leaf-fixup",
-      "date": "2026-12-08T06:29:25Z"
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "2efc5e2",
+      "new": "0df733f",
+      "full": "0df733f7490ced7ddbf7639df9ebbd1ac6f0bf6f",
+      "msg": "[DYNAREC] Spilled guest RIP before native calls (#4830)",
+      "date": "2026-12-08T16:33:55Z"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "19ed75f",
+      "new": "83247ae",
+      "full": "83247ae03db742faee609d31619a86dcdbfe0a3e",
+      "msg": "[meta] Release 3.2.1",
+      "date": "2026-12-08T13:35:25Z"
     },
     {
       "repo": "WinterSnowfall/d7vk",
       "name": "D7VK (DDraw/D3D7)",
-      "old": "5e92ddd",
-      "new": "d1e07ef",
-      "full": "d1e07ef6733c2653b636f7f7c3c11a344558aa10",
-      "msg": "[meta] Move surface, texture and material tracking to their common classes",
-      "date": "2026-12-08T01:29:09Z"
+      "old": "d1e07ef",
+      "new": "fadd133",
+      "full": "fadd133ae6311e4e752d07b756b742a23bc70569",
+      "msg": "[d3d6/5/3] Fully implement NextLight/NextViewport calls",
+      "date": "2026-12-08T17:54:54Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "6442e34",
-      "new": "eaba729",
-      "full": "eaba7297bfabd8130552013dcd91006ceedc6f72",
-      "msg": "radeonsi: Enable device reset status query cap also without gfx",
-      "date": "2026-12-08T10:00:25.000+00:00"
+      "old": "eaba729",
+      "new": "9c1cb21",
+      "full": "9c1cb2150410b3ed55d64dba671878e708443b3d",
+      "msg": "radv: Batch memory updates",
+      "date": "2026-12-08T21:16:42.000+00:00"
     }
   ]
 }
