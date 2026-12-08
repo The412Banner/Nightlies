@@ -1,16 +1,21 @@
-name: DXVK Stable (Patched) — GPLAsync + BinSem
+name: DXVK Stable (Patched) — GPLAsync
 
 # ==================================================================
-# Builds the four PATCHED DXVK flavours from an upstream STABLE TAG
-# (not master). The all-in-one nightly builds these same flavours from
+# Builds the two PATCHED DXVK flavours from an upstream STABLE TAG
+# (not master). The all-in-one nightly builds gplasync from
 # doitsujin/dxvk MASTER, which drifts ahead of the release tag as soon
-# as upstream merges anything — so its gplasync/binsem assets are NOT
-# the stable release. This workflow is the stable counterpart.
+# as upstream merges anything — so its gplasync assets are NOT the
+# stable release. This workflow is the stable counterpart.
 #
 #   1. gplasync            (std: x64 + x86)         -> xz  .wcp
 #   2. gplasync            (arm64ec + x86)          -> zstd .wcp
-#   3. binsem + gplasync   (std: x64 + x86)         -> xz  .wcp
-#   4. binsem + gplasync   (arm64ec + x86)          -> zstd .wcp
+#
+# BinSem (leegao binary semaphores + gplasync) was removed 2026-12-08
+# (user): its patch does not apply to DXVK 3.2.x, the Turnip timeline
+# semaphore slowdown it worked around is fixed in Mesa (e984ef29,
+# MR 44838), and the nightly dropped it 2026-11-20. The 3.1/3.1.1
+# BinSem builds stay in their releases; the patch files stay in
+# patches/ (dxvk-binary-semaphores*.patch) for reference.
 #
 # Dispatch-only, ARTIFACTS ONLY — no release is created, nothing is
 # uploaded to a release, no tag is pushed. The artifacts are downloaded
@@ -154,8 +159,8 @@ jobs:
           } >> $GITHUB_STEP_SUMMARY
 
   # ==================================================================
-  # JOB 1/3: Standard (x64 + x86), gplasync and binsem+gplasync
-  # Recipe copied from the nightly's build-dxvk / build-dxvk-binsem
+  # JOB 1/3: Standard (x64 + x86), gplasync
+  # Recipe copied from the nightly's build-dxvk
   # (mingw-w64 + package-release.sh), with the clone pinned to the tag
   # and the v3.0 fallback removed.
   # ==================================================================
@@ -172,11 +177,6 @@ jobs:
             suffix: gplasync
             asset_prefix: dxvk-gplasync
             description: 'Banners Repo (Upstream: Philip Rebohle, Patch: Ph42oN)'
-          - flavor: binsem
-            label: BinSem
-            suffix: binsem-gplasync
-            asset_prefix: dxvk-binsem-gplasync
-            description: 'Banners Repo - Binary Semaphores + GPLAsync (Upstream: Philip Rebohle, GPLAsync: Ph42oN, BinSem: leegao). Set DXVK_DISABLE_TIMELINE_SEMAPHORES=1 to enable the fallback.'
     steps:
       - name: Checkout (for patch files)
         uses: actions/checkout@v4
@@ -303,19 +303,10 @@ jobs:
           fi
 
           apply_patch "$PATCHES/dxvk-gplasync-master.patch"
-          if [ "$FLAVOR" = "binsem" ]; then
-            # leegao binary-semaphore fallback, layered on top of gplasync
-            # (touches dxvk_cmdlist/dxvk_queue only — no overlap).
-            apply_patch "$PATCHES/dxvk-binary-semaphores.patch"
-          fi
 
           # Prove the patches actually took effect in the tree.
           grep -q "dxvk.enableAsync" src/dxvk/dxvk_options.cpp \
             || { echo "::error::gplasync applied but dxvk.enableAsync missing"; exit 1; }
-          if [ "$FLAVOR" = "binsem" ]; then
-            grep -q "DXVK_DISABLE_TIMELINE_SEMAPHORES" src/dxvk/dxvk_queue.cpp \
-              || { echo "::error::binsem applied but DXVK_DISABLE_TIMELINE_SEMAPHORES missing"; exit 1; }
-          fi
 
       - name: Build
         env:
@@ -401,9 +392,9 @@ jobs:
           if-no-files-found: error
 
   # ==================================================================
-  # JOB 2/4: ARM64EC (+ x86 syswow64), gplasync and binsem+gplasync
-  # Recipe copied from the nightly's build-dxvk-arm64ec /
-  # build-dxvk-binsem-arm64ec (LLVM-MinGW cross build), clone pinned to
+  # JOB 2/3: ARM64EC (+ x86 syswow64), gplasync
+  # Recipe copied from the nightly's build-dxvk-arm64ec
+  # (LLVM-MinGW cross build), clone pinned to
   # the tag and the v3.0 fallback removed.
   # ==================================================================
   build-arm64ec:
@@ -419,11 +410,6 @@ jobs:
             suffix: gplasync-arm64ec
             asset_prefix: dxvk-gplasync-arm64ec
             description: 'Banners Repo (Upstream: Philip Rebohle, Patch: Ph42oN)'
-          - flavor: binsem
-            label: BinSem
-            suffix: binsem-gplasync-arm64ec
-            asset_prefix: dxvk-binsem-gplasync-arm64ec
-            description: 'Banners Repo - Binary Semaphores + GPLAsync ARM64EC (Upstream: Philip Rebohle, GPLAsync: Ph42oN, BinSem: leegao). Set DXVK_DISABLE_TIMELINE_SEMAPHORES=1 to enable the fallback.'
     steps:
       - name: Checkout (for patch files)
         uses: actions/checkout@v4
@@ -589,16 +575,9 @@ jobs:
           fi
 
           apply_patch "$PATCHES/dxvk-gplasync-master.patch"
-          if [ "$FLAVOR" = "binsem" ]; then
-            apply_patch "$PATCHES/dxvk-binary-semaphores.patch"
-          fi
 
           grep -q "dxvk.enableAsync" src/dxvk/dxvk_options.cpp \
             || { echo "::error::gplasync applied but dxvk.enableAsync missing"; exit 1; }
-          if [ "$FLAVOR" = "binsem" ]; then
-            grep -q "DXVK_DISABLE_TIMELINE_SEMAPHORES" src/dxvk/dxvk_queue.cpp \
-              || { echo "::error::binsem applied but DXVK_DISABLE_TIMELINE_SEMAPHORES missing"; exit 1; }
-          fi
 
       - name: Build
         run: |

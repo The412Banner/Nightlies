@@ -50,10 +50,10 @@ on:
         required: false
         default: ''
       include_binsem:
-        description: 'Include the two BinSem + GPLAsync flavours (off when the BinSem patch does not apply to this version, e.g. 3.2)'
+        description: 'Include the two BinSem + GPLAsync flavours. Leave OFF: dxvk-stable-patched.yml no longer builds BinSem (removed 2026-12-08); only an old build run (3.1.1 and earlier) has those artifacts.'
         type: boolean
         required: false
-        default: true
+        default: false
       dry_run:
         description: 'Verify everything and publish NOTHING'
         type: boolean
