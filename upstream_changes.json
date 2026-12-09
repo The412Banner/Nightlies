@@ -1,32 +1,50 @@
 {
-  "triggered_at": "2026-12-09T07:23:10Z",
+  "triggered_at": "2026-12-09T22:57:32Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "0df733f",
-      "new": "d96d2cc",
-      "full": "d96d2cc54807a71694c028312a18c91dd8082d5f",
-      "msg": "[RV64_DYNAREC] Optimize INSERTPS opcode (#4826)",
-      "date": "2026-12-09T04:30:06Z"
+      "old": "d96d2cc",
+      "new": "3c3aa71",
+      "full": "3c3aa710ae1513dfb5fe51ab00b572cf26c10834",
+      "msg": "[LIBBOX64] Added initial libbox64 and Python integration support (#4839)",
+      "date": "2026-12-09T13:06:35Z"
     },
     {
       "repo": "FEX-Emu/FEX",
       "name": "FEX",
-      "old": "1d842fe",
-      "new": "307d895",
-      "full": "307d89532885f11588feb3642b4493a6d2d135d5",
-      "msg": "Merge pull request #6220 from Sonicadvance1/346",
-      "date": "2026-12-09T01:38:27Z"
+      "old": "307d895",
+      "new": "7848133",
+      "full": "7848133c3802fe9244f79bab557c3746635de948",
+      "msg": "Merge pull request #6223 from javelina-pkwy/steam/sottr-diskcache-appconfig",
+      "date": "2026-12-09T22:41:02Z"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "83247ae",
+      "new": "4e89ac3",
+      "full": "4e89ac3885be2362e8a4b5721487e63050b15d38",
+      "msg": "[hud] Properly display fallback allocation in grey even on cached memory type",
+      "date": "2026-12-09T08:27:49Z"
+    },
+    {
+      "repo": "WinterSnowfall/d7vk",
+      "name": "D7VK (DDraw/D3D7)",
+      "old": "fadd133",
+      "new": "74eb356",
+      "full": "74eb356e1d953eebb058690a2ad6d072ef8fde2f",
+      "msg": "[d3d6/5/3] Improve handling/caching of interlocked D3D interface objects",
+      "date": "2026-12-09T19:34:24Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "9c1cb21",
-      "new": "65315b5",
-      "full": "65315b54f0d58875e756846ba6a3fca8816b77b0",
-      "msg": "gallivm: sign-extend 1-bit mesh outputs before storing",
-      "date": "2026-12-09T03:23:07.000+00:00"
+      "old": "65315b5",
+      "new": "d5dd8dc",
+      "full": "d5dd8dc0f2a15bb775ad7da4ac99b0422d91470c",
+      "msg": "jay: use 16-bit local IDs",
+      "date": "2026-12-09T22:12:21.000+00:00"
     }
   ]
 }
