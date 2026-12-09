@@ -1,41 +1,32 @@
 {
-  "triggered_at": "2026-12-08T22:51:37Z",
+  "triggered_at": "2026-12-09T07:23:10Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "2efc5e2",
-      "new": "0df733f",
-      "full": "0df733f7490ced7ddbf7639df9ebbd1ac6f0bf6f",
-      "msg": "[DYNAREC] Spilled guest RIP before native calls (#4830)",
-      "date": "2026-12-08T16:33:55Z"
+      "old": "0df733f",
+      "new": "d96d2cc",
+      "full": "d96d2cc54807a71694c028312a18c91dd8082d5f",
+      "msg": "[RV64_DYNAREC] Optimize INSERTPS opcode (#4826)",
+      "date": "2026-12-09T04:30:06Z"
     },
     {
-      "repo": "doitsujin/dxvk",
-      "name": "DXVK",
-      "old": "19ed75f",
-      "new": "83247ae",
-      "full": "83247ae03db742faee609d31619a86dcdbfe0a3e",
-      "msg": "[meta] Release 3.2.1",
-      "date": "2026-12-08T13:35:25Z"
-    },
-    {
-      "repo": "WinterSnowfall/d7vk",
-      "name": "D7VK (DDraw/D3D7)",
-      "old": "d1e07ef",
-      "new": "fadd133",
-      "full": "fadd133ae6311e4e752d07b756b742a23bc70569",
-      "msg": "[d3d6/5/3] Fully implement NextLight/NextViewport calls",
-      "date": "2026-12-08T17:54:54Z"
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "1d842fe",
+      "new": "307d895",
+      "full": "307d89532885f11588feb3642b4493a6d2d135d5",
+      "msg": "Merge pull request #6220 from Sonicadvance1/346",
+      "date": "2026-12-09T01:38:27Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "eaba729",
-      "new": "9c1cb21",
-      "full": "9c1cb2150410b3ed55d64dba671878e708443b3d",
-      "msg": "radv: Batch memory updates",
-      "date": "2026-12-08T21:16:42.000+00:00"
+      "old": "9c1cb21",
+      "new": "65315b5",
+      "full": "65315b54f0d58875e756846ba6a3fca8816b77b0",
+      "msg": "gallivm: sign-extend 1-bit mesh outputs before storing",
+      "date": "2026-12-09T03:23:07.000+00:00"
     }
   ]
 }
