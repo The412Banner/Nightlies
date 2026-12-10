@@ -71,7 +71,7 @@ jobs:
           git apply ../patches/vkd3d-proton-scratch-pool-grow.patch
           git diff --stat
           # Prove the scratch change is really in the tree that gets compiled.
-          grep -q 'block_size = 16ull << 20;' libs/vkd3d/device.c
+          grep -q 'd3d12_device_grow_scratch_pool_locked' libs/vkd3d/device.c
           echo "VERSION_NAME=${{ github.event.inputs.version_name }}" >> $GITHUB_ENV
           echo "VERSION_CODE=${{ github.event.inputs.version_code }}" >> $GITHUB_ENV
           echo "COMMIT_HASH=${COMMIT_HASH}" >> $GITHUB_ENV
