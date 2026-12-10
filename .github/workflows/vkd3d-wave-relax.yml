@@ -145,7 +145,7 @@ jobs:
             "type": "VKD3D",
             "versionName": "${VERSION_NAME}",
             "versionCode": ${VERSION_CODE},
-            "description": "Banners Repo - VKD3D-Proton ${COMMIT_HASH} + DGC preprocess scratch pool for Turnip EXT_dgc (16 MiB blocks, max 8; test)",
+            "description": "Banners Repo - VKD3D-Proton ${COMMIT_HASH} + scratch pool grows only when a request does not fit (max 32 MiB blocks, non-NVIDIA; test)",
             "files": [
               {"source": "system32/d3d12.dll", "target": "\${system32}/d3d12.dll"},
               {"source": "system32/d3d12core.dll", "target": "\${system32}/d3d12core.dll"},
