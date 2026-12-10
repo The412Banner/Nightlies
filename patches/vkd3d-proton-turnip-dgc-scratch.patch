@@ -1,0 +1,22 @@
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -10658,6 +10658,19 @@
+      * Tuned for Starfield which is the "worst case scenario" so far. */
+     device->scratch_pools[VKD3D_SCRATCH_POOL_KIND_INDIRECT_PREPROCESS].scratch_buffer_size =
+             VKD3D_SCRATCH_BUFFER_COUNT_INDIRECT_PREPROCESS;
++
++    /* Banners: Turnip's EXT_dgc (Mesa MR 46204) asks for ~12 MB of preprocess memory per
++     * ExecuteIndirect() in CONTROL Resonant, so every call fell through to a fresh allocation
++     * ("larger than limit ... Expect bad performance", >100k times in 4 minutes). Pool 16 MiB
++     * blocks like the NV path does, but keep at most 32 of them (512 MiB) on a phone.
++     * Not keyed on driverID == MESA_TURNIP: Bannerlator's Vulkan wrapper sits in front of the
++     * driver, so any non-NVIDIA driver with DGC takes this path (on Android: Turnip only). */
++    if (device->device_info.vulkan_1_2_properties.driverID != VK_DRIVER_ID_NVIDIA_PROPRIETARY &&
++            device->device_info.device_generated_commands_features.deviceGeneratedCommands)
++    {
++        device->scratch_pools[VKD3D_SCRATCH_POOL_KIND_INDIRECT_PREPROCESS].block_size = 16ull << 20;
++        device->scratch_pools[VKD3D_SCRATCH_POOL_KIND_INDIRECT_PREPROCESS].scratch_buffer_size = 32u;
++    }
+ }
+ 
+ static HRESULT d3d12_device_create_sparse_init_timeline(struct d3d12_device *device)

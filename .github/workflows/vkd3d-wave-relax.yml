@@ -1,4 +1,6 @@
 name: VKD3D-Proton relax_wave_size (x64 + x86, artifact-only)
+# BRANCH feat/vkd3d-dgc-scratch: this copy builds v3.2 + patches/vkd3d-proton-turnip-dgc-scratch.patch
+# (DGC preprocess scratch pool sized for Turnip EXT_dgc, Mesa MR 46204). Test only, artifact-only.
 
 # One-off experimental VKD3D-Proton build carrying patches/vkd3d-proton-relax-wave-size.patch:
 # when a compute shader's [WaveSize] range cannot be satisfied by the device (e.g. WaveSize(32)
@@ -15,11 +17,11 @@ on:
       vkd3d_ref:
         description: "vkd3d-proton commit/tag to build (patch is written against d01924b6)"
         required: true
-        default: "d01924b6f02fa3f78e3d371269267355363dbcb7"
+        default: "16ff748bd71a8662ac993fdf66f79370357608c4"
       version_name:
         description: "profile.json versionName (install dir = <versionName>-<versionCode>)"
         required: true
-        default: "3.1.0-wave64-relax"
+        default: "3.2-dgc-scratch"
       version_code:
         description: "profile.json versionCode"
         required: true
@@ -65,13 +67,11 @@ jobs:
           git submodule update --init --recursive
           COMMIT_HASH=$(git rev-parse --short HEAD)
           FULL_HASH=$(git rev-parse HEAD)
-          git apply --check ../patches/vkd3d-proton-relax-wave-size.patch
-          git apply ../patches/vkd3d-proton-relax-wave-size.patch
+          git apply --check ../patches/vkd3d-proton-turnip-dgc-scratch.patch
+          git apply ../patches/vkd3d-proton-turnip-dgc-scratch.patch
           git diff --stat
-          # Prove the relax flag is really in the tree that gets compiled.
-          grep -q 'VKD3D_DECL_CONFIG("relax_wave_size", RELAX_WAVE_SIZE)' include/private/config_flag_decl.h
-          grep -q 'VKD3D_CONFIG_FLAG_IS_SET(RELAX_WAVE_SIZE)' libs/vkd3d/device.c
-          grep -q 'VKD3D_CONFIG_FLAG_IS_SET(RELAX_WAVE_SIZE)' libs/vkd3d/state.c
+          # Prove the scratch change is really in the tree that gets compiled.
+          grep -q 'block_size = 16ull << 20;' libs/vkd3d/device.c
           echo "VERSION_NAME=${{ github.event.inputs.version_name }}" >> $GITHUB_ENV
           echo "VERSION_CODE=${{ github.event.inputs.version_code }}" >> $GITHUB_ENV
           echo "COMMIT_HASH=${COMMIT_HASH}" >> $GITHUB_ENV
@@ -145,7 +145,7 @@ jobs:
             "type": "VKD3D",
             "versionName": "${VERSION_NAME}",
             "versionCode": ${VERSION_CODE},
-            "description": "Banners Repo - VKD3D-Proton ${COMMIT_HASH} + relax_wave_size (WaveSize clamp to device subgroup range, default-on; VKD3D_CONFIG=no_relax_wave_size opts out)",
+            "description": "Banners Repo - VKD3D-Proton ${COMMIT_HASH} + DGC preprocess scratch pool for Turnip EXT_dgc (16 MiB blocks, max 32; test)",
             "files": [
               {"source": "system32/d3d12.dll", "target": "\${system32}/d3d12.dll"},
               {"source": "system32/d3d12core.dll", "target": "\${system32}/d3d12core.dll"},
@@ -162,7 +162,7 @@ jobs:
           cd ..
           {
             echo "vkd3d-proton: ${FULL_HASH}"
-            echo "patch: patches/vkd3d-proton-relax-wave-size.patch"
+            echo "patch: patches/vkd3d-proton-turnip-dgc-scratch.patch"
             echo "nightlies: ${GITHUB_SHA}"
             echo "run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             sha256sum VKD3D-Proton-${VERSION_NAME}.wcp VKD3D-Proton-${VERSION_NAME}.zip
@@ -170,7 +170,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: vkd3d-wave64-relax
+          name: vkd3d-dgc-scratch
           path: |
             *.wcp
             *.zip
