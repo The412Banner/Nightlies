@@ -1,8 +1,8 @@
 diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
-index 53da50d..e5cde7d 100644
+index 53da50d..1660961 100644
 --- a/libs/vkd3d/device.c
 +++ b/libs/vkd3d/device.c
-@@ -3542,22 +3542,70 @@ static void d3d12_device_destroy_scratch_buffer(struct d3d12_device *device, con
+@@ -3542,22 +3542,71 @@ static void d3d12_device_destroy_scratch_buffer(struct d3d12_device *device, con
      vkd3d_free_memory(device, &device->memory_allocator, &scratch->allocation);
  }
  
@@ -17,8 +17,9 @@ index 53da50d..e5cde7d 100644
 +    VkDeviceSize block_size = pool->block_size;
 +    size_t count, max_count;
 +
-+    while (block_size < min_size)
-+        block_size *= 2;
++    /* Round up to the request (4 MiB steps), not to a power of two: an allocator can only fit one
++     * request this size per block, so a power of two would waste up to half of every block. */
++    block_size = align(min_size, VKD3D_SCRATCH_POOL_GROW_GRANULARITY);
 +    if (block_size > pool->max_block_size)
 +        block_size = pool->max_block_size;
 +
@@ -80,7 +81,7 @@ index 53da50d..e5cde7d 100644
      for (i = pool->scratch_buffer_count; i; i--)
      {
          candidate = &pool->scratch_buffers[i - 1];
-@@ -3573,8 +3621,14 @@ HRESULT d3d12_device_get_scratch_buffer(struct d3d12_device *device, enum vkd3d_
+@@ -3573,8 +3622,14 @@ HRESULT d3d12_device_get_scratch_buffer(struct d3d12_device *device, enum vkd3d_
          }
      }
  
@@ -96,7 +97,7 @@ index 53da50d..e5cde7d 100644
  }
  
  void d3d12_device_return_scratch_buffer(struct d3d12_device *device, enum vkd3d_scratch_pool_kind kind,
-@@ -10634,6 +10688,7 @@ static void vkd3d_scratch_pool_init(struct d3d12_device *device)
+@@ -10634,6 +10689,7 @@ static void vkd3d_scratch_pool_init(struct d3d12_device *device)
      for (i = 0; i < VKD3D_SCRATCH_POOL_KIND_COUNT; i++)
      {
          device->scratch_pools[i].block_size = VKD3D_SCRATCH_BUFFER_SIZE_DEFAULT;
@@ -104,7 +105,7 @@ index 53da50d..e5cde7d 100644
          device->scratch_pools[i].scratch_buffer_size = VKD3D_SCRATCH_BUFFER_COUNT_DEFAULT;
      }
  
-@@ -10658,6 +10713,16 @@ static void vkd3d_scratch_pool_init(struct d3d12_device *device)
+@@ -10658,6 +10714,16 @@ static void vkd3d_scratch_pool_init(struct d3d12_device *device)
       * Tuned for Starfield which is the "worst case scenario" so far. */
      device->scratch_pools[VKD3D_SCRATCH_POOL_KIND_INDIRECT_PREPROCESS].scratch_buffer_size =
              VKD3D_SCRATCH_BUFFER_COUNT_INDIRECT_PREPROCESS;
@@ -122,22 +123,23 @@ index 53da50d..e5cde7d 100644
  
  static HRESULT d3d12_device_create_sparse_init_timeline(struct d3d12_device *device)
 diff --git a/libs/vkd3d/vkd3d_private.h b/libs/vkd3d/vkd3d_private.h
-index 058cad1..c171091 100644
+index 058cad1..ee1cdf7 100644
 --- a/libs/vkd3d/vkd3d_private.h
 +++ b/libs/vkd3d/vkd3d_private.h
-@@ -2710,6 +2710,11 @@ struct d3d12_descriptor_pool_cache
+@@ -2710,6 +2710,12 @@ struct d3d12_descriptor_pool_cache
  #define VKD3D_SCRATCH_BUFFER_COUNT_DEFAULT (32u)
  #define VKD3D_SCRATCH_BUFFER_COUNT_INDIRECT_PREPROCESS (128u)
  #define VKD3D_MAX_SCRATCH_BUFFER_COUNT (128u)
 +/* Upper bound for growing a pool's block size on demand, and how many bytes of
 + * idle blocks a grown pool may keep around. */
 +#define VKD3D_SCRATCH_BUFFER_SIZE_GROW_MAX (32ull << 20)
-+#define VKD3D_SCRATCH_POOL_GROW_IDLE_BUDGET (256ull << 20)
++#define VKD3D_SCRATCH_POOL_GROW_IDLE_BUDGET (128ull << 20)
++#define VKD3D_SCRATCH_POOL_GROW_GRANULARITY (4ull << 20)
 +#define VKD3D_SCRATCH_POOL_GROW_MIN_COUNT (4u)
  
  struct vkd3d_scratch_buffer
  {
-@@ -5611,6 +5616,8 @@ struct d3d12_device_scratch_pool
+@@ -5611,6 +5617,8 @@ struct d3d12_device_scratch_pool
      size_t scratch_buffer_count;
      size_t scratch_buffer_size;
      VkDeviceSize block_size;
