@@ -21,7 +21,7 @@ on:
       version_name:
         description: "profile.json versionName (install dir = <versionName>-<versionCode>)"
         required: true
-        default: "3.2-dgc-scratch"
+        default: "3.2-dgc-scratch8"
       version_code:
         description: "profile.json versionCode"
         required: true
@@ -145,7 +145,7 @@ jobs:
             "type": "VKD3D",
             "versionName": "${VERSION_NAME}",
             "versionCode": ${VERSION_CODE},
-            "description": "Banners Repo - VKD3D-Proton ${COMMIT_HASH} + DGC preprocess scratch pool for Turnip EXT_dgc (16 MiB blocks, max 32; test)",
+            "description": "Banners Repo - VKD3D-Proton ${COMMIT_HASH} + DGC preprocess scratch pool for Turnip EXT_dgc (16 MiB blocks, max 8; test)",
             "files": [
               {"source": "system32/d3d12.dll", "target": "\${system32}/d3d12.dll"},
               {"source": "system32/d3d12core.dll", "target": "\${system32}/d3d12core.dll"},
