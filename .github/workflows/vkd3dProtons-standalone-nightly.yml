@@ -13,6 +13,7 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
       commit: ${{ steps.version.outputs.commit }}
+      scratch: ${{ steps.version.outputs.scratch }}
     steps:
       - name: Install Dependencies
         run: |
@@ -37,11 +38,28 @@ jobs:
           sudo tar -C "$TOOLCHAIN_DIR" --strip-components=1 -xJf llvm.tar.xz
           echo "$TOOLCHAIN_DIR/bin" >> $GITHUB_PATH
 
+      - name: Checkout Nightlies patches
+        uses: actions/checkout@v4
+        with:
+          path: nightlies
+          sparse-checkout: patches
+
       - name: Build VKD3D
         id: version
         run: |
           git clone --recursive https://github.com/HansKristian-Work/vkd3d-proton src
           cd src
+          # Banners patch (patches/vkd3d-proton-scratch-pool-grow.patch): the ExecuteIndirect preprocess
+          # scratch pool grows only when a request does not fit (Turnip EXT_dgc, CONTROL Resonant).
+          # Games that never overflow the pool run the stock code. Skipped with a warning if it stops applying.
+          if git apply --check ../nightlies/patches/vkd3d-proton-scratch-pool-grow.patch; then
+            git apply ../nightlies/patches/vkd3d-proton-scratch-pool-grow.patch
+            grep -q d3d12_device_grow_scratch_pool_locked libs/vkd3d/device.c
+            echo "scratch=yes" >> $GITHUB_OUTPUT
+          else
+            echo "::warning title=vkd3d scratch-pool-grow::patch no longer applies to vkd3d-proton $(git rev-parse --short HEAD) - built WITHOUT it"
+            echo "scratch=no" >> $GITHUB_OUTPUT
+          fi
           COMMIT_HASH=$(git rev-parse --short HEAD)
           LATEST_TAG=$(git describe --tags --abbrev=0 | sed 's/^v//')
           VERSION_NAME="${LATEST_TAG}-${COMMIT_HASH}"
@@ -141,6 +159,7 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
       commit: ${{ steps.version.outputs.commit }}
+      scratch: ${{ steps.version.outputs.scratch }}
     steps:
       - name: Install Dependencies
         run: |
@@ -165,11 +184,28 @@ jobs:
           sudo tar -C "$TOOLCHAIN_DIR" --strip-components=1 -xJf llvm.tar.xz
           echo "$TOOLCHAIN_DIR/bin" >> $GITHUB_PATH
 
+      - name: Checkout Nightlies patches
+        uses: actions/checkout@v4
+        with:
+          path: nightlies
+          sparse-checkout: patches
+
       - name: Build ARM64EC
         id: version
         run: |
           git clone --recursive https://github.com/HansKristian-Work/vkd3d-proton src
           cd src
+          # Banners patch (patches/vkd3d-proton-scratch-pool-grow.patch): the ExecuteIndirect preprocess
+          # scratch pool grows only when a request does not fit (Turnip EXT_dgc, CONTROL Resonant).
+          # Games that never overflow the pool run the stock code. Skipped with a warning if it stops applying.
+          if git apply --check ../nightlies/patches/vkd3d-proton-scratch-pool-grow.patch; then
+            git apply ../nightlies/patches/vkd3d-proton-scratch-pool-grow.patch
+            grep -q d3d12_device_grow_scratch_pool_locked libs/vkd3d/device.c
+            echo "scratch=yes" >> $GITHUB_OUTPUT
+          else
+            echo "::warning title=vkd3d scratch-pool-grow::patch no longer applies to vkd3d-proton $(git rev-parse --short HEAD) - built WITHOUT it"
+            echo "scratch=no" >> $GITHUB_OUTPUT
+          fi
           COMMIT_HASH=$(git rev-parse --short HEAD)
           LATEST_TAG=$(git describe --tags --abbrev=0 | sed 's/^v//')
           VERSION_NAME="arm64ec-${LATEST_TAG}-${COMMIT_HASH}"
@@ -303,6 +339,8 @@ jobs:
             1. **VKD3D-Proton (Std)**: `VKD3D-Proton-${{ needs.build-vkd3d.outputs.version }}.wcp` (and `.zip`)
             2. **VKD3D-Proton (ARM64EC)**: `VKD3D-Proton-${{ needs.build-vkd3d-arm64ec.outputs.version }}.wcp` (and `.zip`)
             
+            **Banners patch** `vkd3d-proton-scratch-pool-grow` (scratch grows only when a game needs it): Std ${{ needs.build-vkd3d.outputs.scratch }}, ARM64EC ${{ needs.build-vkd3d-arm64ec.outputs.scratch }}
+
             **The .wcp files are packaged for use with Winlator**
             **The .zip files are packaged for manual injection with Gamehub**
           files: |
