@@ -1,50 +1,41 @@
 {
-  "triggered_at": "2026-12-09T22:57:32Z",
+  "triggered_at": "2026-12-10T11:01:57Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "d96d2cc",
-      "new": "3c3aa71",
-      "full": "3c3aa710ae1513dfb5fe51ab00b572cf26c10834",
-      "msg": "[LIBBOX64] Added initial libbox64 and Python integration support (#4839)",
-      "date": "2026-12-09T13:06:35Z"
+      "old": "3c3aa71",
+      "new": "7867662",
+      "full": "7867662d95b95eec7c1edc20b7f3e33f83a6bf10",
+      "msg": "[LIBBOX64] Fixed some issues (#4843)",
+      "date": "2026-12-10T10:59:00Z"
     },
     {
       "repo": "FEX-Emu/FEX",
       "name": "FEX",
-      "old": "307d895",
-      "new": "7848133",
-      "full": "7848133c3802fe9244f79bab557c3746635de948",
-      "msg": "Merge pull request #6223 from javelina-pkwy/steam/sottr-diskcache-appconfig",
-      "date": "2026-12-09T22:41:02Z"
+      "old": "7848133",
+      "new": "c9e672c",
+      "full": "c9e672c3d550fa855c0e07cc218346c2b0e3fbe1",
+      "msg": "Merge pull request #6227 from Sonicadvance1/350",
+      "date": "2026-12-10T09:35:25Z"
     },
     {
       "repo": "doitsujin/dxvk",
       "name": "DXVK",
-      "old": "83247ae",
-      "new": "4e89ac3",
-      "full": "4e89ac3885be2362e8a4b5721487e63050b15d38",
-      "msg": "[hud] Properly display fallback allocation in grey even on cached memory type",
-      "date": "2026-12-09T08:27:49Z"
-    },
-    {
-      "repo": "WinterSnowfall/d7vk",
-      "name": "D7VK (DDraw/D3D7)",
-      "old": "fadd133",
-      "new": "74eb356",
-      "full": "74eb356e1d953eebb058690a2ad6d072ef8fde2f",
-      "msg": "[d3d6/5/3] Improve handling/caching of interlocked D3D interface objects",
-      "date": "2026-12-09T19:34:24Z"
+      "old": "4e89ac3",
+      "new": "011cf71",
+      "full": "011cf712f039b92e27dc91a5db354d2d4d38029f",
+      "msg": "[dxvk] Reuse driver memory budget for 10ms in getMemoryHeapInfo",
+      "date": "2026-12-10T10:31:47Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "65315b5",
-      "new": "d5dd8dc",
-      "full": "d5dd8dc0f2a15bb775ad7da4ac99b0422d91470c",
-      "msg": "jay: use 16-bit local IDs",
-      "date": "2026-12-09T22:12:21.000+00:00"
+      "old": "d5dd8dc",
+      "new": "5719eb7",
+      "full": "5719eb72fdfa70add61954c51e066b7d3642c729",
+      "msg": "spirv: allow QuadDerivativesKHR outside of fragment shaders",
+      "date": "2026-12-10T08:06:20.000+00:00"
     }
   ]
 }
