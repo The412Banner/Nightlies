@@ -1,0 +1,148 @@
+diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
+index 53da50d..e5cde7d 100644
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -3542,22 +3542,70 @@ static void d3d12_device_destroy_scratch_buffer(struct d3d12_device *device, con
+     vkd3d_free_memory(device, &device->memory_allocator, &scratch->allocation);
+ }
+ 
++/* Called with device->mutex held. Raises the pool's block size so that min_size fits.
++ * Cached blocks of the old size can no longer be handed out, so they are moved to
++ * *stale for the caller to free after dropping the lock. */
++static bool d3d12_device_grow_scratch_pool_locked(struct d3d12_device *device,
++        enum vkd3d_scratch_pool_kind kind, VkDeviceSize min_size,
++        struct vkd3d_scratch_buffer **stale, size_t *stale_count)
++{
++    struct d3d12_device_scratch_pool *pool = &device->scratch_pools[kind];
++    VkDeviceSize block_size = pool->block_size;
++    size_t count, max_count;
++
++    while (block_size < min_size)
++        block_size *= 2;
++    if (block_size > pool->max_block_size)
++        block_size = pool->max_block_size;
++
++    count = pool->scratch_buffer_count;
++    *stale = NULL;
++    *stale_count = 0;
++    if (count)
++    {
++        if (!(*stale = vkd3d_malloc(count * sizeof(**stale))))
++            return false;
++        memcpy(*stale, pool->scratch_buffers, count * sizeof(**stale));
++        pool->scratch_buffer_count = 0;
++        *stale_count = count;
++    }
++
++    /* Bound the memory kept in idle blocks. */
++    max_count = VKD3D_SCRATCH_POOL_GROW_IDLE_BUDGET / block_size;
++    if (max_count < VKD3D_SCRATCH_POOL_GROW_MIN_COUNT)
++        max_count = VKD3D_SCRATCH_POOL_GROW_MIN_COUNT;
++    if (max_count < pool->scratch_buffer_size)
++        pool->scratch_buffer_size = max_count;
++
++    FIXME("Growing scratch pool kind %u block size %"PRIu64" -> %"PRIu64" for a %"PRIu64" byte request (max %zu idle blocks).\n",
++            kind, pool->block_size, block_size, min_size, pool->scratch_buffer_size);
++    pool->block_size = block_size;
++    return true;
++}
++
+ HRESULT d3d12_device_get_scratch_buffer(struct d3d12_device *device, enum vkd3d_scratch_pool_kind kind,
+         VkDeviceSize min_size, uint32_t memory_types, struct vkd3d_scratch_buffer *scratch)
+ {
+     struct d3d12_device_scratch_pool *pool = &device->scratch_pools[kind];
+-    struct vkd3d_scratch_buffer *candidate;
+-    size_t i;
++    struct vkd3d_scratch_buffer *candidate, *stale = NULL;
++    size_t i, stale_count = 0;
++    VkDeviceSize block_size;
++
++    pthread_mutex_lock(&device->mutex);
+ 
+     if (min_size > pool->block_size)
+     {
+-        FIXME("Requesting scratch buffer kind %u larger than limit (%"PRIu64" > %"PRIu64"). Expect bad performance.\n",
+-                kind, min_size, pool->block_size);
+-        return d3d12_device_create_scratch_buffer(device, kind, min_size, memory_types, scratch);
++        if (min_size > pool->max_block_size ||
++                !d3d12_device_grow_scratch_pool_locked(device, kind, min_size, &stale, &stale_count))
++        {
++            block_size = pool->block_size;
++            pthread_mutex_unlock(&device->mutex);
++            FIXME("Requesting scratch buffer kind %u larger than limit (%"PRIu64" > %"PRIu64"). Expect bad performance.\n",
++                    kind, min_size, block_size);
++            return d3d12_device_create_scratch_buffer(device, kind, min_size, memory_types, scratch);
++        }
+     }
+ 
+-    pthread_mutex_lock(&device->mutex);
+-
+     for (i = pool->scratch_buffer_count; i; i--)
+     {
+         candidate = &pool->scratch_buffers[i - 1];
+@@ -3573,8 +3621,14 @@ HRESULT d3d12_device_get_scratch_buffer(struct d3d12_device *device, enum vkd3d_
+         }
+     }
+ 
++    block_size = pool->block_size;
+     pthread_mutex_unlock(&device->mutex);
+-    return d3d12_device_create_scratch_buffer(device, kind, pool->block_size, memory_types, scratch);
++
++    for (i = 0; i < stale_count; i++)
++        d3d12_device_destroy_scratch_buffer(device, &stale[i]);
++    vkd3d_free(stale);
++
++    return d3d12_device_create_scratch_buffer(device, kind, block_size, memory_types, scratch);
+ }
+ 
+ void d3d12_device_return_scratch_buffer(struct d3d12_device *device, enum vkd3d_scratch_pool_kind kind,
+@@ -10634,6 +10688,7 @@ static void vkd3d_scratch_pool_init(struct d3d12_device *device)
+     for (i = 0; i < VKD3D_SCRATCH_POOL_KIND_COUNT; i++)
+     {
+         device->scratch_pools[i].block_size = VKD3D_SCRATCH_BUFFER_SIZE_DEFAULT;
++        device->scratch_pools[i].max_block_size = 0;
+         device->scratch_pools[i].scratch_buffer_size = VKD3D_SCRATCH_BUFFER_COUNT_DEFAULT;
+     }
+ 
+@@ -10658,6 +10713,16 @@ static void vkd3d_scratch_pool_init(struct d3d12_device *device)
+      * Tuned for Starfield which is the "worst case scenario" so far. */
+     device->scratch_pools[VKD3D_SCRATCH_POOL_KIND_INDIRECT_PREPROCESS].scratch_buffer_size =
+             VKD3D_SCRATCH_BUFFER_COUNT_INDIRECT_PREPROCESS;
++
++    /* Preprocess sizes depend on the driver and on the game's maxCommandCount. Outside of the
++     * tuned NV paths, start small and grow the block size only once a request doesn't fit,
++     * instead of allocating a dedicated buffer for every oversized ExecuteIndirect().
++     * E.g. Turnip with EXT_dgc asks for 12-24 MiB per call in CONTROL Resonant. */
++    if (device->device_info.vulkan_1_2_properties.driverID != VK_DRIVER_ID_NVIDIA_PROPRIETARY)
++    {
++        device->scratch_pools[VKD3D_SCRATCH_POOL_KIND_INDIRECT_PREPROCESS].max_block_size =
++                VKD3D_SCRATCH_BUFFER_SIZE_GROW_MAX;
++    }
+ }
+ 
+ static HRESULT d3d12_device_create_sparse_init_timeline(struct d3d12_device *device)
+diff --git a/libs/vkd3d/vkd3d_private.h b/libs/vkd3d/vkd3d_private.h
+index 058cad1..c171091 100644
+--- a/libs/vkd3d/vkd3d_private.h
++++ b/libs/vkd3d/vkd3d_private.h
+@@ -2710,6 +2710,11 @@ struct d3d12_descriptor_pool_cache
+ #define VKD3D_SCRATCH_BUFFER_COUNT_DEFAULT (32u)
+ #define VKD3D_SCRATCH_BUFFER_COUNT_INDIRECT_PREPROCESS (128u)
+ #define VKD3D_MAX_SCRATCH_BUFFER_COUNT (128u)
++/* Upper bound for growing a pool's block size on demand, and how many bytes of
++ * idle blocks a grown pool may keep around. */
++#define VKD3D_SCRATCH_BUFFER_SIZE_GROW_MAX (32ull << 20)
++#define VKD3D_SCRATCH_POOL_GROW_IDLE_BUDGET (256ull << 20)
++#define VKD3D_SCRATCH_POOL_GROW_MIN_COUNT (4u)
+ 
+ struct vkd3d_scratch_buffer
+ {
+@@ -5611,6 +5616,8 @@ struct d3d12_device_scratch_pool
+     size_t scratch_buffer_count;
+     size_t scratch_buffer_size;
+     VkDeviceSize block_size;
++    /* 0: fixed block size. Otherwise block_size may grow up to this when requests don't fit. */
++    VkDeviceSize max_block_size;
+     unsigned int high_water_mark;
+ };
+ 

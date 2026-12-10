@@ -1,6 +1,6 @@
 name: VKD3D-Proton relax_wave_size (x64 + x86, artifact-only)
-# BRANCH feat/vkd3d-dgc-scratch: this copy builds v3.2 + patches/vkd3d-proton-turnip-dgc-scratch.patch
-# (DGC preprocess scratch pool sized for Turnip EXT_dgc, Mesa MR 46204). Test only, artifact-only.
+# BRANCH feat/vkd3d-dgc-scratch: this copy builds v3.2 + patches/vkd3d-proton-scratch-pool-grow.patch
+# (INDIRECT_PREPROCESS scratch pool grows its block size only when a request does not fit; non-NVIDIA). Test only, artifact-only.
 
 # One-off experimental VKD3D-Proton build carrying patches/vkd3d-proton-relax-wave-size.patch:
 # when a compute shader's [WaveSize] range cannot be satisfied by the device (e.g. WaveSize(32)
@@ -21,7 +21,7 @@ on:
       version_name:
         description: "profile.json versionName (install dir = <versionName>-<versionCode>)"
         required: true
-        default: "3.2-dgc-scratch8"
+        default: "3.2-scratch-grow"
       version_code:
         description: "profile.json versionCode"
         required: true
@@ -67,8 +67,8 @@ jobs:
           git submodule update --init --recursive
           COMMIT_HASH=$(git rev-parse --short HEAD)
           FULL_HASH=$(git rev-parse HEAD)
-          git apply --check ../patches/vkd3d-proton-turnip-dgc-scratch.patch
-          git apply ../patches/vkd3d-proton-turnip-dgc-scratch.patch
+          git apply --check ../patches/vkd3d-proton-scratch-pool-grow.patch
+          git apply ../patches/vkd3d-proton-scratch-pool-grow.patch
           git diff --stat
           # Prove the scratch change is really in the tree that gets compiled.
           grep -q 'block_size = 16ull << 20;' libs/vkd3d/device.c
@@ -162,7 +162,7 @@ jobs:
           cd ..
           {
             echo "vkd3d-proton: ${FULL_HASH}"
-            echo "patch: patches/vkd3d-proton-turnip-dgc-scratch.patch"
+            echo "patch: patches/vkd3d-proton-scratch-pool-grow.patch"
             echo "nightlies: ${GITHUB_SHA}"
             echo "run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             sha256sum VKD3D-Proton-${VERSION_NAME}.wcp VKD3D-Proton-${VERSION_NAME}.zip
@@ -170,7 +170,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: vkd3d-dgc-scratch
+          name: vkd3d-scratch-grow
           path: |
             *.wcp
             *.zip
