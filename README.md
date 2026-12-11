@@ -51,7 +51,7 @@ A single JSON index of every component published here — point any compatible W
 <!-- NIGHTLY-LATEST-START -->
 | | |
 | :--- | :--- |
-| **Release** | [🔗 nightly-20261211-020208](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261211-020208) |
+| **Release** | [🔗 nightly-20261211-050611](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261211-050611) |
 | **FEXCore** | [`b328dc17c`](https://github.com/FEX-Emu/FEX/commit/b328dc17c) — FEX-2612+45-Nightly-b328dc17c |
 | **VKD3D-Proton (Std)** | [`91320c71`](https://github.com/HansKristian-Work/vkd3d-proton/commit/91320c71) |
 | **VKD3D-Proton (ARM64EC)** | [`91320c71`](https://github.com/HansKristian-Work/vkd3d-proton/commit/91320c71) |
@@ -61,7 +61,7 @@ A single JSON index of every component published here — point any compatible W
 | **Box64** | [ptitSeb/box64](https://github.com/ptitSeb/box64/commits/main) + [Pipetto/box64](https://github.com/Pipetto-crypto/box64/commits/main) |
 | **Box64EC (ARM64EC)** | [`f95d1e602`](https://github.com/ptitSeb/box64/commit/f95d1e60230879be8e02d018d09b8f169208ff2e) — **experimental, not an official box64 release, not proven working** |
 | **Turnip** | [v27.0.0-20261210-r3](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261210-r3) — Turnip v27.0.0-20261210-r3 |
-| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261211-020208) |
+| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261211-050611) |
 <!-- NIGHTLY-LATEST-END -->
 
 </details>
