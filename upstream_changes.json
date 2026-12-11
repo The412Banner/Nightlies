@@ -1,41 +1,41 @@
 {
-  "triggered_at": "2026-12-10T11:01:57Z",
+  "triggered_at": "2026-12-11T05:01:01Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "3c3aa71",
-      "new": "7867662",
-      "full": "7867662d95b95eec7c1edc20b7f3e33f83a6bf10",
-      "msg": "[LIBBOX64] Fixed some issues (#4843)",
-      "date": "2026-12-10T10:59:00Z"
+      "old": "7867662",
+      "new": "f95d1e6",
+      "full": "f95d1e60230879be8e02d018d09b8f169208ff2e",
+      "msg": "[WRAPPER] Provide vertical font info (#4848)",
+      "date": "2026-12-10T18:33:53Z"
     },
     {
       "repo": "FEX-Emu/FEX",
       "name": "FEX",
-      "old": "7848133",
-      "new": "c9e672c",
-      "full": "c9e672c3d550fa855c0e07cc218346c2b0e3fbe1",
-      "msg": "Merge pull request #6227 from Sonicadvance1/350",
-      "date": "2026-12-10T09:35:25Z"
+      "old": "c9e672c",
+      "new": "b328dc1",
+      "full": "b328dc17c592e05fd0ffee95babecd2e001943e4",
+      "msg": "Merge pull request #6230 from fractuscontext/windows-ctr-el0-registry",
+      "date": "2026-12-10T20:51:42Z"
     },
     {
       "repo": "doitsujin/dxvk",
       "name": "DXVK",
-      "old": "4e89ac3",
-      "new": "011cf71",
-      "full": "011cf712f039b92e27dc91a5db354d2d4d38029f",
-      "msg": "[dxvk] Reuse driver memory budget for 10ms in getMemoryHeapInfo",
-      "date": "2026-12-10T10:31:47Z"
+      "old": "011cf71",
+      "new": "167f9de",
+      "full": "167f9de161a4f1b71a5e53f6202ac3d241952ae1",
+      "msg": "[dxvk] Fix DxvkEq return type derp",
+      "date": "2026-12-10T12:55:21Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "d5dd8dc",
-      "new": "5719eb7",
-      "full": "5719eb72fdfa70add61954c51e066b7d3642c729",
-      "msg": "spirv: allow QuadDerivativesKHR outside of fragment shaders",
-      "date": "2026-12-10T08:06:20.000+00:00"
+      "old": "5719eb7",
+      "new": "8685f99",
+      "full": "8685f99d9c72916e360049d6e0fefdfc8e4842f9",
+      "msg": "jay: inline jay_is_shuffle_like away",
+      "date": "2026-12-11T03:52:35.000+00:00"
     }
   ]
 }
