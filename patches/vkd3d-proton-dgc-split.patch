@@ -301,6 +301,52 @@ index 1669645..19d4714 100644
  void vkd3d_meta_get_multi_dispatch_indirect_pipeline(struct vkd3d_meta_ops *meta_ops,
          struct vkd3d_multi_dispatch_indirect_info *info)
  {
+diff --git a/libs/vkd3d/shaders/cs_execute_indirect_split_count.comp b/libs/vkd3d/shaders/cs_execute_indirect_split_count.comp
+new file mode 100644
+index 0000000..7e5175d
+--- /dev/null
++++ b/libs/vkd3d/shaders/cs_execute_indirect_split_count.comp
+@@ -0,0 +1,40 @@
++#version 450
++#extension GL_EXT_buffer_reference : require
++#extension GL_EXT_buffer_reference_uvec2 : require
++
++/* Per-chunk sequence counts for an ExecuteIndirect() that is split into chunks of
++ * chunk_size sequences: counts[k] = clamp(total - k * chunk_size, 0, chunk_size),
++ * total = min(max_count, *indirect_count) (or max_count without a count buffer). */
++
++layout(local_size_x = 64) in;
++
++layout(buffer_reference, std430, buffer_reference_align = 4) readonly buffer IndirectCount {
++	uint count;
++};
++
++layout(buffer_reference, std430, buffer_reference_align = 4) writeonly buffer Counts {
++	uint counts[];
++};
++
++layout(push_constant) uniform Registers
++{
++	uvec2 indirect_count_va;
++	Counts dst_counts_va;
++	uint max_count;
++	uint chunk_size;
++	uint num_chunks;
++};
++
++void main()
++{
++	uint k = gl_GlobalInvocationID.x;
++	if (k >= num_chunks)
++		return;
++
++	uint total = max_count;
++	if (any(notEqual(indirect_count_va, uvec2(0))))
++		total = min(total, IndirectCount(indirect_count_va).count);
++
++	uint start = k * chunk_size;
++	dst_counts_va.counts[k] = total > start ? min(total - start, chunk_size) : 0u;
++}
 diff --git a/libs/vkd3d/vkd3d_private.h b/libs/vkd3d/vkd3d_private.h
 index ee1cdf7..94ca5de 100644
 --- a/libs/vkd3d/vkd3d_private.h
