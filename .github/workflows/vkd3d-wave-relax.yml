@@ -21,7 +21,7 @@ on:
       version_name:
         description: "profile.json versionName (install dir = <versionName>-<versionCode>)"
         required: true
-        default: "3.2-scratch-grow"
+        default: "3.2-dgc-split"
       version_code:
         description: "profile.json versionCode"
         required: true
@@ -69,6 +69,9 @@ jobs:
           FULL_HASH=$(git rev-parse HEAD)
           git apply --check ../patches/vkd3d-proton-scratch-pool-grow.patch
           git apply ../patches/vkd3d-proton-scratch-pool-grow.patch
+          git apply --check ../patches/vkd3d-proton-dgc-split.patch
+          git apply ../patches/vkd3d-proton-dgc-split.patch
+          grep -q d3d12_command_list_emit_dgc_split_counts libs/vkd3d/command.c
           git diff --stat
           # Prove the scratch change is really in the tree that gets compiled.
           grep -q 'd3d12_device_grow_scratch_pool_locked' libs/vkd3d/device.c
@@ -162,7 +165,7 @@ jobs:
           cd ..
           {
             echo "vkd3d-proton: ${FULL_HASH}"
-            echo "patch: patches/vkd3d-proton-scratch-pool-grow.patch"
+            echo "patch: patches/vkd3d-proton-scratch-pool-grow.patch + patches/vkd3d-proton-dgc-split.patch"
             echo "nightlies: ${GITHUB_SHA}"
             echo "run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             sha256sum VKD3D-Proton-${VERSION_NAME}.wcp VKD3D-Proton-${VERSION_NAME}.zip
@@ -170,7 +173,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: vkd3d-scratch-grow
+          name: vkd3d-dgc-split
           path: |
             *.wcp
             *.zip

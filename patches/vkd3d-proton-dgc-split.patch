@@ -1,0 +1,347 @@
+diff --git a/libs/vkd3d/command.c b/libs/vkd3d/command.c
+index c97af6a..950a77b 100644
+--- a/libs/vkd3d/command.c
++++ b/libs/vkd3d/command.c
+@@ -18288,6 +18288,94 @@ static HRESULT d3d12_command_signature_allocate_preprocess_memory_for_list(
+         uint32_t max_command_count,
+         struct vkd3d_scratch_allocation *allocation, VkDeviceSize *size);
+ 
++static VkDeviceSize d3d12_command_signature_get_preprocess_size(struct d3d12_command_list *list,
++        struct d3d12_command_signature *signature, VkPipeline render_pipeline, uint32_t max_command_count)
++{
++    const struct vkd3d_vk_device_procs *vk_procs = &list->device->vk_procs;
++    VkGeneratedCommandsMemoryRequirementsInfoEXT info;
++    VkGeneratedCommandsPipelineInfoEXT pipeline_info;
++    VkMemoryRequirements2 memory_info;
++
++    memory_info.sType = VK_STRUCTURE_TYPE_MEMORY_REQUIREMENTS_2;
++    memory_info.pNext = NULL;
++
++    memset(&pipeline_info, 0, sizeof(pipeline_info));
++    pipeline_info.sType = VK_STRUCTURE_TYPE_GENERATED_COMMANDS_PIPELINE_INFO_EXT;
++    pipeline_info.pipeline = render_pipeline;
++
++    memset(&info, 0, sizeof(info));
++    info.sType = VK_STRUCTURE_TYPE_GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_EXT;
++    info.pNext = &pipeline_info;
++    info.maxSequenceCount = max_command_count;
++    info.indirectCommandsLayout = signature->state_template.dgc.layout_implicit;
++
++    VK_CALL(vkGetGeneratedCommandsMemoryRequirementsEXT(list->device->vk_device, &info, &memory_info));
++    return memory_info.memoryRequirements.size;
++}
++
++/* Writes num_chunks per-chunk sequence counts for a split ExecuteIndirect(). */
++static bool d3d12_command_list_emit_dgc_split_counts(struct d3d12_command_list *list,
++        VkDeviceAddress indirect_count_va, uint32_t max_count, uint32_t chunk_size, uint32_t num_chunks,
++        struct vkd3d_scratch_allocation *counts)
++{
++    const struct vkd3d_vk_device_procs *vk_procs = &list->device->vk_procs;
++    struct vkd3d_dgc_split_count_args args;
++    VkPipelineLayout vk_pipeline_layout;
++    VkCommandBuffer vk_patch_cmd_buffer;
++    VkMemoryBarrier2 vk_barrier;
++    VkDependencyInfo dep_info;
++    VkPipeline vk_pipeline;
++
++    vkd3d_meta_get_dgc_split_count_pipeline(&list->device->meta_ops, &vk_pipeline_layout, &vk_pipeline);
++    if (!vk_pipeline)
++        return false;
++
++    if (!d3d12_command_allocator_allocate_scratch_memory(list->allocator,
++            VKD3D_SCRATCH_POOL_KIND_DEVICE_STORAGE,
++            num_chunks * sizeof(uint32_t), sizeof(uint32_t), ~0u, counts))
++        return false;
++
++    d3d12_command_allocator_allocate_init_post_indirect_command_buffer(list->allocator, list);
++    vk_patch_cmd_buffer = list->cmd.vk_post_indirect_barrier_commands;
++
++    if (vk_patch_cmd_buffer == list->cmd.vk_command_buffer)
++        d3d12_command_list_end_current_render_pass(list, true);
++
++    memset(&args, 0, sizeof(args));
++    args.indirect_count_va = indirect_count_va;
++    args.dst_counts_va = counts->va;
++    args.max_count = max_count;
++    args.chunk_size = chunk_size;
++    args.num_chunks = num_chunks;
++
++    VK_CALL(vkCmdBindPipeline(vk_patch_cmd_buffer, VK_PIPELINE_BIND_POINT_COMPUTE, vk_pipeline));
++    d3d12_command_list_meta_push_data(list, vk_patch_cmd_buffer, vk_pipeline_layout,
++            VK_SHADER_STAGE_COMPUTE_BIT, sizeof(args), &args);
++    VK_CALL(vkCmdDispatch(vk_patch_cmd_buffer, (num_chunks + 63) / 64, 1, 1));
++
++    if (vk_patch_cmd_buffer == list->cmd.vk_command_buffer)
++    {
++        memset(&vk_barrier, 0, sizeof(vk_barrier));
++        vk_barrier.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER_2;
++        vk_barrier.srcStageMask = VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT;
++        vk_barrier.srcAccessMask = VK_ACCESS_2_SHADER_WRITE_BIT;
++        vk_barrier.dstStageMask = VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT | VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_EXT;
++        vk_barrier.dstAccessMask = VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT | VK_ACCESS_2_COMMAND_PREPROCESS_READ_BIT_EXT;
++
++        memset(&dep_info, 0, sizeof(dep_info));
++        dep_info.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO;
++        dep_info.memoryBarrierCount = 1;
++        dep_info.pMemoryBarriers = &vk_barrier;
++
++        VK_CALL(vkCmdPipelineBarrier2(list->cmd.vk_command_buffer, &dep_info));
++        d3d12_command_list_invalidate_current_pipeline(list, true);
++    }
++    else
++        list->cmd.indirect_meta->need_compute_to_indirect_barrier = true;
++
++    return true;
++}
++
+ enum vkd3d_dgc_mode
+ {
+     /* When ExecuteIndirect is being called directly by application. */
+@@ -18312,6 +18400,8 @@ static void d3d12_command_list_execute_indirect_state_template_dgc(
+     struct vkd3d_scratch_allocation preprocess_allocation;
+     struct vkd3d_scratch_allocation stream_allocation;
+     struct vkd3d_scratch_allocation count_allocation;
++    struct vkd3d_scratch_allocation split_counts;
++    uint32_t split_chunk = 0, split_num = 0, k;
+     VkGeneratedCommandsPipelineInfoEXT pipeline_info;
+     bool old_predication_enabled_on_command_buffer;
+     struct vkd3d_execute_indirect_args patch_args;
+@@ -18560,6 +18650,56 @@ static void d3d12_command_list_execute_indirect_state_template_dgc(
+         }
+     }
+ 
++    /* Banners patch (vkd3d-proton-dgc-split): preprocess memory is sized for MaxCommandCount, which some
++     * games set far above what they draw (CONTROL Resonant: 78-221 MiB per call on Turnip, dozens of calls in
++     * flight). Above the scratch pool's largest block, run the call in chunks that share one preprocess
++     * allocation. Only where the pool may grow (non-NVIDIA) and only for calls that need more than that. */
++    if (!preprocess_va && dgc_mode == VKD3D_DGC_MODE_APPLICATION_CALL &&
++            !require_patch && !require_custom_predication && max_command_count > 1 &&
++            list->device->scratch_pools[VKD3D_SCRATCH_POOL_KIND_INDIRECT_PREPROCESS].max_block_size)
++    {
++        VkDeviceSize limit = list->device->scratch_pools[VKD3D_SCRATCH_POOL_KIND_INDIRECT_PREPROCESS].max_block_size;
++        VkDeviceSize full = d3d12_command_signature_get_preprocess_size(list, signature,
++                current_pipeline, max_command_count);
++
++        if (full > limit)
++        {
++            uint32_t chunk = (uint32_t)max((uint64_t)max_command_count * limit / full, 1u);
++
++            while (chunk > 1 && d3d12_command_signature_get_preprocess_size(list, signature,
++                    current_pipeline, chunk) > limit)
++                chunk -= max(chunk / 8u, 1u);
++
++            split_chunk = chunk;
++            split_num = (max_command_count + chunk - 1) / chunk;
++
++            if (count_buffer && !d3d12_command_list_emit_dgc_split_counts(list,
++                    count_buffer->res.va + count_buffer_offset, max_command_count, split_chunk, split_num,
++                    &split_counts))
++            {
++                WARN("Failed to emit split counts, not splitting.\n");
++                split_chunk = split_num = 0;
++            }
++
++            if (split_chunk)
++            {
++                /* Chunks share one preprocess allocation, so preprocessing must happen per chunk. */
++                explicit_preprocess = false;
++                FIXME_ONCE("Splitting ExecuteIndirect: %u sequences need %"PRIu64" bytes of preprocess memory, "
++                        "running %u chunks of %u.\n", max_command_count, full, split_num, split_chunk);
++
++                /* The count dispatch may have invalidated the pipeline. */
++                if (signature->pipeline_type == VKD3D_PIPELINE_TYPE_COMPUTE)
++                {
++                    if (!d3d12_command_list_update_compute_pipeline(list))
++                        return;
++                }
++                else if (!d3d12_command_list_update_graphics_pipeline(list, signature->pipeline_type))
++                    return;
++            }
++        }
++    }
++
+     if (dgc_mode != VKD3D_DGC_MODE_PREPROCESS_ONLY)
+     {
+         if (signature->pipeline_type == VKD3D_PIPELINE_TYPE_GRAPHICS ||
+@@ -18597,7 +18737,7 @@ static void d3d12_command_list_execute_indirect_state_template_dgc(
+     {
+         if (FAILED(hr = d3d12_command_signature_allocate_preprocess_memory_for_list(
+                 list, signature, current_pipeline, explicit_preprocess,
+-                max_command_count, &preprocess_allocation, &preprocess_size)))
++                split_chunk ? split_chunk : max_command_count, &preprocess_allocation, &preprocess_size)))
+         {
+             WARN("Failed to allocate preprocess memory.\n");
+             return;
+@@ -18689,9 +18829,68 @@ static void d3d12_command_list_execute_indirect_state_template_dgc(
+     }
+     d3d12_command_list_debug_mark_begin_region(list, tag);
+ 
+-    VK_CALL(vkCmdExecuteGeneratedCommandsEXT(list->cmd.vk_command_buffer,
+-            explicit_preprocess || dgc_mode == VKD3D_DGC_MODE_EXECUTE_ONLY ? VK_TRUE : VK_FALSE,
+-            &generated_ext));
++    if (!split_chunk)
++    {
++        VK_CALL(vkCmdExecuteGeneratedCommandsEXT(list->cmd.vk_command_buffer,
++                explicit_preprocess || dgc_mode == VKD3D_DGC_MODE_EXECUTE_ONLY ? VK_TRUE : VK_FALSE,
++                &generated_ext));
++    }
++    else
++    {
++        VkDeviceAddress base_va = generated_ext.indirectAddress;
++
++        for (k = 0; k < split_num; k++)
++        {
++            uint32_t first = k * split_chunk;
++            uint32_t n = min(split_chunk, max_command_count - first);
++
++            if (k)
++            {
++                /* The next chunk's preprocessing rewrites the memory the previous chunk's
++                 * generated commands are fetched from: wait for it outside the render pass. */
++                d3d12_command_list_end_current_render_pass(list, false);
++
++                memset(&barrier, 0, sizeof(barrier));
++                barrier.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER_2;
++                barrier.srcStageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
++                barrier.srcAccessMask = VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT;
++                barrier.dstStageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
++                barrier.dstAccessMask = VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT;
++                memset(&dep_info, 0, sizeof(dep_info));
++                dep_info.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO;
++                dep_info.memoryBarrierCount = 1;
++                dep_info.pMemoryBarriers = &barrier;
++                VK_CALL(vkCmdPipelineBarrier2(list->cmd.vk_command_buffer, &dep_info));
++
++                d3d12_command_list_invalidate_all_state(list);
++                if (signature->pipeline_type == VKD3D_PIPELINE_TYPE_COMPUTE)
++                {
++                    if (!d3d12_command_list_update_compute_pipeline(list) ||
++                            !d3d12_command_list_update_compute_state(list))
++                        break;
++                }
++                else
++                {
++                    if (!d3d12_command_list_begin_render_pass(list, signature->pipeline_type))
++                        break;
++                    if (!require_ibo_update &&
++                            signature->desc.pArgumentDescs[signature->desc.NumArgumentDescs - 1].Type ==
++                                    D3D12_INDIRECT_ARGUMENT_TYPE_DRAW_INDEXED &&
++                            !d3d12_command_list_update_index_buffer(list))
++                        break;
++                }
++                pipeline_info.pipeline = list->current_pipeline;
++                d3d12_command_list_update_conditional_rendering_state(list, false);
++            }
++
++            generated_ext.indirectAddress = base_va + (VkDeviceSize)first * signature->state_template.dgc.stride;
++            generated_ext.indirectAddressSize = (VkDeviceSize)n * signature->state_template.dgc.stride;
++            generated_ext.maxSequenceCount = n;
++            generated_ext.sequenceCountAddress = count_buffer ? split_counts.va + k * sizeof(uint32_t) : 0;
++
++            VK_CALL(vkCmdExecuteGeneratedCommandsEXT(list->cmd.vk_command_buffer, VK_FALSE, &generated_ext));
++        }
++    }
+ 
+     d3d12_command_list_debug_mark_end_region(list);
+ 
+diff --git a/libs/vkd3d/meson.build b/libs/vkd3d/meson.build
+index 2ed3fc3..a0b5f49 100644
+--- a/libs/vkd3d/meson.build
++++ b/libs/vkd3d/meson.build
+@@ -34,6 +34,7 @@ vkd3d_shaders =[
+   'shaders/vs_swapchain_fullscreen.vert',
+   'shaders/fs_swapchain_fullscreen.frag',
+   'shaders/cs_execute_indirect_patch.comp',
++  'shaders/cs_execute_indirect_split_count.comp',
+   'shaders/cs_execute_indirect_patch_debug_ring.comp',
+   'shaders/cs_execute_indirect_multi_dispatch.comp',
+ 
+diff --git a/libs/vkd3d/meta.c b/libs/vkd3d/meta.c
+index 1669645..19d4714 100644
+--- a/libs/vkd3d/meta.c
++++ b/libs/vkd3d/meta.c
+@@ -1801,7 +1801,9 @@ static void vkd3d_predicate_ops_cleanup(struct vkd3d_predicate_ops *meta_predica
+     for (i = 0; i < VKD3D_PREDICATE_COMMAND_COUNT; i++)
+         VK_CALL(vkDestroyPipeline(device->vk_device, meta_predicate_ops->vk_command_pipelines[i], NULL));
+     VK_CALL(vkDestroyPipeline(device->vk_device, meta_predicate_ops->vk_resolve_pipeline, NULL));
++    VK_CALL(vkDestroyPipeline(device->vk_device, meta_predicate_ops->vk_split_count_pipeline, NULL));
+ 
++    VK_CALL(vkDestroyPipelineLayout(device->vk_device, meta_predicate_ops->vk_split_count_pipeline_layout, NULL));
+     VK_CALL(vkDestroyPipelineLayout(device->vk_device, meta_predicate_ops->vk_command_pipeline_layout, NULL));
+     VK_CALL(vkDestroyPipelineLayout(device->vk_device, meta_predicate_ops->vk_resolve_pipeline_layout, NULL));
+ }
+@@ -1870,6 +1872,16 @@ static HRESULT vkd3d_predicate_ops_init(struct vkd3d_predicate_ops *meta_predica
+             &meta_predicate_ops->vk_resolve_pipeline)) < 0)
+         goto fail;
+ 
++    push_constant_range.size = sizeof(struct vkd3d_dgc_split_count_args);
++    if ((vr = vkd3d_meta_create_pipeline_layout(device, 0, NULL,
++            &push_constant_range, &meta_predicate_ops->vk_split_count_pipeline_layout)) < 0)
++        goto fail;
++
++    if ((vr = vkd3d_meta_create_compute_pipeline(device, sizeof(cs_execute_indirect_split_count),
++            cs_execute_indirect_split_count, meta_predicate_ops->vk_split_count_pipeline_layout, NULL, true, NULL,
++            &meta_predicate_ops->vk_split_count_pipeline)) < 0)
++        goto fail;
++
+     return S_OK;
+ 
+ fail:
+@@ -1887,6 +1899,13 @@ void vkd3d_meta_get_predicate_pipeline(struct vkd3d_meta_ops *meta_ops,
+     info->data_size = predicate_ops->data_sizes[command_type];
+ }
+ 
++void vkd3d_meta_get_dgc_split_count_pipeline(struct vkd3d_meta_ops *meta_ops,
++        VkPipelineLayout *vk_pipeline_layout, VkPipeline *vk_pipeline)
++{
++    *vk_pipeline_layout = meta_ops->predicate.vk_split_count_pipeline_layout;
++    *vk_pipeline = meta_ops->predicate.vk_split_count_pipeline;
++}
++
+ void vkd3d_meta_get_multi_dispatch_indirect_pipeline(struct vkd3d_meta_ops *meta_ops,
+         struct vkd3d_multi_dispatch_indirect_info *info)
+ {
+diff --git a/libs/vkd3d/vkd3d_private.h b/libs/vkd3d/vkd3d_private.h
+index ee1cdf7..94ca5de 100644
+--- a/libs/vkd3d/vkd3d_private.h
++++ b/libs/vkd3d/vkd3d_private.h
+@@ -5065,6 +5065,18 @@ struct vkd3d_predicate_ops
+     VkPipeline vk_command_pipelines[VKD3D_PREDICATE_COMMAND_COUNT];
+     VkPipeline vk_resolve_pipeline;
+     uint32_t data_sizes[VKD3D_PREDICATE_COMMAND_COUNT];
++    VkPipelineLayout vk_split_count_pipeline_layout;
++    VkPipeline vk_split_count_pipeline;
++};
++
++struct vkd3d_dgc_split_count_args
++{
++    VkDeviceAddress indirect_count_va;
++    VkDeviceAddress dst_counts_va;
++    uint32_t max_count;
++    uint32_t chunk_size;
++    uint32_t num_chunks;
++    uint32_t padding;
+ };
+ 
+ struct vkd3d_multi_dispatch_indirect_info
+@@ -5301,6 +5313,8 @@ bool vkd3d_meta_get_query_gather_pipeline(struct vkd3d_meta_ops *meta_ops,
+ void vkd3d_meta_get_predicate_pipeline(struct vkd3d_meta_ops *meta_ops,
+         enum vkd3d_predicate_command_type command_type, struct vkd3d_predicate_command_info *info);
+ 
++void vkd3d_meta_get_dgc_split_count_pipeline(struct vkd3d_meta_ops *meta_ops,
++        VkPipelineLayout *vk_pipeline_layout, VkPipeline *vk_pipeline);
+ void vkd3d_meta_get_multi_dispatch_indirect_pipeline(struct vkd3d_meta_ops *meta_ops,
+         struct vkd3d_multi_dispatch_indirect_info *info);
+ 
+diff --git a/libs/vkd3d/vkd3d_shaders.h b/libs/vkd3d/vkd3d_shaders.h
+index 85b6fd7..39268d5 100644
+--- a/libs/vkd3d/vkd3d_shaders.h
++++ b/libs/vkd3d/vkd3d_shaders.h
+@@ -48,6 +48,7 @@ enum vkd3d_meta_copy_mode
+ #include <cs_emit_nv_memory_decompression_regions.h>
+ #include <cs_emit_nv_memory_decompression_workgroups.h>
+ #include <cs_execute_indirect_patch.h>
++#include <cs_execute_indirect_split_count.h>
+ #include <cs_execute_indirect_patch_debug_ring.h>
+ #include <cs_execute_indirect_multi_dispatch.h>
+ #include <cs_copy_buffer_to_emulated_d24.h>
