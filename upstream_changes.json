@@ -1,32 +1,14 @@
 {
-  "triggered_at": "2026-12-11T22:41:42Z",
+  "triggered_at": "2026-12-12T12:02:11Z",
   "changed": [
-    {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "f95d1e6",
-      "new": "f79fa61",
-      "full": "f79fa61cee715740eaf016782765dd0ed6a947e3",
-      "msg": "Fix Counter-Strike Source server (#4853)",
-      "date": "2026-12-11T21:57:52Z"
-    },
-    {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "b328dc1",
-      "new": "8d41b19",
-      "full": "8d41b19f6c16bd2737722db1fc3230b1c2cc902f",
-      "msg": "Merge pull request #6231 from Ansud/emufd-open-string-alloc",
-      "date": "2026-12-11T20:07:21Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "8685f99",
-      "new": "736f34b",
-      "full": "736f34b30fcd62aef491f61583226cb47ee123fb",
-      "msg": "etnaviv/layout: Fail resource creation when the size does not fit in 32 bits",
-      "date": "2026-12-11T21:59:06.000+00:00"
+      "old": "736f34b",
+      "new": "34f66dd",
+      "full": "34f66dd5a0da928427228f93a0c83e8d87718b98",
+      "msg": "mesa/bufferobj: fix typos",
+      "date": "2026-12-12T03:34:49.000-03:00"
     }
   ]
 }
