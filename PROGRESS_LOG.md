@@ -6,6 +6,14 @@
 
 ---
 
+## Session — 2026-12-12
+
+### [catalog] — cross86 listed in the FEXCore list (newest release only)
+**Why:** user: "add it to bannerlator as only cross86 component" (cross86 = asLody's Rust x86→ARM64 translator; our fork The412Banner/cross86 ships a `.wcp` for the FEXCore slot).
+**Change:** `nightlies-components-json.yml` now asks The412Banner/cross86 for its newest release (`gh release list --limit 1`, prereleases included) and adds only that release's `Cross86-*.wcp` as type `FEXCore` (Bannerlator source "Nightlies by The412Banner" lists FEXCore). Commit 2df9cf78 (branch feat/cross86-catalog, fast-forwarded to main; backup `refs/backup/20261212/main-before-cross86-catalog` = 46871853).
+**Result:** catalog run 49046623993 green → main 3df1e063, `nightlies_components.json` 1143 entries incl. one row `Cross86-0.1.0-7c4f8fe6` → cross86 release `cross86-0.1.0-7c4f8fe6-pre2`. Later cross86 releases replace it automatically at the next catalog run.
+**Proof:** row checked in the live raw JSON; not yet seen inside the Bannerlator app.
+
 ## Session — 2026-12-08
 
 ### [release] — DXVK 3.2.1 stable + 3.2.1-a6xx GPLAsync, ONE release `dxvk-3.2.1`
