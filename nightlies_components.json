@@ -1140,6 +1140,12 @@
     "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/Vkd3d-proton/vkd3d-proton-3.2.wcp"
   },
   {
+    "type": "FEXCore",
+    "verName": "Cross86-0.1.0-7c4f8fe6",
+    "verCode": "0",
+    "remoteUrl": "https://github.com/The412Banner/cross86/releases/download/cross86-0.1.0-7c4f8fe6-pre2/Cross86-0.1.0-7c4f8fe6.wcp"
+  },
+  {
     "type": "Box64",
     "verName": "Box64-0.4.5-225d4b70e-Native",
     "verCode": "0",
