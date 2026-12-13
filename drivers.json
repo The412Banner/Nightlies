@@ -1201,6 +1201,12 @@
   },
   {
     "type": "GpuDriver",
+    "verName": "v27.0.0-R4-patch \u2014 Turnip_v27.0.0-R4-patch.zip",
+    "verCode": "0",
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27.0.0-R4-patch_Turnip_v27.0.0-R4-patch.zip"
+  },
+  {
+    "type": "GpuDriver",
     "verName": "v27-r4 \u2014 Turnip_Gen8_V41.zip",
     "verCode": "0",
     "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27-r4_Turnip_Gen8_V41.zip"

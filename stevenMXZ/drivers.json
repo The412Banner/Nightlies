@@ -1,10 +1,25 @@
 {
-  "updated_at": "2026-12-13T19:45:00Z",
+  "updated_at": "2026-12-13T22:24:06Z",
   "source": "https://github.com/StevenMXZ/Adreno-Tools-Drivers",
   "mirror_release": "https://github.com/The412Banner/Nightlies/releases/tag/stevenmxz-drivers",
-  "total_releases": 86,
-  "total_assets": 124,
+  "total_releases": 87,
+  "total_assets": 125,
   "releases": [
+    {
+      "tag": "v27.0.0-R4-patch",
+      "name": "Turnip v27.0.0-R4-patched",
+      "published_at": "2026-12-13T20:12:02Z",
+      "assets": [
+        {
+          "name": "Turnip_v27.0.0-R4-patch.zip",
+          "mirror_name": "v27.0.0-R4-patch_Turnip_v27.0.0-R4-patch.zip",
+          "size": 2589838,
+          "original_url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/download/v27.0.0-R4-patch/Turnip_v27.0.0-R4-patch.zip",
+          "mirror_url": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27.0.0-R4-patch_Turnip_v27.0.0-R4-patch.zip",
+          "published_at": "2026-12-13T20:11:10Z"
+        }
+      ]
+    },
     {
       "tag": "v27-r4",
       "name": "Turnip Gen8 V41 / Turnip v27.0.0-R4",
