@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-12-13T04:58:34Z",
+  "triggered_at": "2026-12-13T19:44:29Z",
   "changed": [
     {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "f79fa61",
-      "new": "b1a1667",
-      "full": "b1a16674c2717e300e09dc3f96ae12d2f954ea54",
-      "msg": "[RCFILE] Enable strong memory for arm64 only (#4857)",
-      "date": "2026-12-12T18:29:01Z"
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "8d41b19",
+      "new": "80efa77",
+      "full": "80efa77cab4afd45c78d970e5143b16bef485ecb",
+      "msg": "Merge pull request #6234 from Sonicadvance1/352",
+      "date": "2026-12-13T08:34:11Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "34f66dd",
-      "new": "cad5ef5",
-      "full": "cad5ef5553b83009f6e5c805011b653bd72a46db",
-      "msg": "st/mesa: don't pass too many levels to can_create_resource",
-      "date": "2026-12-13T00:09:26.000+00:00"
+      "old": "cad5ef5",
+      "new": "dbfb907",
+      "full": "dbfb907dbf0dcc32f49434c7d4d1ba81876ad280",
+      "msg": "torx: Lower UNSQUEEZE to PIPE_ML_OPERATION_TYPE_RESHAPE",
+      "date": "2026-12-13T14:24:40.000+01:00"
     }
   ]
 }
