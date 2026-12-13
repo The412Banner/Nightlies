@@ -102,6 +102,28 @@ jobs:
                   })
               print(f"  {len(assets)} assets")
 
+          # cross86 (The412Banner/cross86): only the newest release's .wcp, listed with FEXCore
+          # because it installs in the FEXCore slot.
+          print("Fetching cross86 newest release...")
+          c86 = subprocess.run(
+              ["gh", "release", "list", "--repo", "The412Banner/cross86", "--limit", "1",
+               "--json", "tagName", "-q", ".[0].tagName"],
+              capture_output=True, text=True)
+          c86_tag = c86.stdout.strip()
+          if c86.returncode == 0 and c86_tag:
+              for asset in fetch_assets(c86_tag, "The412Banner/cross86"):
+                  name = asset["name"]
+                  if name.startswith("Cross86-") and name.endswith(".wcp"):
+                      entries.append({
+                          "type":      "FEXCore",
+                          "verName":   name.rsplit(".", 1)[0],
+                          "verCode":   "0",
+                          "remoteUrl": f"https://github.com/The412Banner/cross86/releases/download/{c86_tag}/{name}",
+                      })
+                      print(f"  {c86_tag}: {name}")
+          else:
+              print(f"  WARNING: could not list cross86 releases: {c86.stderr.strip()}")
+
           # nightly-latest
           print("Fetching nightly-latest...")
           nightly_assets = fetch_assets("nightly-latest")
