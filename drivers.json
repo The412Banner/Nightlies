@@ -1201,6 +1201,36 @@
   },
   {
     "type": "GpuDriver",
+    "verName": "v27-r4 \u2014 Turnip_Gen8_V41.zip",
+    "verCode": "0",
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27-r4_Turnip_Gen8_V41.zip"
+  },
+  {
+    "type": "GpuDriver",
+    "verName": "v27-r4 \u2014 Turnip_Gen8_V41_patched.zip",
+    "verCode": "0",
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27-r4_Turnip_Gen8_V41_patched.zip"
+  },
+  {
+    "type": "GpuDriver",
+    "verName": "v27-r4 \u2014 Turnip_v27.0.0-R4-Oneui.zip",
+    "verCode": "0",
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27-r4_Turnip_v27.0.0-R4-Oneui.zip"
+  },
+  {
+    "type": "GpuDriver",
+    "verName": "v27-r4 \u2014 Turnip_v27.0.0-R4-Unified.zip",
+    "verCode": "0",
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27-r4_Turnip_v27.0.0-R4-Unified.zip"
+  },
+  {
+    "type": "GpuDriver",
+    "verName": "v27-r4 \u2014 Turnip_v27.0.0-R4.zip",
+    "verCode": "0",
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27-r4_Turnip_v27.0.0-R4.zip"
+  },
+  {
+    "type": "GpuDriver",
     "verName": "v891.17 \u2014 v891.17.zip",
     "verCode": "0",
     "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v891.17_v891.17.zip"

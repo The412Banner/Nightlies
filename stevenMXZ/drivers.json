@@ -1,10 +1,57 @@
 {
-  "updated_at": "2026-12-12T22:48:51Z",
+  "updated_at": "2026-12-13T19:45:00Z",
   "source": "https://github.com/StevenMXZ/Adreno-Tools-Drivers",
   "mirror_release": "https://github.com/The412Banner/Nightlies/releases/tag/stevenmxz-drivers",
-  "total_releases": 85,
-  "total_assets": 119,
+  "total_releases": 86,
+  "total_assets": 124,
   "releases": [
+    {
+      "tag": "v27-r4",
+      "name": "Turnip Gen8 V41 / Turnip v27.0.0-R4",
+      "published_at": "2026-12-13T08:07:09Z",
+      "assets": [
+        {
+          "name": "Turnip_Gen8_V41.zip",
+          "mirror_name": "v27-r4_Turnip_Gen8_V41.zip",
+          "size": 2589370,
+          "original_url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/download/v27-r4/Turnip_Gen8_V41.zip",
+          "mirror_url": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27-r4_Turnip_Gen8_V41.zip",
+          "published_at": "2026-12-13T07:24:12Z"
+        },
+        {
+          "name": "Turnip_Gen8_V41_patched.zip",
+          "mirror_name": "v27-r4_Turnip_Gen8_V41_patched.zip",
+          "size": 2621108,
+          "original_url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/download/v27-r4/Turnip_Gen8_V41_patched.zip",
+          "mirror_url": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27-r4_Turnip_Gen8_V41_patched.zip",
+          "published_at": "2026-12-13T07:24:13Z"
+        },
+        {
+          "name": "Turnip_v27.0.0-R4-Oneui.zip",
+          "mirror_name": "v27-r4_Turnip_v27.0.0-R4-Oneui.zip",
+          "size": 2588479,
+          "original_url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/download/v27-r4/Turnip_v27.0.0-R4-Oneui.zip",
+          "mirror_url": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27-r4_Turnip_v27.0.0-R4-Oneui.zip",
+          "published_at": "2026-12-13T07:24:09Z"
+        },
+        {
+          "name": "Turnip_v27.0.0-R4-Unified.zip",
+          "mirror_name": "v27-r4_Turnip_v27.0.0-R4-Unified.zip",
+          "size": 2621110,
+          "original_url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/download/v27-r4/Turnip_v27.0.0-R4-Unified.zip",
+          "mirror_url": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27-r4_Turnip_v27.0.0-R4-Unified.zip",
+          "published_at": "2026-12-13T07:24:10Z"
+        },
+        {
+          "name": "Turnip_v27.0.0-R4.zip",
+          "mirror_name": "v27-r4_Turnip_v27.0.0-R4.zip",
+          "size": 2588336,
+          "original_url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/download/v27-r4/Turnip_v27.0.0-R4.zip",
+          "mirror_url": "https://github.com/The412Banner/Nightlies/releases/download/stevenmxz-drivers/v27-r4_Turnip_v27.0.0-R4.zip",
+          "published_at": "2026-12-13T07:24:08Z"
+        }
+      ]
+    },
     {
       "tag": "v891.17",
       "name": "Qualcomm driver v891.17",
