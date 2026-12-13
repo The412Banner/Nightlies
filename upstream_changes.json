@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2026-12-12T12:02:11Z",
+  "triggered_at": "2026-12-13T04:58:34Z",
   "changed": [
+    {
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "f79fa61",
+      "new": "b1a1667",
+      "full": "b1a16674c2717e300e09dc3f96ae12d2f954ea54",
+      "msg": "[RCFILE] Enable strong memory for arm64 only (#4857)",
+      "date": "2026-12-12T18:29:01Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "736f34b",
-      "new": "34f66dd",
-      "full": "34f66dd5a0da928427228f93a0c83e8d87718b98",
-      "msg": "mesa/bufferobj: fix typos",
-      "date": "2026-12-12T03:34:49.000-03:00"
+      "old": "34f66dd",
+      "new": "cad5ef5",
+      "full": "cad5ef5553b83009f6e5c805011b653bd72a46db",
+      "msg": "st/mesa: don't pass too many levels to can_create_resource",
+      "date": "2026-12-13T00:09:26.000+00:00"
     }
   ]
 }
