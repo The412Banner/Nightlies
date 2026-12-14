@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-12-13T19:44:29Z",
+  "triggered_at": "2026-12-14T08:49:35Z",
   "changed": [
     {
       "repo": "FEX-Emu/FEX",
       "name": "FEX",
-      "old": "8d41b19",
-      "new": "80efa77",
-      "full": "80efa77cab4afd45c78d970e5143b16bef485ecb",
-      "msg": "Merge pull request #6234 from Sonicadvance1/352",
-      "date": "2026-12-13T08:34:11Z"
+      "old": "80efa77",
+      "new": "5c82a4d",
+      "full": "5c82a4d3ccfdc30db601e32b2abdefe33eb968d5",
+      "msg": "Merge pull request #6235 from Sonicadvance1/353",
+      "date": "2026-12-14T01:53:38Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "cad5ef5",
-      "new": "dbfb907",
-      "full": "dbfb907dbf0dcc32f49434c7d4d1ba81876ad280",
-      "msg": "torx: Lower UNSQUEEZE to PIPE_ML_OPERATION_TYPE_RESHAPE",
-      "date": "2026-12-13T14:24:40.000+01:00"
+      "old": "dbfb907",
+      "new": "f84b957",
+      "full": "f84b957e776c07e5e57295a78c4dd8cca8eb2ed5",
+      "msg": "vulkan/runtime: Check hash table creation in vk_meta_device_init",
+      "date": "2026-12-14T08:10:54.000+00:00"
     }
   ]
 }
