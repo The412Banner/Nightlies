@@ -1,23 +1,32 @@
 {
-  "triggered_at": "2026-12-14T08:49:35Z",
+  "triggered_at": "2026-12-15T05:56:21Z",
   "changed": [
     {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "80efa77",
-      "new": "5c82a4d",
-      "full": "5c82a4d3ccfdc30db601e32b2abdefe33eb968d5",
-      "msg": "Merge pull request #6235 from Sonicadvance1/353",
-      "date": "2026-12-14T01:53:38Z"
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "b1a1667",
+      "new": "4a7c358",
+      "full": "4a7c358a76b7cd5996f7d3597dc1b7f48ad38ec7",
+      "msg": "Add script to rebuild vulkan wrappers from XML description (#4860)",
+      "date": "2026-12-14T17:55:22Z"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "167f9de",
+      "new": "882df46",
+      "full": "882df4655e72c71a1a3da22405c86104b0357878",
+      "msg": "[dxvk] Fix hud not rendering on composition path",
+      "date": "2026-12-14T13:37:44Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "dbfb907",
-      "new": "f84b957",
-      "full": "f84b957e776c07e5e57295a78c4dd8cca8eb2ed5",
-      "msg": "vulkan/runtime: Check hash table creation in vk_meta_device_init",
-      "date": "2026-12-14T08:10:54.000+00:00"
+      "old": "f84b957",
+      "new": "50fb2e7",
+      "full": "50fb2e778281db2c12775f45667f0d51424ecdef",
+      "msg": "zink/ci: enable VVL for the NVK jobs",
+      "date": "2026-12-15T05:11:52.000+00:00"
     }
   ]
 }
