@@ -1,23 +1,41 @@
 {
-  "triggered_at": "2026-12-16T13:00:53Z",
+  "triggered_at": "2026-12-16T21:58:53Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "1b8cf5d",
-      "new": "f9d704d",
-      "full": "f9d704df57af33b0c4409cb00e9ef4cb46a2e648",
-      "msg": "[ARM64_DYNAREC] Recorded deferred x87 pops for signal recovery (#4893)",
-      "date": "2026-12-16T11:09:39Z"
+      "old": "f9d704d",
+      "new": "b16981a",
+      "full": "b16981a3f69d017ae74b9a5ab458ee3e9a3421d4",
+      "msg": "[BOX32][WRAPPER] Added some libc functions (#4896)",
+      "date": "2026-12-16T18:41:31Z"
+    },
+    {
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "5c82a4d",
+      "new": "4965bf4",
+      "full": "4965bf47ee7f56ed2b2166da3c28d118e934878b",
+      "msg": "Merge pull request #6239 from Ansud/emufd-open-string-alloc",
+      "date": "2026-12-16T14:27:00Z"
+    },
+    {
+      "repo": "HansKristian-Work/vkd3d-proton",
+      "name": "VKD3D-Proton",
+      "old": "91320c7",
+      "new": "f5210c1",
+      "full": "f5210c14b390d2d8000f5d234a3e4d97b3e6d415",
+      "msg": "vkd3d: Store substituted null RTAS VA in raw_va_aux_buffer",
+      "date": "2026-12-16T17:44:25Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "bb5d40a",
-      "new": "2978d31",
-      "full": "2978d31fb6ebd51ddbed1d52936647758571278c",
-      "msg": "anv: use new access flag enum for indirects",
-      "date": "2026-12-16T12:10:28.000+00:00"
+      "old": "2978d31",
+      "new": "d3833b6",
+      "full": "d3833b65ac4afaaa97aa26cd38b9c3a40a1c910a",
+      "msg": "gamma/radv: Fix parsing ray history",
+      "date": "2026-12-16T18:54:55.000+00:00"
     }
   ]
 }
