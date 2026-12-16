@@ -1,32 +1,32 @@
 {
-  "triggered_at": "2026-12-15T05:56:21Z",
+  "triggered_at": "2026-12-16T01:49:18Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "b1a1667",
-      "new": "4a7c358",
-      "full": "4a7c358a76b7cd5996f7d3597dc1b7f48ad38ec7",
-      "msg": "Add script to rebuild vulkan wrappers from XML description (#4860)",
-      "date": "2026-12-14T17:55:22Z"
+      "old": "4a7c358",
+      "new": "1b8cf5d",
+      "full": "1b8cf5d5c3756d30dee1c18d231e9a2ef31a3231",
+      "msg": "[DYNAREC] Preserved live deferred flags at branch targets (#4889)",
+      "date": "2026-12-15T19:20:48Z"
     },
     {
-      "repo": "doitsujin/dxvk",
-      "name": "DXVK",
-      "old": "167f9de",
-      "new": "882df46",
-      "full": "882df4655e72c71a1a3da22405c86104b0357878",
-      "msg": "[dxvk] Fix hud not rendering on composition path",
-      "date": "2026-12-14T13:37:44Z"
+      "repo": "WinterSnowfall/d7vk",
+      "name": "D7VK (DDraw/D3D7)",
+      "old": "74eb356",
+      "new": "601f814",
+      "full": "601f814d1ab002100af97a30f4e9c0c5d47479a7",
+      "msg": "[meta] Forward CANBECREATED EnumSurface calls directly to DDraw",
+      "date": "2026-12-15T13:51:37Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "f84b957",
-      "new": "50fb2e7",
-      "full": "50fb2e778281db2c12775f45667f0d51424ecdef",
-      "msg": "zink/ci: enable VVL for the NVK jobs",
-      "date": "2026-12-15T05:11:52.000+00:00"
+      "old": "50fb2e7",
+      "new": "bb5d40a",
+      "full": "bb5d40a785fe25761e8f559d68281e1b18565a20",
+      "msg": "brw: Disable per-block scheduling mode selection for Xe3",
+      "date": "2026-12-16T01:10:34.000+00:00"
     }
   ]
 }
