@@ -1,32 +1,23 @@
 {
-  "triggered_at": "2026-12-17T02:04:02Z",
+  "triggered_at": "2026-12-17T09:04:14Z",
   "changed": [
-    {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "b16981a",
-      "new": "e9f186d",
-      "full": "e9f186d7d55bf3afdc257ddadd513a04674b92bb",
-      "msg": "[RCFILE] Add profile (#4897)",
-      "date": "2026-12-16T23:07:01Z"
-    },
     {
       "repo": "FEX-Emu/FEX",
       "name": "FEX",
-      "old": "4965bf4",
-      "new": "cdb7812",
-      "full": "cdb78129679103bd68b8bcbb69d38c806816d15b",
-      "msg": "Merge pull request #6241 from Sonicadvance1/355",
-      "date": "2026-12-17T01:00:15Z"
+      "old": "cdb7812",
+      "new": "9e48af4",
+      "full": "9e48af430ede0a47ed31fad0d76e1aebe8e1549e",
+      "msg": "Merge pull request #6242 from Sonicadvance1/355",
+      "date": "2026-12-17T03:23:43Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "d3833b6",
-      "new": "5cc1558",
-      "full": "5cc155866d44287fcbdc43ba73a8ee4caf8bd30b",
-      "msg": "earthqaic: Assert shader stage and index",
-      "date": "2026-12-17T00:02:13.000+00:00"
+      "old": "5cc1558",
+      "new": "83a4a9f",
+      "full": "83a4a9fa31393206c388ca93b693a704505b26c3",
+      "msg": "Revert \"vulkan: ignore cbAttachmentCount when needed\"",
+      "date": "2026-12-17T08:25:20.000+00:00"
     }
   ]
 }
