@@ -1,32 +1,14 @@
 {
-  "triggered_at": "2026-12-17T16:10:20Z",
+  "triggered_at": "2026-12-17T20:52:28Z",
   "changed": [
-    {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "e9f186d",
-      "new": "860de4a",
-      "full": "860de4ad24be101b1870a272bca6b0bb662d15bb",
-      "msg": "[RCFILE] Add a game profile (#4900)",
-      "date": "2026-12-17T14:56:03Z"
-    },
-    {
-      "repo": "WinterSnowfall/d7vk",
-      "name": "D7VK (DDraw/D3D7)",
-      "old": "601f814",
-      "new": "73b8daf",
-      "full": "73b8daf0afc884113c176c578d36f0c4c427a53a",
-      "msg": "[meta] Forward CANBECREATED EnumSurface calls directly to DDraw",
-      "date": "2026-12-17T09:43:30Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "83a4a9f",
-      "new": "4fee582",
-      "full": "4fee582ed15a46556d4fbe46b82e0df6b75843bd",
-      "msg": "vulkan/frame_pacer: use the time any queue is busy as the frame time",
-      "date": "2026-12-17T15:31:54.000+00:00"
+      "old": "4fee582",
+      "new": "15d5244",
+      "full": "15d52443446d322a8cf603311e73682b82923e3e",
+      "msg": "nir/opt_algebraic: Drop additions of the bit size from shifts.",
+      "date": "2026-12-17T19:50:52.000+00:00"
     }
   ]
 }
