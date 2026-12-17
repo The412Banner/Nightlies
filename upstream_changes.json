@@ -1,23 +1,32 @@
 {
-  "triggered_at": "2026-12-17T09:04:14Z",
+  "triggered_at": "2026-12-17T16:10:20Z",
   "changed": [
     {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "cdb7812",
-      "new": "9e48af4",
-      "full": "9e48af430ede0a47ed31fad0d76e1aebe8e1549e",
-      "msg": "Merge pull request #6242 from Sonicadvance1/355",
-      "date": "2026-12-17T03:23:43Z"
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "e9f186d",
+      "new": "860de4a",
+      "full": "860de4ad24be101b1870a272bca6b0bb662d15bb",
+      "msg": "[RCFILE] Add a game profile (#4900)",
+      "date": "2026-12-17T14:56:03Z"
+    },
+    {
+      "repo": "WinterSnowfall/d7vk",
+      "name": "D7VK (DDraw/D3D7)",
+      "old": "601f814",
+      "new": "73b8daf",
+      "full": "73b8daf0afc884113c176c578d36f0c4c427a53a",
+      "msg": "[meta] Forward CANBECREATED EnumSurface calls directly to DDraw",
+      "date": "2026-12-17T09:43:30Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "5cc1558",
-      "new": "83a4a9f",
-      "full": "83a4a9fa31393206c388ca93b693a704505b26c3",
-      "msg": "Revert \"vulkan: ignore cbAttachmentCount when needed\"",
-      "date": "2026-12-17T08:25:20.000+00:00"
+      "old": "83a4a9f",
+      "new": "4fee582",
+      "full": "4fee582ed15a46556d4fbe46b82e0df6b75843bd",
+      "msg": "vulkan/frame_pacer: use the time any queue is busy as the frame time",
+      "date": "2026-12-17T15:31:54.000+00:00"
     }
   ]
 }
