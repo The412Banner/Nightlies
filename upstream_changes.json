@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-18T00:03:29Z",
+  "triggered_at": "2026-12-18T06:04:13Z",
   "changed": [
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "15d5244",
-      "new": "d23d8d2",
-      "full": "d23d8d26455d24249fd5bfd9aa0b78044c6c388c",
-      "msg": "ci: Add ML tests for Teflon on Amlogic A311D",
-      "date": "2026-12-17T23:08:08.000+00:00"
+      "old": "d23d8d2",
+      "new": "8be58d9",
+      "full": "8be58d950fd37d53c0809b639972d95176daa98a",
+      "msg": "glx/apple: Accept a NULL config and attribute list in applegl_create_pbuffer",
+      "date": "2026-12-18T04:47:23.000+00:00"
     }
   ]
 }
