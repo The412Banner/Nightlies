@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-17T20:52:28Z",
+  "triggered_at": "2026-12-18T00:03:29Z",
   "changed": [
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "4fee582",
-      "new": "15d5244",
-      "full": "15d52443446d322a8cf603311e73682b82923e3e",
-      "msg": "nir/opt_algebraic: Drop additions of the bit size from shifts.",
-      "date": "2026-12-17T19:50:52.000+00:00"
+      "old": "15d5244",
+      "new": "d23d8d2",
+      "full": "d23d8d26455d24249fd5bfd9aa0b78044c6c388c",
+      "msg": "ci: Add ML tests for Teflon on Amlogic A311D",
+      "date": "2026-12-17T23:08:08.000+00:00"
     }
   ]
 }
