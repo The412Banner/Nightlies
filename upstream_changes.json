@@ -1,23 +1,14 @@
 {
-  "triggered_at": "2026-12-18T18:31:27Z",
+  "triggered_at": "2026-12-18T22:33:27Z",
   "changed": [
-    {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "c1e220f",
-      "new": "14bc474",
-      "full": "14bc4749249148a1c83de22016838ef5b3bb5da9",
-      "msg": "[WOA] Ported WowBox64 and Box64EC to Windows on Arm to replace Prism (#4906)",
-      "date": "2026-12-18T17:48:59Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "b5fa528",
-      "new": "363474d",
-      "full": "363474d759bb9af9d45b3464dd1c965b67357098",
-      "msg": "ddebug: add support for dumping NIR shaders",
-      "date": "2026-12-18T17:45:39.000+00:00"
+      "old": "363474d",
+      "new": "7ca2d98",
+      "full": "7ca2d98f95fdc68c67a5c70204a0192a8f8da3cd",
+      "msg": "jay: run nir_opt_reassociate",
+      "date": "2026-12-18T22:00:34.000+00:00"
     }
   ]
 }
