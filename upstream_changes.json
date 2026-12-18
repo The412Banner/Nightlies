@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2026-12-18T06:04:13Z",
+  "triggered_at": "2026-12-18T13:31:01Z",
   "changed": [
+    {
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "860de4a",
+      "new": "c1e220f",
+      "full": "c1e220fd638b630c13f9090e04fbf54bd8b76ac4",
+      "msg": "[DYNAREC] Separated native emission from runtime block allocation (#4905)",
+      "date": "2026-12-18T08:23:35Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "d23d8d2",
-      "new": "8be58d9",
-      "full": "8be58d950fd37d53c0809b639972d95176daa98a",
-      "msg": "glx/apple: Accept a NULL config and attribute list in applegl_create_pbuffer",
-      "date": "2026-12-18T04:47:23.000+00:00"
+      "old": "8be58d9",
+      "new": "b5fa528",
+      "full": "b5fa528e7454ef627760bf24ade1743848e88271",
+      "msg": "etnaviv/layout: Add BGRA vertex fetch for B8G8R8A8_UNORM",
+      "date": "2026-12-18T09:01:37.000+00:00"
     }
   ]
 }
