@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-19T01:48:29Z",
+  "triggered_at": "2026-12-19T07:15:51Z",
   "changed": [
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "7ca2d98",
-      "new": "d2f5f1e",
-      "full": "d2f5f1ee1ecbc67a38ae11231d993c22c271adf3",
-      "msg": "panfrost: lower coarse derivatives in NIR",
-      "date": "2026-12-19T00:43:27.000+00:00"
+      "old": "d2f5f1e",
+      "new": "286939e",
+      "full": "286939ec6c4f91e58e412df21f233f079142d02e",
+      "msg": "zink: Keep the Vulkan loader rpath when installing libgallium",
+      "date": "2026-12-19T06:36:24.000+00:00"
     }
   ]
 }
