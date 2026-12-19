@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-12-19T17:59:20Z",
+  "triggered_at": "2026-12-19T20:58:40Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "a030bb6",
-      "new": "e3770c0",
-      "full": "e3770c0bd2cd195e7dc824d6e6689fffccfe9e55",
-      "msg": "[WOA] Improved dynarec fallback on Windows on Arm (#4909)",
-      "date": "2026-12-19T17:56:32Z"
+      "old": "e3770c0",
+      "new": "2354cb4",
+      "full": "2354cb47cd02607626dbf21a7451b00c7346ec10",
+      "msg": "Improved BOX64_MAXCPU handling",
+      "date": "2026-12-19T18:56:14Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "8deb205",
-      "new": "c3d4571",
-      "full": "c3d4571baa171bbab761008e3561b4fb02241ac9",
-      "msg": "nir: remove fdph as a core opcode",
-      "date": "2026-12-19T13:06:59.000+00:00"
+      "old": "c3d4571",
+      "new": "2cb8e8d",
+      "full": "2cb8e8d37358242a068e7449ced9058890141538",
+      "msg": "anv/bvh/encode: For skewed tree, calculate valid children",
+      "date": "2026-12-19T11:43:21.000-08:00"
     }
   ]
 }
