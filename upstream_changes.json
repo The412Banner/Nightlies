@@ -1,23 +1,14 @@
 {
-  "triggered_at": "2026-12-19T20:58:40Z",
+  "triggered_at": "2026-12-19T23:44:30Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "e3770c0",
-      "new": "2354cb4",
-      "full": "2354cb47cd02607626dbf21a7451b00c7346ec10",
-      "msg": "Improved BOX64_MAXCPU handling",
-      "date": "2026-12-19T18:56:14Z"
-    },
-    {
-      "repo": "mesa/mesa",
-      "name": "Mesa (Turnip)",
-      "old": "c3d4571",
-      "new": "2cb8e8d",
-      "full": "2cb8e8d37358242a068e7449ced9058890141538",
-      "msg": "anv/bvh/encode: For skewed tree, calculate valid children",
-      "date": "2026-12-19T11:43:21.000-08:00"
+      "old": "2354cb4",
+      "new": "3f6699e",
+      "full": "3f6699e5c763aa68bce9b86f81410b4bbd789918",
+      "msg": "Made BX64_NODYNAREC multi-range, and improved multi-range tooling",
+      "date": "2026-12-19T21:59:43Z"
     }
   ]
 }
