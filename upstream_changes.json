@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-12-20T19:42:21Z",
+  "triggered_at": "2026-12-20T22:58:27Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "9154ede",
-      "new": "d78c6e9",
-      "full": "d78c6e96edf70d2569f6be78e4d94ace6baa1a6b",
-      "msg": "[BOX64EC] Print banner as wowbox64 does (#4923)",
-      "date": "2026-12-20T18:10:34Z"
+      "old": "d78c6e9",
+      "new": "b954f7d",
+      "full": "b954f7d9fb1667329198e9b2f34c37b4df55cc0a",
+      "msg": "[WOW64] Revalidated translated code when pages are reset (#4925)",
+      "date": "2026-12-20T22:11:40Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "3330365",
-      "new": "af1d8ee",
-      "full": "af1d8ee40c65b18a379c1a36ee87972af111cabd",
-      "msg": "spirv: Avoid warning in bindgen2 release mode",
-      "date": "2026-12-20T18:36:00.000+00:00"
+      "old": "af1d8ee",
+      "new": "3d8cf51",
+      "full": "3d8cf514edb55209111fbda3dbc6d6cb48717af0",
+      "msg": "jay: Filter out header and position from inputs_read",
+      "date": "2026-12-20T19:23:12.000+00:00"
     }
   ]
 }
