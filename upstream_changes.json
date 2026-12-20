@@ -1,23 +1,32 @@
 {
-  "triggered_at": "2026-12-20T08:59:01Z",
+  "triggered_at": "2026-12-20T15:05:19Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "3f6699e",
-      "new": "f72ed4e",
-      "full": "f72ed4e38e607eb8cb442d2bd3f6a5a20eec2c4c",
-      "msg": "Better handler of hardware bp, but still far from perfect",
-      "date": "2026-12-20T08:44:39Z"
+      "old": "f72ed4e",
+      "new": "9154ede",
+      "full": "9154ede07f25e62a19e04fdacd7442b70b365925",
+      "msg": "[ENV] Update configurator with new safest addition",
+      "date": "2026-12-20T12:44:25Z"
     },
     {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "9e48af4",
-      "new": "6fa382e",
-      "full": "6fa382e582db374b49bcc3b348fbb125d098c602",
-      "msg": "Merge pull request #6246 from Sonicadvance1/357",
-      "date": "2026-12-20T06:37:29Z"
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "882df46",
+      "new": "104cf5c",
+      "full": "104cf5c72298db77b12e86bb5159b1b6c077c1dc",
+      "msg": "[util] Ignore default buffer lock range for Halo 2 Vista",
+      "date": "2026-12-20T11:21:26Z"
+    },
+    {
+      "repo": "mesa/mesa",
+      "name": "Mesa (Turnip)",
+      "old": "2cb8e8d",
+      "new": "3330365",
+      "full": "3330365c239819d7be054920f5d0485bed909b89",
+      "msg": "nvk/ci: introduce a cut-down ad107-vkcts job",
+      "date": "2026-12-20T12:12:45.000+00:00"
     }
   ]
 }
