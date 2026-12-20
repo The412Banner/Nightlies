@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2026-12-19T23:44:30Z",
+  "triggered_at": "2026-12-20T08:59:01Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "2354cb4",
-      "new": "3f6699e",
-      "full": "3f6699e5c763aa68bce9b86f81410b4bbd789918",
-      "msg": "Made BX64_NODYNAREC multi-range, and improved multi-range tooling",
-      "date": "2026-12-19T21:59:43Z"
+      "old": "3f6699e",
+      "new": "f72ed4e",
+      "full": "f72ed4e38e607eb8cb442d2bd3f6a5a20eec2c4c",
+      "msg": "Better handler of hardware bp, but still far from perfect",
+      "date": "2026-12-20T08:44:39Z"
+    },
+    {
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "9e48af4",
+      "new": "6fa382e",
+      "full": "6fa382e582db374b49bcc3b348fbb125d098c602",
+      "msg": "Merge pull request #6246 from Sonicadvance1/357",
+      "date": "2026-12-20T06:37:29Z"
     }
   ]
 }
