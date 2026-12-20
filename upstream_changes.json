@@ -1,32 +1,23 @@
 {
-  "triggered_at": "2026-12-20T15:05:19Z",
+  "triggered_at": "2026-12-20T19:42:21Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "f72ed4e",
-      "new": "9154ede",
-      "full": "9154ede07f25e62a19e04fdacd7442b70b365925",
-      "msg": "[ENV] Update configurator with new safest addition",
-      "date": "2026-12-20T12:44:25Z"
-    },
-    {
-      "repo": "doitsujin/dxvk",
-      "name": "DXVK",
-      "old": "882df46",
-      "new": "104cf5c",
-      "full": "104cf5c72298db77b12e86bb5159b1b6c077c1dc",
-      "msg": "[util] Ignore default buffer lock range for Halo 2 Vista",
-      "date": "2026-12-20T11:21:26Z"
+      "old": "9154ede",
+      "new": "d78c6e9",
+      "full": "d78c6e96edf70d2569f6be78e4d94ace6baa1a6b",
+      "msg": "[BOX64EC] Print banner as wowbox64 does (#4923)",
+      "date": "2026-12-20T18:10:34Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "2cb8e8d",
-      "new": "3330365",
-      "full": "3330365c239819d7be054920f5d0485bed909b89",
-      "msg": "nvk/ci: introduce a cut-down ad107-vkcts job",
-      "date": "2026-12-20T12:12:45.000+00:00"
+      "old": "3330365",
+      "new": "af1d8ee",
+      "full": "af1d8ee40c65b18a379c1a36ee87972af111cabd",
+      "msg": "spirv: Avoid warning in bindgen2 release mode",
+      "date": "2026-12-20T18:36:00.000+00:00"
     }
   ]
 }
