@@ -1,23 +1,14 @@
 {
-  "triggered_at": "2026-12-21T08:08:59Z",
+  "triggered_at": "2026-12-21T18:26:28Z",
   "changed": [
-    {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "b954f7d",
-      "new": "9093835",
-      "full": "909383569757d3fcac67df4b38ee9888f08ef5bf",
-      "msg": "[WOA] Added a hack to prevent stack corruption (#4931)",
-      "date": "2026-12-21T07:34:19Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "116fd76",
-      "new": "a944162",
-      "full": "a9441627c9a2e98470315328e392680e56043a9a",
-      "msg": "rusticl: advertize support for SPV_INTEL_fp_fast_math_mode",
-      "date": "2026-12-21T01:21:19.000+00:00"
+      "old": "a944162",
+      "new": "103bc13",
+      "full": "103bc1356299e752dadf467029ee105ec2b62ab7",
+      "msg": "build: Deprecate gfxstream",
+      "date": "2026-12-21T17:04:53.000+00:00"
     }
   ]
 }
