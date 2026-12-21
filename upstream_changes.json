@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2026-12-21T01:50:44Z",
+  "triggered_at": "2026-12-21T08:08:59Z",
   "changed": [
+    {
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "b954f7d",
+      "new": "9093835",
+      "full": "909383569757d3fcac67df4b38ee9888f08ef5bf",
+      "msg": "[WOA] Added a hack to prevent stack corruption (#4931)",
+      "date": "2026-12-21T07:34:19Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "3d8cf51",
-      "new": "116fd76",
-      "full": "116fd763a9c37eb13ad8988f5b90e6fd9a0f28bf",
-      "msg": "pvr, pco: gate 2D view of 3D tex op behind sampler2DViewOf3D",
-      "date": "2026-12-20T23:00:41.000+00:00"
+      "old": "116fd76",
+      "new": "a944162",
+      "full": "a9441627c9a2e98470315328e392680e56043a9a",
+      "msg": "rusticl: advertize support for SPV_INTEL_fp_fast_math_mode",
+      "date": "2026-12-21T01:21:19.000+00:00"
     }
   ]
 }
