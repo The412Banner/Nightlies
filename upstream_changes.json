@@ -1,23 +1,14 @@
 {
-  "triggered_at": "2026-12-20T22:58:27Z",
+  "triggered_at": "2026-12-21T01:50:44Z",
   "changed": [
-    {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "d78c6e9",
-      "new": "b954f7d",
-      "full": "b954f7d9fb1667329198e9b2f34c37b4df55cc0a",
-      "msg": "[WOW64] Revalidated translated code when pages are reset (#4925)",
-      "date": "2026-12-20T22:11:40Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "af1d8ee",
-      "new": "3d8cf51",
-      "full": "3d8cf514edb55209111fbda3dbc6d6cb48717af0",
-      "msg": "jay: Filter out header and position from inputs_read",
-      "date": "2026-12-20T19:23:12.000+00:00"
+      "old": "3d8cf51",
+      "new": "116fd76",
+      "full": "116fd763a9c37eb13ad8988f5b90e6fd9a0f28bf",
+      "msg": "pvr, pco: gate 2D view of 3D tex op behind sampler2DViewOf3D",
+      "date": "2026-12-20T23:00:41.000+00:00"
     }
   ]
 }
