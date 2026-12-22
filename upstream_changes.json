@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-21T18:26:28Z",
+  "triggered_at": "2026-12-22T01:07:00Z",
   "changed": [
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "a944162",
-      "new": "103bc13",
-      "full": "103bc1356299e752dadf467029ee105ec2b62ab7",
-      "msg": "build: Deprecate gfxstream",
-      "date": "2026-12-21T17:04:53.000+00:00"
+      "old": "103bc13",
+      "new": "1d3d8dd",
+      "full": "1d3d8dd23bfdd565d4d3c1273d465aaf9b58f7f1",
+      "msg": "jay: Use different a0 subregisters for SEND desc and ex_desc",
+      "date": "2026-12-22T00:39:34.000+00:00"
     }
   ]
 }
