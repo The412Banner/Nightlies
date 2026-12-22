@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2026-12-22T01:07:00Z",
+  "triggered_at": "2026-12-22T08:15:00Z",
   "changed": [
+    {
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "9093835",
+      "new": "d2988e6",
+      "full": "d2988e65a24726e0def35ec41a7eda1aefb6e85e",
+      "msg": "[DOCS] Added missing translations (#4934)",
+      "date": "2026-12-22T07:07:30Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "103bc13",
-      "new": "1d3d8dd",
-      "full": "1d3d8dd23bfdd565d4d3c1273d465aaf9b58f7f1",
-      "msg": "jay: Use different a0 subregisters for SEND desc and ex_desc",
-      "date": "2026-12-22T00:39:34.000+00:00"
+      "old": "1d3d8dd",
+      "new": "d050e97",
+      "full": "d050e9730a0541f00759b84ca0144c58669a9452",
+      "msg": "draw: don't clamp offset vertex depths with depth clamping",
+      "date": "2026-12-22T07:34:37.000+00:00"
     }
   ]
 }
