@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2026-12-22T16:23:36Z",
+  "triggered_at": "2026-12-22T21:45:08Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "d2988e6",
-      "new": "ffb679c",
-      "full": "ffb679c5d476b0bf59786dbceea29036973ec704",
-      "msg": "[DYNAREC][RV64] Clean up grammar, spelling, and phrasing in C comments (#4938)",
-      "date": "2026-12-22T11:15:07Z"
+      "old": "ffb679c",
+      "new": "526c317",
+      "full": "526c317621afb3b3eecda2cf57cef76706a341c7",
+      "msg": "Better handling of HBP",
+      "date": "2026-12-22T17:36:29Z"
+    },
+    {
+      "repo": "mesa/mesa",
+      "name": "Mesa (Turnip)",
+      "old": "d050e97",
+      "new": "8d26bcc",
+      "full": "8d26bccd9d8a072d6c22c838d2b8cc0775a0f992",
+      "msg": "brw/anv: Use native SIMD32 TraceRay for efficient 64bit mode queries",
+      "date": "2026-12-22T20:03:54.000+00:00"
     }
   ]
 }
