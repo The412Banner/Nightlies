@@ -1,23 +1,14 @@
 {
-  "triggered_at": "2026-12-22T08:15:00Z",
+  "triggered_at": "2026-12-22T16:23:36Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "9093835",
-      "new": "d2988e6",
-      "full": "d2988e65a24726e0def35ec41a7eda1aefb6e85e",
-      "msg": "[DOCS] Added missing translations (#4934)",
-      "date": "2026-12-22T07:07:30Z"
-    },
-    {
-      "repo": "mesa/mesa",
-      "name": "Mesa (Turnip)",
-      "old": "1d3d8dd",
-      "new": "d050e97",
-      "full": "d050e9730a0541f00759b84ca0144c58669a9452",
-      "msg": "draw: don't clamp offset vertex depths with depth clamping",
-      "date": "2026-12-22T07:34:37.000+00:00"
+      "old": "d2988e6",
+      "new": "ffb679c",
+      "full": "ffb679c5d476b0bf59786dbceea29036973ec704",
+      "msg": "[DYNAREC][RV64] Clean up grammar, spelling, and phrasing in C comments (#4938)",
+      "date": "2026-12-22T11:15:07Z"
     }
   ]
 }
