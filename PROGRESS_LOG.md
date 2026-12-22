@@ -6,6 +6,15 @@
 
 ---
 
+## Session — 2026-12-22
+
+### [ci] — box64 WOW64 builds fixed: llvm-mingw 20240619 -> 20260616
+**Why:** user: "are our components failing? if so can you fix them", then "merge if green and fixed". Every All-in-One run on main since 2026-12-20 14:42 EST failed (8 runs, first 50671174219), so no nightly after `nightly-20261220-151106`.
+**Cause:** box64 3266f6c4 (#4921) uses `ARM64_NT_CONTEXT` from winnt.h; the aarch64 headers of llvm-mingw 20240619 do not have that type. Both WOW64 jobs failed and create-release needs every job.
+**Change:** 7eceeced (branch fix/wow64-llvm-mingw): All-in-One and Box64 standalone use llvm-mingw 20260616 (ubuntu-22.04-x86_64), the version upstream's CI uses.
+**Proof:** local wowbox64.dll build OK; run 51045100642 (7eceeced) every build job green, publish job skipped as designed on a branch. NOT device-tested.
+**Merge:** backup `refs/backup/20261222/main-before-wow64-llvm-mingw`.
+
 ## Session — 2026-12-12
 
 ### [catalog] — cross86 listed in the FEXCore list (newest release only)
