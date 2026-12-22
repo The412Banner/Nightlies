@@ -51,7 +51,7 @@ A single JSON index of every component published here — point any compatible W
 <!-- NIGHTLY-LATEST-START -->
 | | |
 | :--- | :--- |
-| **Release** | [🔗 nightly-20261220-151106](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261220-151106) |
+| **Release** | [🔗 nightly-20261222-114905](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261222-114905) |
 | **FEXCore** | [`6fa382e58`](https://github.com/FEX-Emu/FEX/commit/6fa382e58) — FEX-2612+63-Nightly-6fa382e58 |
 | **VKD3D-Proton (Std)** | [`f5210c14`](https://github.com/HansKristian-Work/vkd3d-proton/commit/f5210c14) |
 | **VKD3D-Proton (ARM64EC)** | [`f5210c14`](https://github.com/HansKristian-Work/vkd3d-proton/commit/f5210c14) |
@@ -59,9 +59,9 @@ A single JSON index of every component published here — point any compatible W
 | **DXVK (ARM64EC)** | [`104cf5c7`](https://github.com/doitsujin/dxvk/commit/104cf5c7) |
 | **D7VK (DDraw/D3D7)** | [`73b8daf0a`](https://github.com/WinterSnowfall/d7vk/commit/73b8daf0a) — DDraw Wrapper slot; `.tzst` = bundled-asset refresh |
 | **Box64** | [ptitSeb/box64](https://github.com/ptitSeb/box64/commits/main) + [Pipetto/box64](https://github.com/Pipetto-crypto/box64/commits/main) |
-| **Box64EC (ARM64EC)** | [`9154ede07`](https://github.com/ptitSeb/box64/commit/9154ede07f25e62a19e04fdacd7442b70b365925) — **experimental, not an official box64 release, not proven working** |
-| **Turnip** | [v27.0.0-20261220](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261220) — Turnip v27.0.0-20261220 |
-| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261220-151106) |
+| **Box64EC (ARM64EC)** | [`ffb679c5d`](https://github.com/ptitSeb/box64/commit/ffb679c5d476b0bf59786dbceea29036973ec704) — **experimental, not an official box64 release, not proven working** |
+| **Turnip** | [v27.0.0-20261222-r3](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261222-r3) — Turnip v27.0.0-20261222-r3 |
+| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261222-114905) |
 <!-- NIGHTLY-LATEST-END -->
 
 </details>
