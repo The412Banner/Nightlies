@@ -38,8 +38,8 @@ jobs:
         if: matrix.type == 'WOW64'
         uses: actions/cache@v4
         with:
-          path: ${{ github.workspace }}/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64
-          key: llvm-mingw-20240619
+          path: ${{ github.workspace }}/llvm-mingw-20260616-ucrt-ubuntu-22.04-x86_64
+          key: llvm-mingw-20260616-ucrt-x86_64
       # --------------------
 
       - name: Setup Toolchain (Android)
@@ -63,10 +63,10 @@ jobs:
       - name: Setup Toolchain (WOW64 MinGW)
         if: matrix.type == 'WOW64'
         run: |
-          LLVM_MINGW_VERSION=20240619
-          if [ ! -d "$PWD/llvm-mingw-${LLVM_MINGW_VERSION}-ucrt-ubuntu-20.04-x86_64" ]; then
+          LLVM_MINGW_VERSION=20260616
+          if [ ! -d "$PWD/llvm-mingw-${LLVM_MINGW_VERSION}-ucrt-ubuntu-22.04-x86_64" ]; then
             echo "Cache miss: Downloading LLVM-MinGW..."
-            wget -q https://github.com/mstorsjo/llvm-mingw/releases/download/${LLVM_MINGW_VERSION}/llvm-mingw-${LLVM_MINGW_VERSION}-ucrt-ubuntu-20.04-x86_64.tar.xz
+            wget -q https://github.com/mstorsjo/llvm-mingw/releases/download/${LLVM_MINGW_VERSION}/llvm-mingw-${LLVM_MINGW_VERSION}-ucrt-ubuntu-22.04-x86_64.tar.xz
             tar -xf llvm-mingw-*.tar.xz
           else
             echo "Cache hit: LLVM-MinGW found!"
