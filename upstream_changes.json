@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-12-23T16:09:03Z",
+  "triggered_at": "2026-12-23T21:43:58Z",
   "changed": [
     {
       "repo": "ptitSeb/box64",
       "name": "Box64 (Official)",
-      "old": "526c317",
-      "new": "1c0a5df",
-      "full": "1c0a5df42bd77e879eadc6a79d174561adef8cbf",
-      "msg": "[TLS] Kept the stack and pointer guards when resizing the TLS (#4949)",
-      "date": "2026-12-23T13:03:16Z"
+      "old": "1c0a5df",
+      "new": "37a6acf",
+      "full": "37a6acf7ad84c411861ce776d7dd145f2c53784d",
+      "msg": "[BOX32] Fix 32-bit games interacting with the Steam client bridge (#4951)",
+      "date": "2026-12-23T17:28:21Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "6ba18df",
-      "new": "29e53ee",
-      "full": "29e53eee1b206b16b9edf5df9f124bee6e152f97",
-      "msg": "nvk: Invalidate instruction cache in case the shader heap is dirty",
-      "date": "2026-12-23T15:17:33.000+01:00"
+      "old": "29e53ee",
+      "new": "f725b21",
+      "full": "f725b21c8d5c0e3498ff119969902a69f859c844",
+      "msg": "iris: fix autostrip_state initialization and setting",
+      "date": "2026-12-23T20:37:26.000+00:00"
     }
   ]
 }
