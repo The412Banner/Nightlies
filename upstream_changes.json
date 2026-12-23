@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-23T01:53:16Z",
+  "triggered_at": "2026-12-23T08:04:29Z",
   "changed": [
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "8d26bcc",
-      "new": "0db4b3b",
-      "full": "0db4b3b3d66574bfe6e977f440b9d7c4c84e541e",
-      "msg": "etnaviv: Flush the TS cache in the texture barrier",
-      "date": "2026-12-22T22:53:24.000+00:00"
+      "old": "0db4b3b",
+      "new": "6ba18df",
+      "full": "6ba18dfde6c2698bd0f5f895e54c3fa6b56d53b0",
+      "msg": "glx/apple: Replace the license text with an SPDX identifier",
+      "date": "2026-12-22T23:35:00.000-08:00"
     }
   ]
 }
