@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2026-12-23T08:04:29Z",
+  "triggered_at": "2026-12-23T16:09:03Z",
   "changed": [
+    {
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "526c317",
+      "new": "1c0a5df",
+      "full": "1c0a5df42bd77e879eadc6a79d174561adef8cbf",
+      "msg": "[TLS] Kept the stack and pointer guards when resizing the TLS (#4949)",
+      "date": "2026-12-23T13:03:16Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "0db4b3b",
-      "new": "6ba18df",
-      "full": "6ba18dfde6c2698bd0f5f895e54c3fa6b56d53b0",
-      "msg": "glx/apple: Replace the license text with an SPDX identifier",
-      "date": "2026-12-22T23:35:00.000-08:00"
+      "old": "6ba18df",
+      "new": "29e53ee",
+      "full": "29e53eee1b206b16b9edf5df9f124bee6e152f97",
+      "msg": "nvk: Invalidate instruction cache in case the shader heap is dirty",
+      "date": "2026-12-23T15:17:33.000+01:00"
     }
   ]
 }
