@@ -1,23 +1,14 @@
 {
-  "triggered_at": "2026-12-22T21:45:08Z",
+  "triggered_at": "2026-12-23T01:53:16Z",
   "changed": [
-    {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "ffb679c",
-      "new": "526c317",
-      "full": "526c317621afb3b3eecda2cf57cef76706a341c7",
-      "msg": "Better handling of HBP",
-      "date": "2026-12-22T17:36:29Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "d050e97",
-      "new": "8d26bcc",
-      "full": "8d26bccd9d8a072d6c22c838d2b8cc0775a0f992",
-      "msg": "brw/anv: Use native SIMD32 TraceRay for efficient 64bit mode queries",
-      "date": "2026-12-22T20:03:54.000+00:00"
+      "old": "8d26bcc",
+      "new": "0db4b3b",
+      "full": "0db4b3b3d66574bfe6e977f440b9d7c4c84e541e",
+      "msg": "etnaviv: Flush the TS cache in the texture barrier",
+      "date": "2026-12-22T22:53:24.000+00:00"
     }
   ]
 }
