@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-24T16:56:51Z",
+  "triggered_at": "2026-12-24T21:46:44Z",
   "changed": [
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "37685b9",
-      "new": "3782594",
-      "full": "378259423449d7b45f335ae4c6b4b7d10ba61549",
-      "msg": "v3d: enable sample rate shading on V3D 7.1.10",
-      "date": "2026-12-24T11:11:39.000+01:00"
+      "old": "3782594",
+      "new": "e99b71e",
+      "full": "e99b71e85bcc7d11cc5c3241160febd35662f983",
+      "msg": "anv: Disable overdispatch by default for systolic compute shaders",
+      "date": "2026-12-24T17:20:28.000+00:00"
     }
   ]
 }
