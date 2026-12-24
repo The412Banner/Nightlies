@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-12-23T21:43:58Z",
+  "triggered_at": "2026-12-24T02:05:29Z",
   "changed": [
     {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "1c0a5df",
-      "new": "37a6acf",
-      "full": "37a6acf7ad84c411861ce776d7dd145f2c53784d",
-      "msg": "[BOX32] Fix 32-bit games interacting with the Steam client bridge (#4951)",
-      "date": "2026-12-23T17:28:21Z"
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "6fa382e",
+      "new": "c8834c3",
+      "full": "c8834c34579345b33a46e802c93b1c97d160b3c4",
+      "msg": "Merge pull request #6259 from Sonicadvance1/359",
+      "date": "2026-12-24T01:06:48Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "29e53ee",
-      "new": "f725b21",
-      "full": "f725b21c8d5c0e3498ff119969902a69f859c844",
-      "msg": "iris: fix autostrip_state initialization and setting",
-      "date": "2026-12-23T20:37:26.000+00:00"
+      "old": "f725b21",
+      "new": "3060a45",
+      "full": "3060a4563800e4cd21adb3abe188addff31322e7",
+      "msg": "glx/apple: Lock CATransaction while reading surface layers",
+      "date": "2026-12-23T17:20:50.000-08:00"
     }
   ]
 }
