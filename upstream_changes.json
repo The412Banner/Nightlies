@@ -1,23 +1,14 @@
 {
-  "triggered_at": "2026-12-24T09:40:38Z",
+  "triggered_at": "2026-12-24T16:56:51Z",
   "changed": [
-    {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "c8834c3",
-      "new": "1a5f14a",
-      "full": "1a5f14aa06f4afc078faaf7ac24455f6da3680b3",
-      "msg": "Merge pull request #6257 from pthariensflame/patch-1",
-      "date": "2026-12-24T04:19:51Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "3060a45",
-      "new": "37685b9",
-      "full": "37685b9c3e315ed372fd2415a8270c52450d0c0a",
-      "msg": "glx/apple: Fix glDrawBuffer and glDrawBuffers wrapper registration",
-      "date": "2026-12-24T08:35:32.000+00:00"
+      "old": "37685b9",
+      "new": "3782594",
+      "full": "378259423449d7b45f335ae4c6b4b7d10ba61549",
+      "msg": "v3d: enable sample rate shading on V3D 7.1.10",
+      "date": "2026-12-24T11:11:39.000+01:00"
     }
   ]
 }

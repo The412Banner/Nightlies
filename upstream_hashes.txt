@@ -4,9 +4,9 @@ https://github.com/FEX-Emu/FEX: 1a5f14aa06f4afc078faaf7ac24455f6da3680b3
 https://github.com/HansKristian-Work/vkd3d-proton: f5210c14b390d2d8000f5d234a3e4d97b3e6d415
 https://github.com/doitsujin/dxvk: 104cf5c72298db77b12e86bb5159b1b6c077c1dc
 https://github.com/WinterSnowfall/d7vk: 73b8daf0afc884113c176c578d36f0c4c427a53a
-https://gitlab.freedesktop.org/mesa/mesa@main: 37685b9c3e315ed372fd2415a8270c52450d0c0a
+https://gitlab.freedesktop.org/mesa/mesa@main: 378259423449d7b45f335ae4c6b4b7d10ba61549
 https://github.com/K11MCH1/AdrenoToolsDrivers@latest-release: v840
 https://github.com/StevenMXZ/Adreno-Tools-Drivers@latest-release: v27.0.0-R4-patch
 https://github.com/whitebelyash/freedreno_turnip-CI@latest-release: stu_v2
 https://github.com/maxjivi05/Components@main: a5d5aedf00a22bf9c211f218a9afb3413cc1f803
-https://github.com/The412Banner/Banners-Turnip@latest-release: v27.0.0-20261224-r2
+https://github.com/The412Banner/Banners-Turnip@latest-release: v27.0.0-20261224-r3
