@@ -1,0 +1,56 @@
+# Builds DXVK with MaliBridge's changes from the source ASEbrahim publishes, and releases it.
+name: DXVK MaliBridge
+on:
+  push:
+    branches: ['tmp/dxvk-malibridge']
+    paths: ['.github/workflows/dxvk-malibridge.yml', '.github/dxvk-malibridge.md']
+  workflow_dispatch:
+env:
+  FROM: https://github.com/ASEbrahim/MaliBridge/releases/download/v0.5.8
+  SOURCE: dxvk-malibridge-3.2-f7895bd-src.tar.zst
+  FILE: dxvk-malibridge-3.2-f7895bd.wcp
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: archlinux/archlinux:base-devel
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        bits: [64, 32]
+    steps:
+      - run: pacman -Syu --needed --noconfirm git meson mingw-w64-gcc glslang hwdata zstd
+      - run: |
+          curl -sSfLO $FROM/$SOURCE
+          curl -sSfLO $FROM/$SOURCE.sha256
+          sha256sum -c $SOURCE.sha256
+          mkdir src && tar -I zstd -xf $SOURCE -C src --strip-components=1
+      - run: |
+          cd src
+          meson setup --cross-file build-win${{ matrix.bits }}.txt --buildtype release --prefix "$PWD/out" --bindir bin --libdir lib -Db_ndebug=if-release --strip ../b
+          ninja -C ../b install
+          cp LICENSE out/bin/LICENSE-DXVK.txt; cp subprojects/dxbc-spirv/LICENSE out/bin/LICENSE-dxbc-spirv.txt; cp subprojects/libdisplay-info/LICENSE out/bin/LICENSE-libdisplay-info.txt
+          ls -l out/bin
+      - uses: actions/upload-artifact@v4
+        with: { name: 'bits-${{ matrix.bits }}', path: src/out/bin }
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+      - run: |
+          set -e
+          mkdir -p p/system32 p/syswow64 && mv bits-64/*.dll p/system32/ && mv bits-32/*.dll p/syswow64/ && cp bits-64/LICENSE* p/
+          python3 - <<'P'
+          import json
+          names = ['d3d8.dll', 'd3d9.dll', 'd3d10core.dll', 'd3d11.dll', 'dxgi.dll']
+          files = [{'source': f'{d}/{n}', 'target': '${' + d + '}/' + n} for d in ('system32', 'syswow64') for n in names]
+          json.dump({'type': 'DXVK', 'versionName': 'DXVK MaliBridge 3.2', 'versionCode': 0, 'description': 'DXVK 3.2 with the changes of MaliBridge (ASEbrahim) for Mali chips', 'files': files}, open('p/profile.json', 'w'), indent=2)
+          P
+          for d in system32 syswow64; do for n in d3d8 d3d9 d3d10core d3d11 dxgi; do test -s p/$d/$n.dll; done; done
+          tar --sort=name --owner=0 --group=0 --numeric-owner -cf - -C p . | zstd -19 -T0 -q -o $FILE
+          sha256sum $FILE; tar -I zstd -tvf $FILE
+          gh release create dxvk-malibridge $FILE --repo "$GITHUB_REPOSITORY" --target "$(git ls-remote origin refs/heads/main | cut -f1)" --title "DXVK MaliBridge 3.2" --notes-file .github/dxvk-malibridge.md --latest=false
+        env: { GH_TOKEN: '${{ github.token }}' }
