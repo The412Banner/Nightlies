@@ -1,0 +1,29 @@
+name: DirectGames parts
+on: { push: { branches: [tmp/directgames-parts] } }
+permissions: { contents: write }
+jobs:
+  xbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Build the package and its sources
+        run: |
+          git clone -q --filter=blob:none https://github.com/The412Banner/Bannerlator.git "$RUNNER_TEMP/bl"
+          BANNERLATOR_REV=2f5a352f7cb95f92ddb09180680c92b59c2ab5a8 bash xbox-package.sh out https://github.com/The412Banner/Bannerlator/releases/download/3.5.0-pre2/Bannerlator-3.5.0-pre2-standard.apk "$RUNNER_TEMP/bl"
+          cd out
+          gh release download runtime-11.0-20261102-g76c6dd13 -R domsvoboda/nexus-runtime -p nexus-runtime-11.0-experimental-g76c6dd13-source.tar.xz
+          echo "9fd3ce24d0c9032fc2237df828c69f07e3de67f6c7008c89881ae7b805f953f5  nexus-runtime-11.0-experimental-g76c6dd13-source.tar.xz" | sha256sum -c
+          zstd -t xbox-1.tar.zst; tar tf <(zstd -dc xbox-1.tar.zst); sha256sum *; ls -l
+      - name: Publish as a pre-release
+        run: |
+          cat > notes.md <<'N'
+          Helper files the DirectGames app loads by itself when somebody uses its Xbox store. There is nothing here to install by hand.
+
+          `xbox-1.tar.zst` holds the Xodus backend (GPL-3.0) in Bannerlator's build, the Windows DLLs of the Nexus runtime (LGPL-2.1) and nghttp2 (MIT), with all licence texts. The complete sources are beside it.
+
+          Thanks to [Xodus](https://github.com/xodus-gaming/xodus) and to [domsvoboda](https://github.com/domsvoboda) for Nexus.
+          N
+          gh release create directgames-parts out/* --prerelease --latest=false --title "DirectGames helper files" --notes-file notes.md --target b203b0b8c8d6360a6881040b42067132b3fd99da
