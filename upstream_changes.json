@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-12-24T02:05:29Z",
+  "triggered_at": "2026-12-24T09:40:38Z",
   "changed": [
     {
       "repo": "FEX-Emu/FEX",
       "name": "FEX",
-      "old": "6fa382e",
-      "new": "c8834c3",
-      "full": "c8834c34579345b33a46e802c93b1c97d160b3c4",
-      "msg": "Merge pull request #6259 from Sonicadvance1/359",
-      "date": "2026-12-24T01:06:48Z"
+      "old": "c8834c3",
+      "new": "1a5f14a",
+      "full": "1a5f14aa06f4afc078faaf7ac24455f6da3680b3",
+      "msg": "Merge pull request #6257 from pthariensflame/patch-1",
+      "date": "2026-12-24T04:19:51Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "f725b21",
-      "new": "3060a45",
-      "full": "3060a4563800e4cd21adb3abe188addff31322e7",
-      "msg": "glx/apple: Lock CATransaction while reading surface layers",
-      "date": "2026-12-23T17:20:50.000-08:00"
+      "old": "3060a45",
+      "new": "37685b9",
+      "full": "37685b9c3e315ed372fd2415a8270c52450d0c0a",
+      "msg": "glx/apple: Fix glDrawBuffer and glDrawBuffers wrapper registration",
+      "date": "2026-12-24T08:35:32.000+00:00"
     }
   ]
 }
