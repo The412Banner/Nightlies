@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-25T02:00:04Z",
+  "triggered_at": "2026-12-25T08:46:17Z",
   "changed": [
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "e99b71e",
-      "new": "14add24",
-      "full": "14add24d6bee5c73feec77925fec4059091baf05",
-      "msg": "glx/apple: Hide a window surface when its last context releases it",
-      "date": "2026-12-24T23:36:44.000+00:00"
+      "old": "14add24",
+      "new": "80b500c",
+      "full": "80b500ce96678ba025c26a8e80e5eef0956897f2",
+      "msg": "util/ra: fail catastrophically if adjacency array gets too big",
+      "date": "2026-12-25T04:17:38.000+00:00"
     }
   ]
 }
