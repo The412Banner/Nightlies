@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2026-12-25T08:46:17Z",
+  "triggered_at": "2026-12-25T16:08:23Z",
   "changed": [
+    {
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "37a6acf",
+      "new": "1ae1ea7",
+      "full": "1ae1ea7e1b17f6a82cfafd98f76ec03537239476",
+      "msg": "[ELF] Fixed symbol version lookup for dlsym and legacy relocations (#4962)",
+      "date": "2026-12-25T15:18:03Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "14add24",
-      "new": "80b500c",
-      "full": "80b500ce96678ba025c26a8e80e5eef0956897f2",
-      "msg": "util/ra: fail catastrophically if adjacency array gets too big",
-      "date": "2026-12-25T04:17:38.000+00:00"
+      "old": "80b500c",
+      "new": "31ffcd5",
+      "full": "31ffcd5c6056fe6c07d7fca86ecef1ba7fc49183",
+      "msg": "mr-label-maker: Delete gfxstream",
+      "date": "2026-12-25T14:23:06.000+00:00"
     }
   ]
 }
