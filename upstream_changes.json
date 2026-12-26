@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-26T01:56:24Z",
+  "triggered_at": "2026-12-26T15:25:48Z",
   "changed": [
     {
-      "repo": "WinterSnowfall/d7vk",
-      "name": "D7VK (DDraw/D3D7)",
-      "old": "73b8daf",
-      "new": "66c9ab1",
-      "full": "66c9ab1931e85f622a287d54d3e9b9ceb97b81ba",
-      "msg": "[meta] Work around resized offscreen RT present blits",
-      "date": "2026-12-25T22:23:31Z"
+      "repo": "mesa/mesa",
+      "name": "Mesa (Turnip)",
+      "old": "31ffcd5",
+      "new": "83f308a",
+      "full": "83f308a58e9c16c5730690944be77f639149bb1d",
+      "msg": "anv: Re-enable page faults by default",
+      "date": "2026-12-26T14:16:24.000+02:00"
     }
   ]
 }
