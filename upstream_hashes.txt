@@ -1,4 +1,4 @@
-https://github.com/ptitSeb/box64: 1ae1ea7e1b17f6a82cfafd98f76ec03537239476
+https://github.com/ptitSeb/box64: 87c8784b5c061e9735bf127288569ef0185692ea
 https://github.com/Pipetto-crypto/box64: f1c8106614daf79c75eeb3929c094c4468b8ef1d
 https://github.com/FEX-Emu/FEX: 1a5f14aa06f4afc078faaf7ac24455f6da3680b3
 https://github.com/HansKristian-Work/vkd3d-proton: f5210c14b390d2d8000f5d234a3e4d97b3e6d415

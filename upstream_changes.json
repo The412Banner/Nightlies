@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-26T15:25:48Z",
+  "triggered_at": "2026-12-26T19:49:12Z",
   "changed": [
     {
-      "repo": "mesa/mesa",
-      "name": "Mesa (Turnip)",
-      "old": "31ffcd5",
-      "new": "83f308a",
-      "full": "83f308a58e9c16c5730690944be77f639149bb1d",
-      "msg": "anv: Re-enable page faults by default",
-      "date": "2026-12-26T14:16:24.000+02:00"
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "1ae1ea7",
+      "new": "87c8784",
+      "full": "87c8784b5c061e9735bf127288569ef0185692ea",
+      "msg": "[WRAPPER] Fix missing 'E' / unused emu parameter mismatches in 64-bit wrappers (",
+      "date": "2026-12-26T19:22:55Z"
     }
   ]
 }
