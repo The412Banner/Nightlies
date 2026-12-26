@@ -1,23 +1,14 @@
 {
-  "triggered_at": "2026-12-25T16:08:23Z",
+  "triggered_at": "2026-12-26T01:56:24Z",
   "changed": [
     {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "37a6acf",
-      "new": "1ae1ea7",
-      "full": "1ae1ea7e1b17f6a82cfafd98f76ec03537239476",
-      "msg": "[ELF] Fixed symbol version lookup for dlsym and legacy relocations (#4962)",
-      "date": "2026-12-25T15:18:03Z"
-    },
-    {
-      "repo": "mesa/mesa",
-      "name": "Mesa (Turnip)",
-      "old": "80b500c",
-      "new": "31ffcd5",
-      "full": "31ffcd5c6056fe6c07d7fca86ecef1ba7fc49183",
-      "msg": "mr-label-maker: Delete gfxstream",
-      "date": "2026-12-25T14:23:06.000+00:00"
+      "repo": "WinterSnowfall/d7vk",
+      "name": "D7VK (DDraw/D3D7)",
+      "old": "73b8daf",
+      "new": "66c9ab1",
+      "full": "66c9ab1931e85f622a287d54d3e9b9ceb97b81ba",
+      "msg": "[meta] Work around resized offscreen RT present blits",
+      "date": "2026-12-25T22:23:31Z"
     }
   ]
 }

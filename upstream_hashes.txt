@@ -3,7 +3,7 @@ https://github.com/Pipetto-crypto/box64: f1c8106614daf79c75eeb3929c094c4468b8ef1
 https://github.com/FEX-Emu/FEX: 1a5f14aa06f4afc078faaf7ac24455f6da3680b3
 https://github.com/HansKristian-Work/vkd3d-proton: f5210c14b390d2d8000f5d234a3e4d97b3e6d415
 https://github.com/doitsujin/dxvk: 104cf5c72298db77b12e86bb5159b1b6c077c1dc
-https://github.com/WinterSnowfall/d7vk: 73b8daf0afc884113c176c578d36f0c4c427a53a
+https://github.com/WinterSnowfall/d7vk: 66c9ab1931e85f622a287d54d3e9b9ceb97b81ba
 https://gitlab.freedesktop.org/mesa/mesa@main: 31ffcd5c6056fe6c07d7fca86ecef1ba7fc49183
 https://github.com/K11MCH1/AdrenoToolsDrivers@latest-release: v840
 https://github.com/StevenMXZ/Adreno-Tools-Drivers@latest-release: v27.0.0-R4-patch
