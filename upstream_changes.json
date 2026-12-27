@@ -1,14 +1,32 @@
 {
-  "triggered_at": "2026-12-27T03:37:03Z",
+  "triggered_at": "2026-12-27T10:51:11Z",
   "changed": [
+    {
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "f6182e5",
+      "new": "e273803",
+      "full": "e2738036495d00516e805ff6430075d83ec78b87",
+      "msg": "[ARM64_DYNAREC] Kept POP and MOVS restartable on store faults (#4970)",
+      "date": "2026-12-27T10:28:38Z"
+    },
+    {
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "1a5f14a",
+      "new": "7a1cbc1",
+      "full": "7a1cbc1257ac92980b51d440840c9d8eaf8575c3",
+      "msg": "Merge pull request #6262 from pthariensflame/patch-1",
+      "date": "2026-12-27T07:58:00Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "b523374",
-      "new": "c2d46a5",
-      "full": "c2d46a57663d350251897cd992104dee64c81ff7",
-      "msg": "anv: Only update LogicOpFunction when logic ops are enabled",
-      "date": "2026-12-27T01:26:30.000+00:00"
+      "old": "c2d46a5",
+      "new": "41c6f6e",
+      "full": "41c6f6ecd3991da0cbad71a7ef5e29d01357e224",
+      "msg": "r300: fix few clang-format warnigns",
+      "date": "2026-12-27T07:45:28.000+00:00"
     }
   ]
 }
