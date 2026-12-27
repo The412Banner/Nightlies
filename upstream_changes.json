@@ -1,23 +1,14 @@
 {
-  "triggered_at": "2026-12-26T23:14:59Z",
+  "triggered_at": "2026-12-27T03:37:03Z",
   "changed": [
-    {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "87c8784",
-      "new": "f6182e5",
-      "full": "f6182e5aafc5ebb8e29d0e52f437e1a62e095b3f",
-      "msg": "[BOX32] Fix strtoq endptr signature to convert 32-bit char** safely (#4984)",
-      "date": "2026-12-26T21:16:11Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "83f308a",
-      "new": "b523374",
-      "full": "b5233740dc5665fc725a2839f89a6ff3cae930b2",
-      "msg": "apple: Split the Apple platform code by dependency",
-      "date": "2026-12-26T13:10:01.000-08:00"
+      "old": "b523374",
+      "new": "c2d46a5",
+      "full": "c2d46a57663d350251897cd992104dee64c81ff7",
+      "msg": "anv: Only update LogicOpFunction when logic ops are enabled",
+      "date": "2026-12-27T01:26:30.000+00:00"
     }
   ]
 }
