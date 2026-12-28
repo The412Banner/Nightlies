@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-27T17:12:39Z",
+  "triggered_at": "2026-12-28T01:51:01Z",
   "changed": [
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "41c6f6e",
-      "new": "6bdce2d",
-      "full": "6bdce2d3e53f35b3bed209688bffe83c0757b272",
-      "msg": "tu: reserve heap budget before allocating BO",
-      "date": "2026-12-27T15:09:27.000+00:00"
+      "old": "6bdce2d",
+      "new": "dd5574c",
+      "full": "dd5574cdd7788214e386b100aff669afe0bd6594",
+      "msg": "anv: Advertise VK_EXT_cooperative_matrix_maintenance1",
+      "date": "2026-12-27T23:59:27.000+00:00"
     }
   ]
 }
