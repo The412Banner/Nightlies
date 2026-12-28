@@ -1,14 +1,32 @@
 {
-  "triggered_at": "2026-12-28T09:04:49Z",
+  "triggered_at": "2026-12-28T20:29:08Z",
   "changed": [
+    {
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "7a1cbc1",
+      "new": "8e471a8",
+      "full": "8e471a8be34f38c0a585257e6177caeb2f67a980",
+      "msg": "Merge pull request #6247 from laplante-sean/main",
+      "date": "2026-12-28T18:25:15Z"
+    },
+    {
+      "repo": "WinterSnowfall/d7vk",
+      "name": "D7VK (DDraw/D3D7)",
+      "old": "66c9ab1",
+      "new": "ee4fc6b",
+      "full": "ee4fc6bda366ef6d421e8dc0e1446f702c3dbaec",
+      "msg": "[meta] Add a separate section on requirements and fallback options to the readme",
+      "date": "2026-12-28T12:33:45Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "dd5574c",
-      "new": "c2ebefc",
-      "full": "c2ebefca4442424139ee59c81d806b2be3d48db9",
-      "msg": "zink: Fall back to absolute path for Vulkan loader on macOS",
-      "date": "2026-12-27T23:01:36.000-08:00"
+      "old": "c2ebefc",
+      "new": "58f61af",
+      "full": "58f61af3aa76b17914e04f0d82bd8a8a3eba407a",
+      "msg": "anv/bvh/encode: Drop skewed tree collapse",
+      "date": "2026-12-28T20:00:16.000+00:00"
     }
   ]
 }
