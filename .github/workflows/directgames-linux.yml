@@ -8,12 +8,10 @@ jobs:
     env: { GH_TOKEN: '${{ github.token }}' }
     steps:
       - run: |
-          gh run download 52421347058 -R The412Banner/DirectGames -n linuxpack -D out
-          echo "36ac9848a376de84c46107614790d98ed9ed37c8bd83569e8fa668533bbff29a  out/linux-1.tar.zst" | sha256sum -c
+          gh run download 52423583247 -R The412Banner/DirectGames -n linuxpack -D out
+          echo "91d7a9444ef7be2109f0db1dba9c84571a46cd16c787837ade25195715ae2dbb  out/linux-2.tar.zst" | sha256sum -c
           gh release view directgames-parts -R $GITHUB_REPOSITORY --json body --jq .body > notes.md
-          cat >> notes.md <<'N'
-
-          `linux-1.tar.zst` is fetched when a game with Easy Anti-Cheat is started for the first time. It holds Wine for x86-64 Linux (DroidDeck-Proton 11.0-19.12, LGPL-2.1-or-later, [source](https://github.com/The412Banner/proton-wine/tree/d234818bb65b8dd15b5225025cc4f38839543b07)), libraries of Debian trixie, [FEX](https://github.com/FEX-Emu/FEX) 2612.1 (MIT) with DroidDeck's changes (GPL-3.0), Mesa's Turnip driver (MIT) and parts of DirectGames (GPL-3.0-or-later). The recipe and all changes are in [DirectGames, native/fexlinux](https://github.com/The412Banner/DirectGames/tree/main/native/fexlinux).
-          N
-          gh release upload directgames-parts out/linux-1.tar.zst -R $GITHUB_REPOSITORY
+          sed -i 's/linux-1.tar.zst/linux-2.tar.zst/' notes.md; grep -c linux-2 notes.md
+          gh release upload directgames-parts out/linux-2.tar.zst -R $GITHUB_REPOSITORY
           gh release edit directgames-parts --notes-file notes.md -R $GITHUB_REPOSITORY
+          gh release delete-asset directgames-parts linux-1.tar.zst --yes -R $GITHUB_REPOSITORY
