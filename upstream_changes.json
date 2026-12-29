@@ -1,32 +1,14 @@
 {
-  "triggered_at": "2026-12-28T20:29:08Z",
+  "triggered_at": "2026-12-29T03:19:45Z",
   "changed": [
-    {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "7a1cbc1",
-      "new": "8e471a8",
-      "full": "8e471a8be34f38c0a585257e6177caeb2f67a980",
-      "msg": "Merge pull request #6247 from laplante-sean/main",
-      "date": "2026-12-28T18:25:15Z"
-    },
-    {
-      "repo": "WinterSnowfall/d7vk",
-      "name": "D7VK (DDraw/D3D7)",
-      "old": "66c9ab1",
-      "new": "ee4fc6b",
-      "full": "ee4fc6bda366ef6d421e8dc0e1446f702c3dbaec",
-      "msg": "[meta] Add a separate section on requirements and fallback options to the readme",
-      "date": "2026-12-28T12:33:45Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "c2ebefc",
-      "new": "58f61af",
-      "full": "58f61af3aa76b17914e04f0d82bd8a8a3eba407a",
-      "msg": "anv/bvh/encode: Drop skewed tree collapse",
-      "date": "2026-12-28T20:00:16.000+00:00"
+      "old": "58f61af",
+      "new": "44a9ebb",
+      "full": "44a9ebbe9aaeace0453740a28a2db275d8d0604d",
+      "msg": "freedreno/registers: Add MEMSIZEPERITEM max size comment",
+      "date": "2026-12-28T21:39:07.000+00:00"
     }
   ]
 }
