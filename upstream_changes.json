@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2026-12-29T03:19:45Z",
+  "triggered_at": "2026-12-29T11:52:18Z",
   "changed": [
+    {
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "104cf5c",
+      "new": "a7345f7",
+      "full": "a7345f71f16556deadb4cb3afa4f284e5c976c0c",
+      "msg": "[util] Add Qualcomm/Turnip to the Far Cry 3 and 4 configs",
+      "date": "2026-12-29T10:41:56Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "58f61af",
-      "new": "44a9ebb",
-      "full": "44a9ebbe9aaeace0453740a28a2db275d8d0604d",
-      "msg": "freedreno/registers: Add MEMSIZEPERITEM max size comment",
-      "date": "2026-12-28T21:39:07.000+00:00"
+      "old": "44a9ebb",
+      "new": "5792e4a",
+      "full": "5792e4a2be079270e4245f1f3f2a53e65dc6a8a3",
+      "msg": "iris: don't read pipe_surface templates as iris_surface in clears",
+      "date": "2026-12-29T02:21:17.000-08:00"
     }
   ]
 }
