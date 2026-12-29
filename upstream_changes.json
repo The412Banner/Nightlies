@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-12-29T11:52:18Z",
+  "triggered_at": "2026-12-29T19:26:28Z",
   "changed": [
     {
-      "repo": "doitsujin/dxvk",
-      "name": "DXVK",
-      "old": "104cf5c",
-      "new": "a7345f7",
-      "full": "a7345f71f16556deadb4cb3afa4f284e5c976c0c",
-      "msg": "[util] Add Qualcomm/Turnip to the Far Cry 3 and 4 configs",
-      "date": "2026-12-29T10:41:56Z"
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "e273803",
+      "new": "da7b268",
+      "full": "da7b2685679f678a01fe9bdcf5e8159e97ac8b3c",
+      "msg": "[BOX64EC] Check only the page of a new block for execute rights (#5045)",
+      "date": "2026-12-29T15:10:49Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "44a9ebb",
-      "new": "5792e4a",
-      "full": "5792e4a2be079270e4245f1f3f2a53e65dc6a8a3",
-      "msg": "iris: don't read pipe_surface templates as iris_surface in clears",
-      "date": "2026-12-29T02:21:17.000-08:00"
+      "old": "5792e4a",
+      "new": "ce9a1c2",
+      "full": "ce9a1c22ea0787d6c881ff333dd6a40067eaa0c8",
+      "msg": "intel/compiler: BFN and ADD3 are Gfx12.5+",
+      "date": "2026-12-29T18:26:10.000+00:00"
     }
   ]
 }
