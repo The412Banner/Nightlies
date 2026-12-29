@@ -51,7 +51,7 @@ A single JSON index of every component published here — point any compatible W
 <!-- NIGHTLY-LATEST-START -->
 | | |
 | :--- | :--- |
-| **Release** | [🔗 nightly-20261228-204248](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261228-204248) |
+| **Release** | [🔗 nightly-20261229-032446](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261229-032446) |
 | **FEXCore** | [`8e471a8be`](https://github.com/FEX-Emu/FEX/commit/8e471a8be) — FEX-2612+78-Nightly-8e471a8be |
 | **VKD3D-Proton (Std)** | [`f5210c14`](https://github.com/HansKristian-Work/vkd3d-proton/commit/f5210c14) |
 | **VKD3D-Proton (ARM64EC)** | [`f5210c14`](https://github.com/HansKristian-Work/vkd3d-proton/commit/f5210c14) |
@@ -60,8 +60,8 @@ A single JSON index of every component published here — point any compatible W
 | **D7VK (DDraw/D3D7)** | [`ee4fc6bda`](https://github.com/WinterSnowfall/d7vk/commit/ee4fc6bda) — DDraw Wrapper slot; `.tzst` = bundled-asset refresh |
 | **Box64** | [ptitSeb/box64](https://github.com/ptitSeb/box64/commits/main) + [Pipetto/box64](https://github.com/Pipetto-crypto/box64/commits/main) |
 | **Box64EC (ARM64EC)** | [`e27380364`](https://github.com/ptitSeb/box64/commit/e2738036495d00516e805ff6430075d83ec78b87) — **experimental, not an official box64 release, not proven working** |
-| **Turnip** | [v27.0.0-20261228-r4](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261228-r4) — Turnip v27.0.0-20261228-r4 |
-| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261228-204248) |
+| **Turnip** | [v27.0.0-20261229](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261229) — Turnip v27.0.0-20261229 |
+| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261229-032446) |
 <!-- NIGHTLY-LATEST-END -->
 
 </details>
