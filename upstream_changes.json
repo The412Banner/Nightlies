@@ -1,23 +1,14 @@
 {
-  "triggered_at": "2026-12-30T08:50:34Z",
+  "triggered_at": "2026-12-30T16:42:31Z",
   "changed": [
-    {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "bce790f",
-      "new": "77f8921",
-      "full": "77f89219b6ee5ad2b8416ed096a0b2165eea3f5a",
-      "msg": "Merge pull request #6269 from pthariensflame/instructioncountci-manual-encode-re",
-      "date": "2026-12-30T07:41:16Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "3fd4d5d",
-      "new": "97657bd",
-      "full": "97657bd7605d1a9691a00ec6b90b309a4bfcd434",
-      "msg": "aco: fix MRTZ alpha channel for 32_AR on GFX10+",
-      "date": "2026-12-30T08:21:45.000+00:00"
+      "old": "97657bd",
+      "new": "466b755",
+      "full": "466b755bf3dfa5470c7de5b6abd4579567d7ff31",
+      "msg": "freedreno: Reject texture allocations >4GB",
+      "date": "2026-12-30T14:34:40.000+00:00"
     }
   ]
 }
