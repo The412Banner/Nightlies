@@ -1,14 +1,32 @@
 {
-  "triggered_at": "2026-12-30T16:42:31Z",
+  "triggered_at": "2026-12-30T22:35:30Z",
   "changed": [
+    {
+      "repo": "ptitSeb/box64",
+      "name": "Box64 (Official)",
+      "old": "da7b268",
+      "new": "585183f",
+      "full": "585183f5d39a8d19a62ca65f8f7ac8d5acda6703",
+      "msg": "Bumped to v0.4.6",
+      "date": "2026-12-30T19:44:14Z"
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "a7345f7",
+      "new": "e4fd172",
+      "full": "e4fd172b13c2c78a533c186617ec9895e20eae51",
+      "msg": "[meta] Update dxbc-spirv",
+      "date": "2026-12-30T17:04:49Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "97657bd",
-      "new": "466b755",
-      "full": "466b755bf3dfa5470c7de5b6abd4579567d7ff31",
-      "msg": "freedreno: Reject texture allocations >4GB",
-      "date": "2026-12-30T14:34:40.000+00:00"
+      "old": "466b755",
+      "new": "b3653a3",
+      "full": "b3653a3d066cef08bcb76fcc885fa2be0efe7934",
+      "msg": "nir: Add fnormalize2_etna to fnormalize4_etna",
+      "date": "2026-12-30T21:33:20.000+00:00"
     }
   ]
 }
