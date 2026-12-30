@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-12-29T19:26:28Z",
+  "triggered_at": "2026-12-30T01:01:38Z",
   "changed": [
     {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "e273803",
-      "new": "da7b268",
-      "full": "da7b2685679f678a01fe9bdcf5e8159e97ac8b3c",
-      "msg": "[BOX64EC] Check only the page of a new block for execute rights (#5045)",
-      "date": "2026-12-29T15:10:49Z"
+      "repo": "FEX-Emu/FEX",
+      "name": "FEX",
+      "old": "8e471a8",
+      "new": "bce790f",
+      "full": "bce790f3f6caac6d4a77e397253700ea4b52d94e",
+      "msg": "Merge pull request #6219 from pthariensflame/cmpccxadd-support",
+      "date": "2026-12-29T23:22:27Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "5792e4a",
-      "new": "ce9a1c2",
-      "full": "ce9a1c22ea0787d6c881ff333dd6a40067eaa0c8",
-      "msg": "intel/compiler: BFN and ADD3 are Gfx12.5+",
-      "date": "2026-12-29T18:26:10.000+00:00"
+      "old": "ce9a1c2",
+      "new": "3fd4d5d",
+      "full": "3fd4d5d5afb34225519800c228ab459b39d06d32",
+      "msg": "radv: queue the waits before applying sparse binds",
+      "date": "2026-12-29T18:19:08.000-05:00"
     }
   ]
 }
