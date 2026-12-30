@@ -1,23 +1,23 @@
 {
-  "triggered_at": "2026-12-30T01:01:38Z",
+  "triggered_at": "2026-12-30T08:50:34Z",
   "changed": [
     {
       "repo": "FEX-Emu/FEX",
       "name": "FEX",
-      "old": "8e471a8",
-      "new": "bce790f",
-      "full": "bce790f3f6caac6d4a77e397253700ea4b52d94e",
-      "msg": "Merge pull request #6219 from pthariensflame/cmpccxadd-support",
-      "date": "2026-12-29T23:22:27Z"
+      "old": "bce790f",
+      "new": "77f8921",
+      "full": "77f89219b6ee5ad2b8416ed096a0b2165eea3f5a",
+      "msg": "Merge pull request #6269 from pthariensflame/instructioncountci-manual-encode-re",
+      "date": "2026-12-30T07:41:16Z"
     },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "ce9a1c2",
-      "new": "3fd4d5d",
-      "full": "3fd4d5d5afb34225519800c228ab459b39d06d32",
-      "msg": "radv: queue the waits before applying sparse binds",
-      "date": "2026-12-29T18:19:08.000-05:00"
+      "old": "3fd4d5d",
+      "new": "97657bd",
+      "full": "97657bd7605d1a9691a00ec6b90b309a4bfcd434",
+      "msg": "aco: fix MRTZ alpha channel for 32_AR on GFX10+",
+      "date": "2026-12-30T08:21:45.000+00:00"
     }
   ]
 }
