@@ -1171,27 +1171,27 @@
   },
   {
     "type": "Box64",
-    "verName": "Box64-0.4.5-3086482fe-Native",
+    "verName": "Box64-0.4.5-2620ec619-Native",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-3086482fe-Native.wcp"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-2620ec619-Native.wcp"
   },
   {
     "type": "Box64",
-    "verName": "Box64-0.4.5-3086482fe-Native",
+    "verName": "Box64-0.4.5-2620ec619-Native",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-3086482fe-Native.zip"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-2620ec619-Native.zip"
   },
   {
     "type": "Box64",
-    "verName": "Box64-0.4.5-cd39d43ae-Bionic",
+    "verName": "Box64-0.4.5-869686f9c-Bionic",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-cd39d43ae-Bionic.wcp"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-869686f9c-Bionic.wcp"
   },
   {
     "type": "Box64",
-    "verName": "Box64-0.4.5-cd39d43ae-Bionic",
+    "verName": "Box64-0.4.5-869686f9c-Bionic",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-cd39d43ae-Bionic.zip"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/Box64-0.4.5-869686f9c-Bionic.zip"
   },
   {
     "type": "Box64",
@@ -1291,39 +1291,39 @@
   },
   {
     "type": "FEXCore",
-    "verName": "FEX-2612+78-Nightly-8e471a8be-PPA-unix",
+    "verName": "FEX-2612+95-Nightly-bce790f3f-PPA-unix",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+78-Nightly-8e471a8be-PPA-unix.wcp"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+95-Nightly-bce790f3f-PPA-unix.wcp"
   },
   {
     "type": "FEXCore",
-    "verName": "FEX-2612+78-Nightly-8e471a8be-PPA",
+    "verName": "FEX-2612+95-Nightly-bce790f3f-PPA",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+78-Nightly-8e471a8be-PPA.wcp"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+95-Nightly-bce790f3f-PPA.wcp"
   },
   {
     "type": "FEXCore",
-    "verName": "FEX-2612+78-Nightly-8e471a8be-PPA",
+    "verName": "FEX-2612+95-Nightly-bce790f3f-PPA",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+78-Nightly-8e471a8be-PPA.zip"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+95-Nightly-bce790f3f-PPA.zip"
   },
   {
     "type": "FEXCore",
-    "verName": "FEX-2612+78-Nightly-8e471a8be-unix",
+    "verName": "FEX-2612+95-Nightly-bce790f3f-unix",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+78-Nightly-8e471a8be-unix.wcp"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+95-Nightly-bce790f3f-unix.wcp"
   },
   {
     "type": "FEXCore",
-    "verName": "FEX-2612+78-Nightly-8e471a8be",
+    "verName": "FEX-2612+95-Nightly-bce790f3f",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+78-Nightly-8e471a8be.wcp"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+95-Nightly-bce790f3f.wcp"
   },
   {
     "type": "FEXCore",
-    "verName": "FEX-2612+78-Nightly-8e471a8be",
+    "verName": "FEX-2612+95-Nightly-bce790f3f",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+78-Nightly-8e471a8be.zip"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/FEX-2612+95-Nightly-bce790f3f.zip"
   },
   {
     "type": "FEXCore",
@@ -1363,15 +1363,15 @@
   },
   {
     "type": "WOWBox64",
-    "verName": "WOWBox64-0.4.5-168f512e1",
+    "verName": "WOWBox64-0.4.5-3eb29bde1",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/WOWBox64-0.4.5-168f512e1.wcp"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/WOWBox64-0.4.5-3eb29bde1.wcp"
   },
   {
     "type": "WOWBox64",
-    "verName": "WOWBox64-0.4.5-168f512e1",
+    "verName": "WOWBox64-0.4.5-3eb29bde1",
     "verCode": "0",
-    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/WOWBox64-0.4.5-168f512e1.zip"
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/nightly-latest/WOWBox64-0.4.5-3eb29bde1.zip"
   },
   {
     "type": "WOWBox64",
