@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-31T03:16:32Z",
+  "triggered_at": "2026-12-31T11:46:22Z",
   "changed": [
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "b3653a3",
-      "new": "d751a95",
-      "full": "d751a95b063139bb2fa7cce282eeaaeccee38869",
-      "msg": "glx: Initialize the drawable origin when drisw XGetGeometry() fails",
-      "date": "2026-12-31T02:42:21.000+00:00"
+      "old": "d751a95",
+      "new": "44945d7",
+      "full": "44945d704522ab12da29e6ab039c437337e2ee10",
+      "msg": "aco: allow MI100",
+      "date": "2026-12-31T09:41:13.000+00:00"
     }
   ]
 }
