@@ -8,6 +8,12 @@
 
 ## Session — 2026-12-31
 
+### [release] — Box64EC 0.4.6 stable + wording ("not official, not proven working" removed)
+**Why:** user: "does this mean a box64ec also?", then "yes" to a stable one after a quick game test. Box64EC is an official part of box64 since 0.4.6.
+**Published:** `Box64EC-0.4.6.wcp` added to `box64-0.4.6` (run 52957369709; DLL unchanged from nightly-20261231-032305, sha256 f7d62be1; release text updated to seven files). winlator-contents +1 row (248).
+**Test (Odin 3 Portal, Bannerlator 3.5.0-pre2, DroidDeck-Proton 11.0-19.1 arm64ec, hidden screen):** own x64 test program OK (threads, self-modifying code, exceptions), same result as box64's own box64ec-Release.zip; AIO 64-bit vk/dx11/dx12/dx9 60 fps (capped); Balatro menu 60 fps; Mewgenics starts (logo); Box64EC found in both games' memory. 32-bit AIO dx11 with WOWBox64-0.4.6 OK. Absolver crashes at start with Box64EC AND FEX (setup, not the translator). No speed comparison, no long play.
+**Wording:** README + All-in-One workflow texts. File names of the nightly builds keep `-experimental`. Backup `refs/backup/20261231/main-before-box64ec-wording`.
+
 ### [catalog] — Hybrid WOWBox64 files listed as WOWBox64, not Box64
 **Why:** user: "yes fix it". The list gave every file of the Box64-Hybrid release the type Box64.
 **Change:** `nightlies-components-json.yml`: files named WOWBox64-* in the fixed releases get type WOWBox64. Backup `refs/backup/20261231/main-before-wowbox64-hybrid-type`.

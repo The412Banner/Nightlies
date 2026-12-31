@@ -41,7 +41,7 @@ A single JSON index of every component published here — point any compatible W
 | **D7VK (DDraw/D3D7)** | — | [Latest](https://github.com/The412Banner/Nightlies/releases/tag/nightly-latest) |
 | **Box64** | [glibc](https://github.com/The412Banner/Nightlies/releases/tag/Box64) · [Bionic](https://github.com/The412Banner/Nightlies/releases/tag/Box64-Bionic) · [Hybrid](https://github.com/The412Banner/Nightlies/releases/tag/Box64-Hybrid) | [Latest](https://github.com/The412Banner/Nightlies/releases/tag/nightly-latest) |
 | **WOWBox64** | [Archive](https://github.com/The412Banner/Nightlies/releases/tag/Wowbox64) | [Latest](https://github.com/The412Banner/Nightlies/releases/tag/nightly-latest) |
-| **Box64EC** *(experimental — not an official box64 release, not proven working)* | — | [Latest](https://github.com/The412Banner/Nightlies/releases/tag/nightly-latest) |
+| **Box64EC** *(new in box64 0.4.6)* | [0.4.6](https://github.com/The412Banner/Nightlies/releases/tag/box64-0.4.6) | [Latest](https://github.com/The412Banner/Nightlies/releases/tag/nightly-latest) |
 | **FEXCore** | [Archive](https://github.com/The412Banner/Nightlies/releases/tag/FexCore) · [PPA-flavor](https://github.com/The412Banner/Nightlies/releases/tag/fexcore-ppa-FEX-2608-e869aa644) | [Latest](https://github.com/The412Banner/Nightlies/releases/tag/nightly-latest) |
 | **Proton / Wine** | [Proton 11](https://github.com/The412Banner/Nightlies/releases/tag/Proton-11) · [Prefix pack (P10-4)](https://github.com/The412Banner/Nightlies/releases/tag/P10-4-prefixpack) | — |
 
@@ -59,7 +59,7 @@ A single JSON index of every component published here — point any compatible W
 | **DXVK (ARM64EC)** | [`e4fd172b`](https://github.com/doitsujin/dxvk/commit/e4fd172b) |
 | **D7VK (DDraw/D3D7)** | [`ee4fc6bda`](https://github.com/WinterSnowfall/d7vk/commit/ee4fc6bda) — DDraw Wrapper slot; `.tzst` = bundled-asset refresh |
 | **Box64** | [ptitSeb/box64](https://github.com/ptitSeb/box64/commits/main) + [Pipetto/box64](https://github.com/Pipetto-crypto/box64/commits/main) |
-| **Box64EC (ARM64EC)** | [`585183f5d`](https://github.com/ptitSeb/box64/commit/585183f5d39a8d19a62ca65f8f7ac8d5acda6703) — **experimental, not an official box64 release, not proven working** |
+| **Box64EC (ARM64EC)** | [`585183f5d`](https://github.com/ptitSeb/box64/commit/585183f5d39a8d19a62ca65f8f7ac8d5acda6703) — nightly build, less tested than the [0.4.6 stable](https://github.com/The412Banner/Nightlies/releases/tag/box64-0.4.6) |
 | **Turnip** | [v27.0.0-20261231](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261231) — Turnip v27.0.0-20261231 |
 | **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261231-032305) |
 <!-- NIGHTLY-LATEST-END -->
@@ -172,7 +172,7 @@ Third-party components used for packaging retain their original upstream license
 
 - **FEX:** [FEX-Emu](https://github.com/FEX-Emu)
 - **Box64:** [ptitSeb](https://github.com/ptitSeb)
-- **Box64EC:** [airidosas252](https://github.com/airidosas252), in the box64 project (built here from box64 main; box64 has not released it)
+- **Box64EC:** [airidosas252](https://github.com/airidosas252), in the box64 project (part of box64 since 0.4.6)
 - **DXVK:** [Philip Rebohle (doitsujin)](https://github.com/doitsujin)
 - **DXVK-Sarek:** [pythonlover02](https://github.com/pythonlover02)
 - **DXVK-GPLAsync Patch:** [Ph42oN](https://gitlab.com/Ph42oN)
