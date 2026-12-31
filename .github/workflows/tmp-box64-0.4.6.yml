@@ -11,21 +11,10 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - run: bash tmp-rel/repack.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: box64-0.4.6-stable
-          path: |
-            out/*.wcp
-            SHA256SUMS
-          compression-level: 0
+      - run: bash tmp-rel/ec.sh
       - name: Publish
         run: |
           set -euo pipefail
-          [ "$(cat tmp-rel/MODE)" = publish ] || { echo "dry run, nothing published"; exit 0; }
           R=The412Banner/Nightlies
-          gh release upload Box64 -R $R out/Box64-0.4.6.wcp
-          gh release upload Box64-Bionic -R $R out/Box64-0.4.6-Bionic.wcp
-          gh release upload Box64-Hybrid -R $R out/Box64-0.4.6-Hybrid-Native.wcp out/Box64-0.4.6-Hybrid-Bionic.wcp out/WOWBox64-0.4.6-Hybrid.wcp
-          gh release upload Wowbox64 -R $R out/WOWBox64-0.4.6.wcp
-          gh release create box64-0.4.6 -R $R --target 2abe988fcfd91f102a97c56d954a71466e8c6b81 --latest=false --title "Box64 0.4.6 Stable — all flavors" --notes-file tmp-rel/notes.md out/*.wcp
+          gh release upload box64-0.4.6 -R $R out/Box64EC-0.4.6.wcp
+          gh release edit box64-0.4.6 -R $R --notes-file tmp-rel/notes.md
