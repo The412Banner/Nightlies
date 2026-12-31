@@ -8,6 +8,11 @@
 
 ## Session — 2026-12-31
 
+### [catalog] — Hybrid WOWBox64 files listed as WOWBox64, not Box64
+**Why:** user: "yes fix it". The list gave every file of the Box64-Hybrid release the type Box64.
+**Change:** `nightlies-components-json.yml`: files named WOWBox64-* in the fixed releases get type WOWBox64. Backup `refs/backup/20261231/main-before-wowbox64-hybrid-type`.
+**Proof:** generator run locally: 1223 entries before and after, only the 4 WOWBox64 Hybrid rows change type.
+
 ### [release] — Box64 0.4.6 stable (six files, like 0.4.4, plus one combined release)
 **Why:** user: "did new 0.4.6 box release?", then "yes same way as all stable releases". Upstream v0.4.6 published 2026-12-30 2:48 PM EST, tag -> 585183f5 (= box64 main HEAD).
 **Built:** All-in-One run 52892587059 (main 2abe988f) -> nightly-20261231-032305. Official source tree == the v0.4.6 tag tree (our gstreamer patch #4528 is upstream now, the merge adds nothing); Hybrid = + Pipetto-crypto main.

@@ -95,7 +95,8 @@ jobs:
                       continue
                   ver_name = name.rsplit(".", 1)[0]
                   entries.append({
-                      "type":      comp_type,
+                      # Box64-Hybrid carries both Box64 and WOWBox64 files.
+                      "type":      "WOWBox64" if name.lower().startswith("wowbox64") else comp_type,
                       "verName":   ver_name,
                       "verCode":   "0",
                       "remoteUrl": f"https://github.com/{repo}/releases/download/{tag}/{name}",
