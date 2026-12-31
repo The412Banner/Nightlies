@@ -8,6 +8,10 @@
 
 ## Session — 2026-12-31
 
+### [ci] — MTR mirror skips while its source is gone
+**Why:** user "yes". Red since 2026-12-29: maxjivi05/Components (and the account) answers 404, reason unknown.
+**Change:** `mtr-driver-mirror.yml`: new "Check the source" step; on 404 the other steps are skipped and the job stays green, any other error still fails. The 41 mirrored files and the JSON lists stay. Copies again by itself when the source is back. Backup `refs/backup/20261231/main-before-mtr-mirror-skip`.
+
 ### [release] — Box64EC 0.4.6 stable + wording ("not official, not proven working" removed)
 **Why:** user: "does this mean a box64ec also?", then "yes" to a stable one after a quick game test. Box64EC is an official part of box64 since 0.4.6.
 **Published:** `Box64EC-0.4.6.wcp` added to `box64-0.4.6` (run 52957369709; DLL unchanged from nightly-20261231-032305, sha256 f7d62be1; release text updated to seven files). winlator-contents +1 row (248).

@@ -37,7 +37,25 @@ jobs:
             echo "mtr-drivers release already exists"
           fi
 
+      # Source account or folder not found: keep what is mirrored and stop here, green.
+      # Any other error still fails the job.
+      - name: Check the source
+        id: source
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api "repos/maxjivi05/Components/contents/Drivers" > /tmp/mtr_check.json 2> /tmp/mtr_check.err; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          elif grep -q "HTTP 404" /tmp/mtr_check.err; then
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::maxjivi05/Components not found; the mirrored MTR drivers stay as they are."
+          else
+            cat /tmp/mtr_check.err
+            exit 1
+          fi
+
       - name: Download and mirror drivers
+        if: steps.source.outputs.found == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FORCE_FULL_SYNC: ${{ inputs.force_full_sync || 'false' }}
@@ -164,6 +182,7 @@ jobs:
           PY
 
       - name: Merge manual entries
+        if: steps.source.outputs.found == 'true'
         run: |
           python3 <<'PY'
           import json, os
@@ -198,6 +217,7 @@ jobs:
           PY
 
       - name: Write root mtr_drivers.json
+        if: steps.source.outputs.found == 'true'
         run: |
           python3 <<'PY'
           import json
@@ -221,6 +241,7 @@ jobs:
           PY
 
       - name: Rebuild drivers.json
+        if: steps.source.outputs.found == 'true'
         run: |
           python3 <<'PY'
           import json
@@ -299,6 +320,7 @@ jobs:
           PY
 
       - name: Commit JSON files
+        if: steps.source.outputs.found == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
