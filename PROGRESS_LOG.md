@@ -6,6 +6,16 @@
 
 ---
 
+## Session — 2026-12-31
+
+### [release] — Box64 0.4.6 stable (six files, like 0.4.4, plus one combined release)
+**Why:** user: "did new 0.4.6 box release?", then "yes same way as all stable releases". Upstream v0.4.6 published 2026-12-30 2:48 PM EST, tag -> 585183f5 (= box64 main HEAD).
+**Built:** All-in-One run 52892587059 (main 2abe988f) -> nightly-20261231-032305. Official source tree == the v0.4.6 tag tree (our gstreamer patch #4528 is upstream now, the merge adds nothing); Hybrid = + Pipetto-crypto main.
+**Published:** tmp/box64-0.4.6: dry run 52953728344, real run 52953896303. Binaries unchanged, only versionName and compression (zstd) like 0.4.4. Box64 +1, Box64-Bionic +1, Box64-Hybrid +3, Wowbox64 +1; combined release `box64-0.4.6` (not Latest, tag -> 2abe988f). "Current version" on Box64-Bionic / Wowbox64 0.4.2 -> 0.4.6. sha256: Box64-0.4.6 8e5e5ac5, -Bionic c1fa1114, -Hybrid-Native 00c0ea13, -Hybrid-Bionic 4301a989, WOWBox64-0.4.6 7612a41a, -Hybrid cd3b6039.
+**Catalogs:** winlator-contents +6 rows (247); nightlies_components.json refreshed.
+**Proof level:** CI-green, live files checked; NOT device-tested.
+**Note:** box64's version text shows our repo's commit (2abe988) instead of box64's; cosmetic, all our builds.
+
 ## Session — 2026-12-22
 
 ### [ci] — box64 WOW64 builds fixed: llvm-mingw 20240619 -> 20260616
