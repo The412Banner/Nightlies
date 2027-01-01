@@ -51,8 +51,8 @@ A single JSON index of every component published here — point any compatible W
 <!-- NIGHTLY-LATEST-START -->
 | | |
 | :--- | :--- |
-| **Release** | [🔗 nightly-20270101-090814](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20270101-090814) |
-| **FEXCore** | [`77eb11df6`](https://github.com/FEX-Emu/FEX/commit/77eb11df6) — FEX-2612+116-Nightly-77eb11df6 |
+| **Release** | [🔗 nightly-20270101-165904](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20270101-165904) |
+| **FEXCore** | [`b90febffe`](https://github.com/FEX-Emu/FEX/commit/b90febffe) — FEX-2612+119-Nightly-b90febffe |
 | **VKD3D-Proton (Std)** | [`f5210c14`](https://github.com/HansKristian-Work/vkd3d-proton/commit/f5210c14) |
 | **VKD3D-Proton (ARM64EC)** | [`f5210c14`](https://github.com/HansKristian-Work/vkd3d-proton/commit/f5210c14) |
 | **DXVK (GPLAsync)** | [`e4fd172b`](https://github.com/doitsujin/dxvk/commit/e4fd172b) |
@@ -61,7 +61,7 @@ A single JSON index of every component published here — point any compatible W
 | **Box64** | [ptitSeb/box64](https://github.com/ptitSeb/box64/commits/main) + [Pipetto/box64](https://github.com/Pipetto-crypto/box64/commits/main) |
 | **Box64EC (ARM64EC)** | [`585183f5d`](https://github.com/ptitSeb/box64/commit/585183f5d39a8d19a62ca65f8f7ac8d5acda6703) — nightly build, less tested than the [0.4.6 stable](https://github.com/The412Banner/Nightlies/releases/tag/box64-0.4.6) |
 | **Turnip** | [v27.0.0-20270101](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20270101) — Turnip v27.0.0-20270101 |
-| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20270101-090814) |
+| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20270101-165904) |
 <!-- NIGHTLY-LATEST-END -->
 
 </details>
