@@ -1,23 +1,14 @@
 {
-  "triggered_at": "2027-01-01T17:50:38Z",
+  "triggered_at": "2027-01-01T23:02:12Z",
   "changed": [
-    {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "77eb11d",
-      "new": "b90febf",
-      "full": "b90febffe3883c170825fb3cfe1ae71c72d99b55",
-      "msg": "Merge pull request #6279 from mstorsjo/remove-align-loops",
-      "date": "2027-01-01T10:26:38Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "c6a080d",
-      "new": "d302416",
-      "full": "d30241669c54e56c78c8981bd147c438da8938f0",
-      "msg": "nir/opt_algebraic: create shfr with ishr+bitfield_select",
-      "date": "2027-01-01T17:21:34.000+01:00"
+      "old": "d302416",
+      "new": "156afc3",
+      "full": "156afc3340ca7faa0095f5b5394da19e277cf9aa",
+      "msg": "rusticl: clamp printf buffer length",
+      "date": "2027-01-01T19:18:29.000+00:00"
     }
   ]
 }
