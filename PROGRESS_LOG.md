@@ -6,6 +6,15 @@
 
 ---
 
+## Session — 2027-01-01
+
+### [ci] — Box64EC nightly: name without "-experimental", box64 commit in the version text
+**Why:** user asked if our Box64EC is still built right now that it is official, then "yes" to both changes.
+**Check:** box64ec.dll of nightly-20270101-230726 and of our 0.4.6 stable == box64's own box64ec-Release.zip (v0.4.6), except build date, build ID and the version text. Same tools and flags as upstream's CI.
+**Cause of the blank commit:** we ran CMake in a folder next to the box64 checkout; box64 runs git in the build folder to get its commit.
+**Change:** a7c98563 (branch fix/box64ec-name-and-commit): build in source/build; files are `Box64EC-<version>-<commit>`; a warning in the run if the commit is missing. Backup `refs/backup/20270101/main-before-box64ec-name`.
+**Proof:** run 53214793462 green (publish skipped on a branch); version text "v0.4.6 585183f5d"; every code difference to the official file is a 16-byte address shift from the longer text. NOT device-tested. The published 0.4.6 stable file keeps the blank commit.
+
 ## Session — 2026-12-31
 
 ### [ci] — MTR mirror skips while its source is gone
