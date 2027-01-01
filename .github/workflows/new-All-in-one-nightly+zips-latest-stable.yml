@@ -217,7 +217,7 @@ jobs:
   # never holds back the nightly: the job always succeeds and the release just has no Box64EC.
   # ==================================================================
   build-box64ec:
-    name: Build Box64EC (experimental)
+    name: Build Box64EC
     runs-on: ubuntu-22.04-arm
     env:
       LLVM_MINGW_VERSION: '20260616'
@@ -255,12 +255,13 @@ jobs:
           MAJOR=$(grep '#define BOX64_MAJOR' source/src/box64version.h | awk '{print $3}')
           MINOR=$(grep '#define BOX64_MINOR' source/src/box64version.h | awk '{print $3}')
           REVISION=$(grep '#define BOX64_REVISION' source/src/box64version.h | awk '{print $3}')
-          VER="${MAJOR}.${MINOR}.${REVISION}-${COMMIT}-experimental"
+          VER="${MAJOR}.${MINOR}.${REVISION}-${COMMIT}"
           FULL_VERSION="Box64EC-${VER}"
 
-          # Same flags as upstream's CI job "build (ARM64EC, Release)" (release.yml).
-          mkdir build && cd build
-          cmake ../source \
+          # Same flags as upstream's CI job "build (ARM64EC, Release)" (release.yml). Built inside the
+          # box64 checkout like upstream: its CMake runs git in the build folder to stamp the commit.
+          mkdir source/build && cd source/build
+          cmake .. \
             -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc \
             -DTERMUX=0 \
             -DARM64EC=1 -DARM_DYNAREC=1 -DNOBOX64=1 \
@@ -270,8 +271,9 @@ jobs:
             -DCI=true
           make -j$(nproc) VERBOSE=1
           DLL="$PWD/box64ec-prefix/src/box64ec-build/box64ec.dll"
-          cd ..
+          cd ../..
           test -f "$DLL" || { echo "box64ec.dll not produced"; exit 1; }
+          grep -qaF "v${MAJOR}.${MINOR}.${REVISION} ${COMMIT} " "$DLL" || echo "::warning::box64ec.dll does not carry the box64 commit in its version text"
 
           # Wine's ntdll runs x86-64 code through the translator's BeginSimulation export.
           llvm-readobj --file-headers "$DLL" | grep -q 'IMAGE_FILE_MACHINE_ARM64EC' || { echo "box64ec.dll is not ARM64EC"; exit 1; }
@@ -2276,11 +2278,11 @@ jobs:
         run: |
           # This Box64EC is a nightly build; say so wherever it appears.
           if [ "$BOX64EC_BUILT" = "1" ]; then
-            BOX64EC_WARNING="> ⚠️ **Box64EC (\`Box64EC-*-experimental\`) is a nightly build from box64's newest code and less tested.** Box64EC is part of box64 since 0.4.6: for everyday use take the [0.4.6 stable](https://github.com/The412Banner/Nightlies/releases/tag/box64-0.4.6). This build is made by this repository from [ptitSeb/box64 \`${BOX64EC_COMMIT:0:9}\`](https://github.com/ptitSeb/box64/commit/${BOX64EC_COMMIT}) the way box64's own CI builds it; Box64EC is [airidosas252](https://github.com/airidosas252)'s work in the box64 project. Report problems here, not to the box64 project."
+            BOX64EC_WARNING="> ⚠️ **Box64EC is a nightly build from box64's newest code and less tested.** Box64EC is part of box64 since 0.4.6: for everyday use take the [0.4.6 stable](https://github.com/The412Banner/Nightlies/releases/tag/box64-0.4.6). This build is made by this repository from [ptitSeb/box64 \`${BOX64EC_COMMIT:0:9}\`](https://github.com/ptitSeb/box64/commit/${BOX64EC_COMMIT}) the way box64's own CI builds it; Box64EC is [airidosas252](https://github.com/airidosas252)'s work in the box64 project. Report problems here, not to the box64 project."
             BOX64EC_ROW="[\`${BOX64EC_COMMIT:0:9}\`](https://github.com/ptitSeb/box64/commit/${BOX64EC_COMMIT}) — nightly build, less tested than the [0.4.6 stable](https://github.com/The412Banner/Nightlies/releases/tag/box64-0.4.6)"
           else
             BOX64EC_WARNING=""
-            BOX64EC_ROW="not built this time (the experimental Box64EC build failed; the rest of this nightly is unaffected)"
+            BOX64EC_ROW="not built this time (the Box64EC build failed; the rest of this nightly is unaffected)"
           fi
 
           REPOS=(
@@ -2390,7 +2392,7 @@ jobs:
           | :--- | :--- |
           | **Box64 (All Variants)** | [ptitSeb/main](https://github.com/ptitSeb/box64/commits/main) |
           | **Box64 Hybrid (All Variants)** | [Pipetto/main](https://github.com/Pipetto-crypto/box64/commits/main) |
-          | **Box64EC (ARM64EC, experimental)** | ${BOX64EC_ROW} |
+          | **Box64EC (ARM64EC)** | ${BOX64EC_ROW} |
           | **FEXCore** | [${FEX_VERSION}](https://github.com/FEX-Emu/FEX/commit/${FEX_COMMIT}) |
           | **VKD3D-Proton (Std)** | [${VKD3D_VERSION}](https://github.com/HansKristian-Work/vkd3d-proton/commit/${VKD3D_COMMIT}) |
           | **VKD3D-Proton (ARM64EC)** | [${VKD3D_ARM64EC_VERSION}](https://github.com/HansKristian-Work/vkd3d-proton/commit/${VKD3D_ARM64EC_COMMIT}) |
@@ -2409,7 +2411,7 @@ jobs:
           4. **Box64 Hybrid Native**: \`Box64-*-Hybrid-*-Native.wcp\` (and \`.zip\`)
           5. **Box64 Hybrid Bionic**: \`Box64-*-Hybrid-*-Bionic.wcp\` (and \`.zip\`)
           6. **WOWBox64 Hybrid**: \`WOWBox64-*-Hybrid-*.wcp\` (and \`.zip\`)
-          6b. **Box64EC — nightly build, less tested than the 0.4.6 stable**: \`Box64EC-*-experimental.wcp\` (and \`.zip\`) — \`box64ec.dll\`, box64 as the x86-64 translator for arm64ec Wine (the box64 counterpart of FEX's \`libarm64ecfex.dll\`), built from ptitSeb/box64 main with the flags of box64's own ARM64EC CI job. In Bannerlator: install it as a Box64EC component, then pick Box64EC as the 64-bit translator. The \`.zip\` also has \`use-box64ec.reg\` / \`use-fex.reg\` (\`HKLM\\Software\\Microsoft\\Wow64\\amd64\`). Set \`BOX64_DYNAREC=0\` to fall back to the interpreter.
+          6b. **Box64EC — nightly build, less tested than the 0.4.6 stable**: \`Box64EC-*.wcp\` (and \`.zip\`) — \`box64ec.dll\`, box64 as the x86-64 translator for arm64ec Wine (the box64 counterpart of FEX's \`libarm64ecfex.dll\`), built from ptitSeb/box64 main with the flags of box64's own ARM64EC CI job. In Bannerlator: install it as a Box64EC component, then pick Box64EC as the 64-bit translator. The \`.zip\` also has \`use-box64ec.reg\` / \`use-fex.reg\` (\`HKLM\\Software\\Microsoft\\Wow64\\amd64\`). Set \`BOX64_DYNAREC=0\` to fall back to the interpreter.
           7. **FEXCore**: \`FEX-*.wcp\` (and \`.zip\`)
           7b. **FEXCore PPA-flavor**: \`FEX-*-PPA.wcp\` (and \`.zip\`) — same FEX HEAD, built with \`bylaws/llvm-mingw 20250920\` and the calibrated PPA recipe (Release + C-only debug info, \`//fex-emu/HostThunks\` baked, \`versionCode=0\`, \`description="FEXCore Release from PPA"\`). Calibrated to land within −0.16% of the upstream PPA wcp.
           7c. **FEXCore +unix libs**: \`FEX-*-unix.wcp\` — the FEX DLLs **plus** the native aarch64 \`.so\` unixlib companions (\`libarm64ecfex.so\`/\`libwow64fex.so\`, shm-stubbed, executable). Requires a Proton built with the FEX unixlib loader (Proton 11.0-1+ with \`MemoryWineLoadUnixLibByName\`); on older Proton the \`.so\` is ignored and it runs DLL-only.
@@ -2515,7 +2517,7 @@ jobs:
           b64ec_commit     = os.environ.get("BOX64EC_COMMIT", "")
           b64ec_row = (f"[`{b64ec_commit[:9]}`](https://github.com/ptitSeb/box64/commit/{b64ec_commit}) — "
                        "nightly build, less tested than the [0.4.6 stable](https://github.com/The412Banner/Nightlies/releases/tag/box64-0.4.6)"
-                       if b64ec_built else "not built in this nightly (experimental build failed)")
+                       if b64ec_built else "not built in this nightly (build failed)")
           turnip_tag       = os.environ.get("TURNIP_TAG", "unknown")
           turnip_name      = os.environ.get("TURNIP_NAME", "")
 
