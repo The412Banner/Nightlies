@@ -80,21 +80,9 @@ jobs:
         run: |
           git clone https://github.com/ptitSeb/box64 source
           cd source
-          # ptitSeb base commit, captured BEFORE any merge so Hybrid names carry
-          # the same base sha as Official (the Pipetto merge is implied by "Hybrid").
-          echo "BASE_COMMIT=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
+          BASE=$(git rev-parse HEAD)
           git config user.email "action@github.com"
           git config user.name "GitHub Action"
-
-          # Carried fix, pending upstream (ptitSeb/box64#4528, from The412Banner/box64
-          # upstream/gstreamer-no-gtk3): the gstreamer wrapper listed libgtk-3.so.0 as a
-          # needed lib although it makes no GTK call, so on a rootfs without GTK (every
-          # Android Wine rootfs) GStreamer never loaded and winegstreamer could not decode
-          # video. Merging it is a no-op once upstream has it.
-          git remote add banner https://github.com/The412Banner/box64
-          git fetch banner upstream/gstreamer-no-gtk3
-          git merge banner/upstream/gstreamer-no-gtk3 --no-edit || {
-            echo "MERGE FAILED (gstreamer-no-gtk3) - unresolved conflicts:"; git diff --name-only --diff-filter=U; exit 1; }
 
           if [ "${{ matrix.source }}" == "Hybrid" ]; then
             git remote add pipetto https://github.com/Pipetto-crypto/box64
@@ -106,6 +94,9 @@ jobs:
             echo 'src/emu/x64printer.c merge=union' > .git/info/attributes
             git merge pipetto/main --no-edit || {
               echo "MERGE FAILED - unresolved conflicts:"; git diff --name-only --diff-filter=U; exit 1; }
+            # Keep the merged files but point HEAD back at the box64 commit: the file name and
+            # the version text then carry an ID that exists in box64, not our local merge.
+            git reset --soft "$BASE"
           fi
 
           if [ "${{ matrix.type }}" == "WOW64" ]; then
@@ -136,14 +127,14 @@ jobs:
           if [ "${{ matrix.source }}" == "Official" ]; then
             echo "FULL_VERSION=${PREFIX}-${VER}-${COMMIT}${TYPE_SUFFIX}" >> $GITHUB_ENV
           else
-            # Hybrid: use the ptitSeb base sha (BASE_COMMIT), NOT the local merge
-            # commit HEAD, so the name matches Official + "Hybrid".
-            echo "FULL_VERSION=${PREFIX}-${VER}-Hybrid-${BASE_COMMIT}${TYPE_SUFFIX}" >> $GITHUB_ENV
+            echo "FULL_VERSION=${PREFIX}-${VER}-Hybrid-${COMMIT}${TYPE_SUFFIX}" >> $GITHUB_ENV
           fi
 
       - name: Configure and Build
         run: |
-          mkdir build && cd build
+          # Inside the box64 checkout: its CMake runs git in the build folder to stamp the commit
+          # (outside, it picked up this repository's commit).
+          mkdir source/build && cd source/build
 
           if [ "${{ matrix.type }}" == "WOW64" ]; then
             export PATH=$PATH:${{ env.MINGW_PATH }}
@@ -151,7 +142,7 @@ jobs:
             # cross compiler (its libc layout checks, cmake/LibcChecks.cmake since box64 #4673,
             # are FATAL with mingw) and NOBOX64=1; wowbox64.dll itself is built by the
             # wowbox64 sub-build with the llvm-mingw compiler from PATH.
-            cmake ../source \
+            cmake .. \
               -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc \
               -DWOW64=1 -DARM_DYNAREC=1 -DNOBOX64=1 -DCMAKE_BUILD_TYPE=Release
             make -j$(nproc) wowbox64
@@ -162,7 +153,7 @@ jobs:
               CMAKE_ARGS=""
             fi
 
-            cmake ../source \
+            cmake .. \
               -DCMAKE_C_COMPILER=${{ env.BOX64_COMPILER }} \
               -DANDROID=1 -DARM_DYNAREC=1 -DBAD_SIGNAL=1 -DCMAKE_BUILD_TYPE=Release $CMAKE_ARGS
             make -j$(nproc)
@@ -174,12 +165,19 @@ jobs:
             ${{ env.ANDROID_NDK_HOME }}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip box64
           fi
 
+      - name: Check the commit in the version text
+        run: |
+          COMMIT=$(git -C source rev-parse --short HEAD)
+          BIN=source/build/box64
+          [ "${{ matrix.type }}" == "WOW64" ] && BIN=source/build/wowbox64-prefix/src/wowbox64-build/wowbox64.dll
+          grep -qaF " ${COMMIT}" "$BIN" || echo "::warning::$(basename "$BIN") does not carry the box64 commit ${COMMIT} in its version text"
+
       - name: Package
         run: |
           mkdir -p $GITHUB_WORKSPACE/dist
 
           if [ "${{ matrix.type }}" == "WOW64" ]; then
-            cd build/wowbox64-prefix/src/wowbox64-build
+            cd source/build/wowbox64-prefix/src/wowbox64-build
             echo '{"type": "WOWBox64", "versionName": "${{ env.FULL_VERSION }}", "versionCode": 0, "description": "WOWBox64 ${{ matrix.source }}", "files": [{"source": "system32/wowbox64.dll", "target": "${system32}/wowbox64.dll"}]}' > profile.json
 
             mkdir -p system32 && cp wowbox64.dll system32/
@@ -188,7 +186,7 @@ jobs:
 
             mv *.wcp *.zip $GITHUB_WORKSPACE/dist/
           else
-            cd build
+            cd source/build
             echo '{"type": "Box64", "versionName": "${{ env.FULL_VERSION }}", "versionCode": 0, "description": "Box64 ${{ matrix.source }} ${{ matrix.type }}", "files": [{"source": "box64", "target": "${bindir}/box64"}]}' > profile.json
 
             mkdir pkg_content
