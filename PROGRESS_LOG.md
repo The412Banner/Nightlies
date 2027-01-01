@@ -8,6 +8,12 @@
 
 ## Session — 2027-01-01
 
+### [ci] — Box64 / Hybrid / WOWBox64 nightlies: real box64 commit in names and version text
+**Why:** user "yes". The version text showed this repository's commit (CMake ran outside the box64 checkout), and the Official file names carried our throw-away merge commit, new on every build.
+**Change:** 5a6834cc (branch fix/box64-real-commit), All-in-One + Box64 standalone: build in source/build; our gstreamer merge removed (#4528 is upstream; source tree identical without it, Official and Hybrid); Hybrid: after the Pipetto merge HEAD goes back to the box64 commit (files unchanged); a warning in the run if the commit is missing. Backup `refs/backup/20270101/main-before-box64-real-commit`.
+**Proof:** run 53216061495 green (publish skipped on a branch). All six files: name and version text carry 585183f5d. Code compared with run 53214793462: only address shifts, plus 8 instructions per Official file moved by the linker's Cortex-A53 erratum workaround. NOT device-tested. The standalone workflow has the same edits but was not run (it always publishes).
+**Note:** file names now stay the same while box64 has no new commit. The published 0.4.6 stable files keep the old version text.
+
 ### [ci] — Box64EC nightly: name without "-experimental", box64 commit in the version text
 **Why:** user asked if our Box64EC is still built right now that it is official, then "yes" to both changes.
 **Check:** box64ec.dll of nightly-20270101-230726 and of our 0.4.6 stable == box64's own box64ec-Release.zip (v0.4.6), except build date, build ID and the version text. Same tools and flags as upstream's CI.
