@@ -1,14 +1,14 @@
 {
-  "triggered_at": "2026-12-31T19:16:23Z",
+  "triggered_at": "2027-01-01T01:02:25Z",
   "changed": [
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "44945d7",
-      "new": "388fffb",
-      "full": "388fffb96de1abc452a656fc4dea4d5733f412ff",
-      "msg": "anv: Advertise VK_KHR_shader_abort",
-      "date": "2026-12-31T10:01:27.000+00:00"
+      "old": "388fffb",
+      "new": "c6a080d",
+      "full": "c6a080ddd9ec2ab096cc7ead97fe4dca7eb892e6",
+      "msg": "jay: Fix jay_is_null() for collect defs",
+      "date": "2026-12-31T21:42:13.000+00:00"
     }
   ]
 }
