@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2027-01-01T09:03:11Z",
+  "triggered_at": "2027-01-01T17:50:38Z",
   "changed": [
     {
       "repo": "FEX-Emu/FEX",
       "name": "FEX",
-      "old": "77f8921",
-      "new": "77eb11d",
-      "full": "77eb11df698ebc1fa6b0d622c038c3d564204fa8",
-      "msg": "Merge pull request #6284 from Sonicadvance1/363",
-      "date": "2027-01-01T07:46:56Z"
+      "old": "77eb11d",
+      "new": "b90febf",
+      "full": "b90febffe3883c170825fb3cfe1ae71c72d99b55",
+      "msg": "Merge pull request #6279 from mstorsjo/remove-align-loops",
+      "date": "2027-01-01T10:26:38Z"
+    },
+    {
+      "repo": "mesa/mesa",
+      "name": "Mesa (Turnip)",
+      "old": "c6a080d",
+      "new": "d302416",
+      "full": "d30241669c54e56c78c8981bd147c438da8938f0",
+      "msg": "nir/opt_algebraic: create shfr with ishr+bitfield_select",
+      "date": "2027-01-01T17:21:34.000+01:00"
     }
   ]
 }
