@@ -51,17 +51,17 @@ A single JSON index of every component published here — point any compatible W
 <!-- NIGHTLY-LATEST-START -->
 | | |
 | :--- | :--- |
-| **Release** | [🔗 nightly-20270101-230726](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20270101-230726) |
+| **Release** | [🔗 nightly-20270102-041846](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20270102-041846) |
 | **FEXCore** | [`b90febffe`](https://github.com/FEX-Emu/FEX/commit/b90febffe) — FEX-2612+119-Nightly-b90febffe |
 | **VKD3D-Proton (Std)** | [`f5210c14`](https://github.com/HansKristian-Work/vkd3d-proton/commit/f5210c14) |
 | **VKD3D-Proton (ARM64EC)** | [`f5210c14`](https://github.com/HansKristian-Work/vkd3d-proton/commit/f5210c14) |
-| **DXVK (GPLAsync)** | [`e4fd172b`](https://github.com/doitsujin/dxvk/commit/e4fd172b) |
-| **DXVK (ARM64EC)** | [`e4fd172b`](https://github.com/doitsujin/dxvk/commit/e4fd172b) |
+| **DXVK (GPLAsync)** | [`d416e9ca`](https://github.com/doitsujin/dxvk/commit/d416e9ca) |
+| **DXVK (ARM64EC)** | [`d416e9ca`](https://github.com/doitsujin/dxvk/commit/d416e9ca) |
 | **D7VK (DDraw/D3D7)** | [`ee4fc6bda`](https://github.com/WinterSnowfall/d7vk/commit/ee4fc6bda) — DDraw Wrapper slot; `.tzst` = bundled-asset refresh |
 | **Box64** | [ptitSeb/box64](https://github.com/ptitSeb/box64/commits/main) + [Pipetto/box64](https://github.com/Pipetto-crypto/box64/commits/main) |
 | **Box64EC (ARM64EC)** | [`585183f5d`](https://github.com/ptitSeb/box64/commit/585183f5d39a8d19a62ca65f8f7ac8d5acda6703) — nightly build, less tested than the [0.4.6 stable](https://github.com/The412Banner/Nightlies/releases/tag/box64-0.4.6) |
-| **Turnip** | [v27.0.0-20270101-r3](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20270101-r3) — Turnip v27.0.0-20270101-r3 |
-| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20270101-230726) |
+| **Turnip** | [v27.0.0-20270102](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20270102) — Turnip v27.0.0-20270102 |
+| **Files** | [`.wcp` and `.zip` — scroll to Assets](https://github.com/The412Banner/Nightlies/releases/tag/nightly-20270102-041846) |
 <!-- NIGHTLY-LATEST-END -->
 
 </details>
