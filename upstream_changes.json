@@ -1,32 +1,14 @@
 {
-  "triggered_at": "2027-01-02T11:51:31Z",
+  "triggered_at": "2027-01-02T17:43:10Z",
   "changed": [
-    {
-      "repo": "ptitSeb/box64",
-      "name": "Box64 (Official)",
-      "old": "585183f",
-      "new": "76a0ae5",
-      "full": "76a0ae5ae1bd46ec5a0f9401d880fbb736aa807f",
-      "msg": "[CMAKE] Only enable SAVE_MEM by default for ARM64 build",
-      "date": "2027-01-02T11:14:48Z"
-    },
-    {
-      "repo": "FEX-Emu/FEX",
-      "name": "FEX",
-      "old": "b90febf",
-      "new": "fdc513a",
-      "full": "fdc513a577cd05b76c69615f776a8aacb7675cc1",
-      "msg": "Merge pull request #6283 from pthariensflame/experimental-raoint-bmi3",
-      "date": "2027-01-02T06:00:02Z"
-    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "161cb54",
-      "new": "0a72b89",
-      "full": "0a72b89a4fdcd5b4f70ecc698ba5651e66745d6a",
-      "msg": "util/u_cpu_detect: store L3_affinity_masks in static .bss storage",
-      "date": "2027-01-02T04:12:35.000+00:00"
+      "old": "0a72b89",
+      "new": "385e54c",
+      "full": "385e54c566bd71b56486d7bc9288c4cf964e4536",
+      "msg": "rusticl/memory: reject unsupported fine-grain and atomic SVM allocations",
+      "date": "2027-01-02T17:12:36.000+00:00"
     }
   ]
 }
