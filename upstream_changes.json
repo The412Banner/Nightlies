@@ -1,14 +1,23 @@
 {
-  "triggered_at": "2027-01-01T23:02:12Z",
+  "triggered_at": "2027-01-02T04:12:45Z",
   "changed": [
+    {
+      "repo": "doitsujin/dxvk",
+      "name": "DXVK",
+      "old": "e4fd172",
+      "new": "d416e9c",
+      "full": "d416e9cab32d2a3d39c5431441b786786bece6d0",
+      "msg": "[meta] Update dxbc-spirv",
+      "date": "2027-01-02T00:29:57Z"
+    },
     {
       "repo": "mesa/mesa",
       "name": "Mesa (Turnip)",
-      "old": "d302416",
-      "new": "156afc3",
-      "full": "156afc3340ca7faa0095f5b5394da19e277cf9aa",
-      "msg": "rusticl: clamp printf buffer length",
-      "date": "2027-01-01T19:18:29.000+00:00"
+      "old": "156afc3",
+      "new": "161cb54",
+      "full": "161cb546571eacc6bc84fa96935967af7cac213c",
+      "msg": "zink: free the fence struct on the failure path",
+      "date": "2027-01-02T03:42:14.000+00:00"
     }
   ]
 }
